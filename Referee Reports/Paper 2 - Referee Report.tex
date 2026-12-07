@@ -29,23 +29,23 @@ In the student presentation by Liu et al.\ (n.d.), the increase in schooling was
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
 \item \textbf{Age and cohort support at the cutoff.}
-With two census waves, birth year is determined by census year and age. Single-year age indicators and a common linear cohort trend are used to separate the reform from changes in parental survival, including changes between census waves during the HIV epidemic. If the birth-cohort window is narrowed, too few ages may be represented in both waves for the reform coefficient to be estimated with those controls. A cohort-by-census support table, first-stage and reduced-form estimates on common age support, and the exact controls and sample for every narrow-window result should be reported. The extent to which the estimates are driven by observations close to the cutoff could then be assessed.
+On replication slide~11, the first stage falls from 0.414 years to 0.225 and 0.234 under quadratic and cubic age controls ($F$ around 36--37), and to 0.199 ($F=6.9$) with separate cohort slopes. The survival estimates remain statistically inconclusive, but instrument strength is sensitive to the controls. With single-year age and census-wave indicators, the linear birth-year term is redundant. Identification then relies on ages shared across waves and differences in how reform exposure changes across those ages. If the expansion of HIV treatment between waves affected parental survival differently by child age, those effects could be confounded with reform exposure. A support table and the first-stage and reduced-form estimates should be reported for each specification, with the exact controls and any dropped term identified.
 
 \item \textbf{Exclusion restriction for years of schooling.}
-Travel costs were reduced by the reform, and grade 10 was made a requirement for a Junior Certificate. With shorter travel, more time could have been available for work or caregiving even among children who would have completed grade 10 anyway. Earnings and transfers could also have been affected by changes in credential value among students with the same years of schooling. The exclusion restriction could therefore be violated when schooling is measured only in years. The reduced-form effect of reform eligibility should be reported as the policy result. A per-year effect can be interpreted causally only if those other channels operate through additional schooling.
+Travel costs were reduced by the reform, and grade 10 was made a requirement for a Junior Certificate. Time for work or caregiving could have been freed up even among students who would have completed grade 10 anyway, and earnings could have been affected by changes in credential value at the same years of schooling. The exclusion restriction could therefore be violated. The reduced-form estimates already reported in Table~3, Panel~C, should be foregrounded as the main policy results. The upper 95\% confidence limits of 0.9 and 2.0 percentage points for maternal and paternal survival, respectively, are already discussed and could be carried into the abstract.
 
-\item \textbf{Precision with cohort-level variation.}
-Heteroskedasticity-robust intervals are reported in Table~3, but instrument values are shared within each birth cohort, and unobserved shocks to parental health may also be shared. With only 19 cohorts, inference based on ordinary cohort clustering may be unreliable. Sensitivity to cohort-level dependence should be assessed using a small-sample correction, and Anderson--Rubin confidence sets should be reported for specifications with a weaker first stage.
+\item \textbf{Dependence and interpretation of confidence intervals.}
+Instrument values are shared within cohorts, and parental survival may be reported by multiple siblings. Inference should be checked with a small-sample correction for the 19 birth cohorts and, where household identifiers permit, with household clustering as a separate sensitivity check. Anderson--Rubin confidence sets should be reported for weaker first stages. The abstract should state that no effect was detected and indicate which magnitudes are excluded by the intervals. For example, a paternal survival gain of 4.9 percentage points per additional school year is still included, against a pre-reform baseline of about 62\%.
 \end{enumerate}
 
 \section{Minor Concerns}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{Period controls.} Census-year indicators are listed in the Results text, whereas period adjustment through age and birth year is described in the notes to Tables~2 and~3. These descriptions should be reconciled, and any term dropped because of collinearity should be identified.
+\item \textbf{Schooling and follow-up in 2001.} Exposed respondents in 2001 were aged 18--20 (mean 18.9), so schooling may have been incomplete and little time may have elapsed for parental effects to emerge. Sensitivity to excluding ages 18--19 could be checked, with both stages reported and identifying variation confirmed. The direction of any bias in the IV estimate is unclear.
 
-\item \textbf{Unit of observation.} The adult child should be identified as the unit of observation in the Table~3 heading. Because the same parent may be represented by more than one surveyed child, the sample size should be labeled as a count of children.
+\item \textbf{Unit of observation.} The adult child, already identified as the unit of analysis in Methods, should also be identified in the Table~3 heading.
 
-\item \textbf{Disability sample.} The Table~4 heading should specify that disability is measured among surviving, co-resident parents. The proportion of respondents eligible for these outcomes should be reported by wave and reform group so that the selected sample can be compared with the survival sample.
+\item \textbf{Disability sample.} Eligibility shares should be reported by wave and reform group for the co-residence restriction already described in the Table~4 notes. Even if the assumptions for a valid test of a sharp null are met, effects in the full parental population cannot be ruled out from these selected-sample estimates.
 \end{enumerate}
 
 \section{Presentation Feedback}
@@ -54,11 +54,11 @@ Heteroskedasticity-robust intervals are reported in Table~3, but instrument valu
 \noindent\textbf{Potential improvements}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{Reform and first stage (slides 2--4).} The cutoff on slide~2 could be clarified by labeling the pre-reform group as born in 1980 or earlier. The two units already shown on slide~4 could be carried into the takeaway: an increase of 0.414 years of schooling and a 19.0-percentage-point increase in completing at least 10 years.
+\item \textbf{Reform cutoff (slide 2).} The pre-reform group could be labeled as born in 1980 or earlier so that the 1980 cohort is included.
 
 \item \textbf{Survival results (slides 7--10).} Slide~10's headline could be phrased as \emph{No clear effect on parental survival}, since the paternal interval includes gains of up to 4.9 percentage points per additional year of schooling. The replication could be described as a \emph{close match}, given the 0.1-point difference in one confidence limit.
 
-\item \textbf{Robustness extension (slides 11--12).} The drop in the first-stage $F$ from 65.6 to 6.9 could be used to explain why the estimates become less precise under separate cohort slopes. The narrow-window finding could be made easier to verify by showing the window endpoints, the ages observed in each census, and the term dropped from the model. Even when one age overlaps, the only remaining reform contrast can be absorbed by the birth-year trend.
+\item \textbf{Robustness extension (slides 11--12).} Under separate cohort slopes, the intervals widen to $[-11.4,\,5.8]$ for maternal and $[-6.6,\,15.8]$ percentage points for paternal survival. Those estimates could be described as inconclusive. The collinearity on slide~12 could be demonstrated by listing the exact window endpoints and shared ages. With no shared ages, the reform indicator is absorbed by the age dummies. With inclusive windows centered on 1981, age 25 can be shared in the five-year window, but the sole cross-wave contrast can be absorbed by the period term implicit in age and birth year.
 \end{enumerate}
 
 \section{References}
