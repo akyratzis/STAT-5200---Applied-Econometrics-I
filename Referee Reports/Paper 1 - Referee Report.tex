@@ -2,7 +2,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 
-\renewcommand{\thesection}{\roman{section})}
+\renewcommand{\labelenumi}{\roman{enumi})}
 
 \begin{document}
 
@@ -22,23 +22,33 @@ Pierson et al.\ assemble nearly 95 million traffic stops from 21 state patrol ag
 For searches, the authors combine search and contraband recovery rates in a Bayesian model that infers the minimum suspected probability of finding contraband at which officers search. The estimated state-patrol thresholds are 16.0\% for Black drivers, 13.9\% for Hispanic drivers, and 20.9\% for White drivers. A difference-in-differences comparison of Colorado and Washington with 12 control states finds that discretionary searches per stop fell for all three groups after legalization. Absolute gaps narrowed, while relative disparities in search rates and gaps in inferred thresholds persisted.
 
 \section{Major Concerns}
-\paragraph{Darkness can change who is exposed to a stop.}
+\begin{enumerate}
+\item \textbf{Darkness can change who is exposed to a stop.}
 The daylight-saving transitions help separate darkness from clock time. The interpretation still requires the racial mix of drivers at risk, the violations officers can detect, and patrol deployment to be comparable across light and dark at the same clock time. A change in which roads officers patrol after dusk could shift the racial mix of stops even under a common stopping rule. The paper varies the clock-time spline and acknowledges that stop reasons are inconsistently recorded. In agencies with reliable reasons, I would report estimates with and without lighting-related equipment violations and separately for speeding stops. I would also show results for spring and fall to assess whether both transitions contribute to the pooled result.
 
-\paragraph{Search thresholds depend on the model of officer decisions.}
+\item \textbf{Search thresholds depend on the model of officer decisions.}
 Counties contain officers and patrol areas that may apply different search standards and encounter different groups. Pooling those encounters can produce different estimated thresholds by race even when officers apply the same standard across groups within a comparable setting. The prior sensitivity and posterior predictive checks establish robustness to prior width and fit to observed search and hit rates. The interpretation also needs sensitivity to the assumed risk distributions and to within-county variation in search practice. I would refit with more flexible risk distributions and, where feasible, compare encounters within the same patrol area and search authority.
 
-\paragraph{Legalization inference rests on two treated states.}
+\item \textbf{Legalization inference rests on two treated states.}
 Table~1 reports precise estimates, but policy exposure varies at the state level and search practices can change together within a state. The common linear time trend also imposes a specific counterfactual for Colorado and Washington. I would show state-specific event-time estimates against the comparison states, including pre-treatment fit, and use comparable control-state pairs as a placebo benchmark. Because legalization can also change the mix of stops, I would show search counts and changes in stop volume and composition alongside searches per stop. This would help assess whether changes in who gets stopped account for part of the decline.
+\end{enumerate}
 
 \section{Minor Concerns}
-\textbf{Analysis samples.} Add a compact table with the number of stops, jurisdictions, and years for each design after exclusions. The 95 million records describe the full study sample, and readers need the analysis-specific denominators to judge coverage.
+\begin{enumerate}
+\item \textbf{Analysis samples.} Add a compact table with the number of stops, jurisdictions, and years for each design after exclusions. The 95 million records describe the full study sample, and readers need the analysis-specific denominators to judge coverage.
 
-\textbf{Effect sizes.} Add adjusted before-and-after search probabilities and percentage-point effects by race beside the log-odds coefficients in Table~1. Use those estimates to quantify the change in absolute gaps separately from the change in relative disparities.
+\item \textbf{Effect sizes.} Add adjusted before-and-after search probabilities and percentage-point effects by race beside the log-odds coefficients in Table~1. Use those estimates to quantify the change in absolute gaps separately from the change in relative disparities.
+
+\item \textbf{Fig.~2 bin counts.} Add a point-size legend or report stop counts for the bins nearest the daylight and darkness cutoffs. This would show how many observations support the visual comparison in each clock-time window.
+\end{enumerate}
 
 \section{Presentation Feedback}
-\textbf{Veil of darkness (slides 2 and 4--7).} The opening comparison of 0.10 versus 0.07 stops per resident makes the missing exposure denominator concrete. Slide~6 puts the published and replication coefficients side by side. The four-state estimate ($-0.0768$) has the same sign as the published state-patrol estimate ($-0.033$) and is more than twice as large in magnitude. To see whether coverage explains the gap, show the retained stop counts and rerun the published specification on the same four states and years. Label the 7.4\% as a reduction in the odds that a stopped Black or White driver is Black. Slide~7 clearly credits the authors for the threshold estimates. Carry that distinction into slide~13, and qualify the statement that a lower hit rate implies a lower search bar using the slide's own point about infra-marginality.
+\begin{enumerate}
+\item \textbf{Veil of darkness (slides 2 and 4--6).} The opening comparison of 0.10 versus 0.07 stops per resident makes the missing exposure denominator concrete. The four-state estimate ($-0.0768$) has the same sign as the published state-patrol estimate ($-0.033$) and is more than twice as large in magnitude. To see whether coverage explains the gap, show the retained stop counts and rerun the published specification on the same four states and years. Label the 7.4\% as a reduction in the odds that a stopped Black or White driver is Black.
 
-\textbf{Legalization (slides 8--12 and 15--16).} The separate Colorado and Washington plots and the 66 placebo-pair histograms make the design and its inference problem tangible. Reconcile slide~10's replicated coefficients ($-0.96$, $-0.98$, $-0.69$) with the backup table on slide~16 ($-1.00$, $-0.98$, $-0.79$) by labeling the sample and specification for each. Bring the state-clustered intervals and the probability-scale result from slide~15 into the main results. The White-driver estimate of $-0.08$ percentage points in the linear model is small on an absolute scale and imprecise, even with a large logit odds reduction. Present the placebo result as a rank among the control-state pairs. Interpreting that rank as a $p$-value requires a credible argument that the placebo pairs are comparable to Colorado and Washington under the null.
+\item \textbf{Search thresholds (slides 7 and 13).} Slide~7 clearly credits the paper for the threshold estimates. Carry that distinction into the takeaway on slide~13. On slide~7, revise the outcome-test wording to explain that a lower average hit rate can arise even under equal thresholds when the groups have different distributions of contraband risk.
+
+\item \textbf{Legalization (slides 8--12 and 15--16).} The separate Colorado and Washington plots and the 66 placebo-pair histograms make the state-level design clear. Reconcile slide~10's coefficients ($-0.96$, $-0.98$, $-0.69$) with slide~16's ($-1.00$, $-0.98$, $-0.79$) by labeling each sample and specification. Bring the state-clustered intervals and slide~15's probability-scale estimate for White drivers ($-0.08$ percentage points) into the main results. Report the placebo rank directly. Its interpretation as a $p$-value depends on whether the placebo pairs are comparable to the treated pair under the null.
+\end{enumerate}
 
 \end{document}
