@@ -1,0 +1,3 @@
+file,url,bytes,sha256,downloaded_utc
+privsatime.xlsx,https://www.census.gov/construction/c30/xlsx/privsatime.xlsx,197624,909d4d485e2cda72d871fc33690950c9a92af56b7b231a6ec2f6773f51abb3c3,2026-12-07T19:43:56+00:00
+privtime.xlsx,https://www.census.gov/construction/c30/xlsx/privtime.xlsx,175577,b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511,2026-12-07T19:43:56+00:00

@@ -1,0 +1,5 @@
+spec,outcome,method,regressor,estimate,std_error,p_cluster,p_wild_bootstrap,n_obs,cluster,n_clusters
+(1),log unit value,OLS,exp_lndc,0.04395,0.0571954,0.455972,0.416742,17660,hs6_id,14
+(2),log unit value,OLS (value-weighted),exp_lndc,-0.0556886,0.070453,0.443454,0.462846,17660,hs6_id,14
+(3),units,PPML,exp_lndc,-0.222456,0.297092,0.453991,,39983,hs6_id,14
+(4),import value,PPML,exp_lndc,0.312246,0.0886846,0.000430155,,40006,hs6_id,14

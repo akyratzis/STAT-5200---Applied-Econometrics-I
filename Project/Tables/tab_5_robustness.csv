@@ -1,0 +1,11 @@
+spec,outcome,method,regressor,estimate,std_error,p_cluster,p_wild_bootstrap,n_obs,cluster,n_clusters
+baseline,log unit value,OLS,exp_lndc,0.04395,0.0571954,0.455972,0.416742,17660,hs6,14
+baseline,import value,PPML,exp_lndc,0.312246,0.0886846,0.000430155,,40006,hs6,14
+drop Mexico and Canada,log unit value,OLS,exp_lndc,0.039684,0.0602322,0.521491,0.482748,16368,hs6,14
+drop Mexico and Canada,import value,PPML,exp_lndc,0.309119,0.178293,0.0829579,,38690,hs6,14
+sample ends 2025Q4,log unit value,OLS,exp_lndc,0.0454435,0.0574402,0.443055,0.407141,16397,hs6,14
+sample ends 2025Q4,import value,PPML,exp_lndc,0.192258,0.0935088,0.0397788,,36960,hs6,14
+shock = post-2023 dummy,log unit value,OLS,exp_post,0.0116974,0.0986112,0.907388,0.89599,17660,hs6,14
+shock = post-2023 dummy,import value,PPML,exp_post,0.492873,0.185073,0.00774165,,40006,hs6,14
+"two-way clusters (product, country)",log unit value,OLS,exp_lndc,0.04395,0.0513668,0.407707,,17660,hs6+cty,14
+"two-way clusters (product, country)",import value,PPML,exp_lndc,0.312246,0.067787,4.09943e-06,,40006,hs6+cty,14

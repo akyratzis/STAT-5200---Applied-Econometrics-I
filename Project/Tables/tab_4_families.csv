@@ -1,0 +1,16 @@
+spec,outcome,method,regressor,estimate,std_error,p_cluster,p_wild_bootstrap,n_obs,cluster,n_clusters
+Circuit breakers,log unit value,OLS,exp_lndc,-0.0145163,0.12605,0.908817,,2710,cty_id,116
+Circuit breakers,units,PPML,exp_lndc,-0.617679,0.144445,1.9008e-05,,6442,cty_id,118
+Circuit breakers,import value,PPML,exp_lndc,0.062172,0.0727498,0.392773,,6442,cty_id,118
+Diesel generating sets,log unit value,OLS,exp_lndc,0.18632,0.0776741,0.0263182,,1560,cty_id,72
+Diesel generating sets,units,PPML,exp_lndc,0.363472,0.203728,0.0744068,,2788,cty_id,72
+Diesel generating sets,import value,PPML,exp_lndc,0.928301,0.262329,0.000402124,,2788,cty_id,72
+Dry-type transformers,log unit value,OLS,exp_lndc,0.127529,0.121478,0.299063,,3657,cty_id,107
+Dry-type transformers,units,PPML,exp_lndc,0.508052,0.265522,0.055696,,6390,cty_id,108
+Dry-type transformers,import value,PPML,exp_lndc,0.555691,0.126473,1.11412e-05,,6390,cty_id,108
+Liquid-dielectric transformers,log unit value,OLS,exp_lndc,-0.17268,0.104438,0.106483,,2166,cty_id,83
+Liquid-dielectric transformers,units,PPML,exp_lndc,1.3533,0.2608,2.11394e-07,,4180,cty_id,83
+Liquid-dielectric transformers,import value,PPML,exp_lndc,0.0309586,0.124864,0.804182,,4180,cty_id,83
+Switchgear assemblies,log unit value,OLS,exp_lndc,0.139689,0.0792868,0.0829509,,3448,cty_id,204
+Switchgear assemblies,units,PPML,exp_lndc,0.521358,0.123016,2.25392e-05,,6668,cty_id,205
+Switchgear assemblies,import value,PPML,exp_lndc,0.435634,0.108103,5.58187e-05,,6672,cty_id,205
