@@ -19,43 +19,43 @@
 \end{center}
 
 \section{Summary of Paper and Replication Presentation}
-Ludwig et al.\ study whether expanding secondary schooling in Botswana improved the health of students' parents. A 1996 reform moved grade 10 from senior to junior secondary school, expanding seats and reducing travel. Using the 2001 and 2011 censuses, the authors classify children born in 1981 or later as exposed and use that cutoff to instrument for years of schooling. Among 89,721 adult children, the reform increased schooling by 0.414 years and raised completion of at least 10 years by 19.0 percentage points.
+The effect of expanded secondary schooling on parental health in Botswana was examined by Ludwig et al.\ (2021). Under a 1996 reform, grade 10 was moved from senior to junior secondary school, increasing the number of seats and reducing travel. In the 2001 and 2011 census data, children born in 1981 or later were classified as exposed, and reform eligibility was used as an instrument for years of schooling. Among 89,721 adult children, the reform was estimated to have increased schooling by 0.414 years and the probability of completing at least 10 years by 19.0 percentage points.
 
-Ordinary least squares shows a positive association between children's schooling and parental survival. The pooled instrumental-variable estimates for an additional year of schooling are $-0.4$ percentage points for maternal survival (95\% CI $[-3.2,\,2.3]$) and $+1.3$ for paternal survival (95\% CI $[-2.3,\,4.9]$). The estimates leave room for meaningful effects in either direction. The study also finds little evidence of effects on measured disability among parents living with their adult children.
+A positive association between children's schooling and parental survival was found using ordinary least squares. In the pooled instrumental-variable analysis, the effects of an additional year of schooling were estimated at $-0.4$ percentage points for maternal survival (95\% CI $[-3.2,\,2.3]$) and $+1.3$ for paternal survival (95\% CI $[-2.3,\,4.9]$). Meaningful effects in either direction cannot be ruled out. Little evidence of effects on measured disability was found among parents living with their adult children.
 
-Liu et al.\ (n.d.) reproduced the increase in schooling and closely matched the paper's parental-survival estimates. The slides contrast the positive observational association with the imprecise instrumental-variable estimates. Their extension shows that the first stage weakens when birth cohorts on either side of the cutoff have separate trends and that the reform indicator becomes collinear with the age and birth-year controls in their narrow-window specifications.
+In the student presentation by Liu et al.\ (n.d.), the increase in schooling was reproduced and the published parental-survival estimates were closely matched. The positive observational association was contrasted with the imprecise instrumental-variable estimates. In the extension, a weaker first stage was obtained when separate trends were fitted on either side of the cutoff. In the narrow-window specifications, the reform indicator was found to be collinear with the age and birth-year controls.
 
 \section{Major Concerns}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{The cutoff comparison depends on age and cohort support.}
-With two census waves, birth year is determined by census year and age. The baseline uses single-year age indicators and a common linear cohort trend to separate the reform from changes in parental survival, including changes across census waves during the HIV epidemic. Narrowing the birth-cohort window can leave too few ages represented in both waves to estimate the reform coefficient with those controls. Report a cohort-by-census support table, the first stage and reduced form on common age support, and the exact controls and sample for every narrow-window result. This would show which estimates are driven by observations close to the cutoff.
+\item \textbf{Age and cohort support at the cutoff.}
+With two census waves, birth year is determined by census year and age. Single-year age indicators and a common linear cohort trend are used to separate the reform from changes in parental survival, including changes between census waves during the HIV epidemic. If the birth-cohort window is narrowed, too few ages may be represented in both waves for the reform coefficient to be estimated with those controls. A cohort-by-census support table, first-stage and reduced-form estimates on common age support, and the exact controls and sample for every narrow-window result should be reported. The extent to which the estimates are driven by observations close to the cutoff could then be assessed.
 
-\item \textbf{The reform changed more than years of schooling.}
-It also changed travel costs and made grade 10 necessary for a Junior Certificate. Shorter travel could free up time for work or caregiving even for children who would have completed grade 10 anyway. Changes in credential value could affect earnings and transfers for students with the same years of schooling. Either channel can violate the exclusion restriction for a treatment measured only in years. Report the reduced-form effect of reform eligibility as the policy result, and explain that the per-year interpretation requires those other channels to operate through additional schooling.
+\item \textbf{Exclusion restriction for years of schooling.}
+Travel costs were reduced by the reform, and grade 10 was made a requirement for a Junior Certificate. With shorter travel, more time could have been available for work or caregiving even among children who would have completed grade 10 anyway. Earnings and transfers could also have been affected by changes in credential value among students with the same years of schooling. The exclusion restriction could therefore be violated when schooling is measured only in years. The reduced-form effect of reform eligibility should be reported as the policy result. A per-year effect can be interpreted causally only if those other channels operate through additional schooling.
 
-\item \textbf{Precision should reflect cohort-level variation.}
-Table~3 reports heteroskedasticity-robust intervals, but all respondents in a birth cohort share the instrument and may share unobserved shocks to parental health. With only 19 birth cohorts, ordinary cohort clustering also has limitations. Report sensitivity to cohort-level dependence using a small-sample correction, and use Anderson--Rubin confidence sets for specifications where the first stage weakens.
+\item \textbf{Precision with cohort-level variation.}
+Heteroskedasticity-robust intervals are reported in Table~3, but instrument values are shared within each birth cohort, and unobserved shocks to parental health may also be shared. With only 19 cohorts, inference based on ordinary cohort clustering may be unreliable. Sensitivity to cohort-level dependence should be assessed using a small-sample correction, and Anderson--Rubin confidence sets should be reported for specifications with a weaker first stage.
 \end{enumerate}
 
 \section{Minor Concerns}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{Period controls.} Harmonize the Results text, which lists census-year indicators, with the Table~2 and Table~3 notes, which describe period adjustment through age and birth year. Identify any redundant term the software drops.
+\item \textbf{Period controls.} Census-year indicators are listed in the Results text, whereas period adjustment through age and birth year is described in the notes to Tables~2 and~3. These descriptions should be reconciled, and any term dropped because of collinearity should be identified.
 
-\item \textbf{Unit of observation.} Identify the adult child as the unit of observation in the Table~3 heading. The same parent can be represented by more than one surveyed child, so the sample size is a count of children.
+\item \textbf{Unit of observation.} The adult child should be identified as the unit of observation in the Table~3 heading. Because the same parent may be represented by more than one surveyed child, the sample size should be labeled as a count of children.
 
-\item \textbf{Disability sample.} State in the Table~4 heading that disability is measured among surviving, co-resident parents. Report the share of respondents eligible for these outcomes by wave and reform group so readers can compare the selected sample with the survival sample.
+\item \textbf{Disability sample.} The Table~4 heading should specify that disability is measured among surviving, co-resident parents. The proportion of respondents eligible for these outcomes should be reported by wave and reform group so that the selected sample can be compared with the survival sample.
 \end{enumerate}
 
 \section{Presentation Feedback}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{Reform and first stage (slides 2--4).} The grade 9 and 10 enrollment chart makes the policy mechanism clear. Relabel the pre-reform group as born in 1980 or earlier so the cohorts on slide~2 exhaust the sample. Keep slide~4's separate units for the 0.414-year increase and the 19.0-point increase in completing at least 10 years of schooling.
+\item \textbf{Reform and first stage (slides 2--4).} The policy mechanism is clearly illustrated by the grade 9 and 10 enrollment chart. The pre-reform group on slide~2 should be labeled as born in 1980 or earlier so that the 1980 cohort is included. The distinct units on slide~4 should be retained for the 0.414-year increase in schooling and the 19.0-percentage-point increase in completing at least 10 years.
 
-\item \textbf{Survival results (slides 7--10).} The sequence from OLS through the reduced form to 2SLS makes the comparison easy to follow. Change slide~10's headline to \emph{No clear effect on parental survival}. The paternal interval extends to a 4.9-percentage-point gain per year, so a meaningful benefit remains plausible. Change \emph{Exact match} to \emph{Close match} given the 0.1-point difference in one reported confidence limit.
+\item \textbf{Survival results (slides 7--10).} The comparison is made easy to follow by presenting OLS, the reduced form, and 2SLS in sequence. Slide~10's headline should be changed to \emph{No clear effect on parental survival}. A paternal survival gain of up to 4.9 percentage points per additional year of schooling is included in the reported interval. Given the 0.1-point difference in one confidence limit, \emph{Exact match} should be replaced with \emph{Close match}.
 
-\item \textbf{Robustness extension (slides 11--12).} The fall in the first-stage $F$ from 65.6 to 6.9 under separate cohort slopes and the narrow-window collinearity are the strongest additions. Replace \emph{the null result is robust} with \emph{the estimates remain inconclusive as precision falls}. Show the exact window endpoints, an age-by-census support table, and which term the software drops. Even when one age overlaps, the birth-year trend can absorb the only remaining reform contrast.
+\item \textbf{Robustness extension (slides 11--12).} The extension is strongest where a fall in the first-stage $F$ from 65.6 to 6.9 is documented under separate cohort slopes and collinearity is identified in the narrow windows. The estimates should be described as inconclusive as precision falls. The exact window endpoints, an age-by-census support table, and the term dropped by the software should be shown. Even when one age overlaps, the only remaining reform contrast can be absorbed by the birth-year trend.
 \end{enumerate}
 
 \section{References}
