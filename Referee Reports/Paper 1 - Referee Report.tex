@@ -28,20 +28,20 @@ In the student presentation by Chen et al.\ (2026), the veil-of-darkness analysi
 \section{Major Concerns}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{Exposure to stops after dark.}
-Daylight-saving transitions are used to separate darkness from clock time. For the estimate to be interpreted as evidence of profiling, the racial mix of drivers at risk, detectable violations, and patrol deployment must be comparable across light and dark at the same clock time. Even under a common stopping rule, the racial mix of stops could be altered by a shift in which roads are patrolled after dusk. Different clock-time splines are tested, and inconsistent recording of stop reasons is acknowledged. For agencies with reliably recorded stop reasons, estimates should be reported with and without lighting-related equipment violations and separately for speeding stops. Spring and fall estimates should also be shown separately to assess whether both transitions contribute to the pooled result.
+\item \textbf{Comparability of light and dark stops.}
+Daylight-saving transitions are used to separate darkness from clock time. As acknowledged in the paper, the decision to drive in the evening may be affected by daylight, and the response may differ by race. The racial composition of stops could therefore change even under an unchanged stopping rule. Separate spring and fall estimates should be reported, and the driving-exposure assumption should be checked where independent traffic data by race are available. In agencies with reliable stop reasons, estimates should also be shown with and without lighting-related equipment violations and separately for speeding stops.
 
 \item \textbf{Model dependence of search thresholds.}
-Different search standards may be applied across officers and patrol areas within the same county, where different groups of drivers may be encountered. If those encounters are pooled, different thresholds may be estimated by race even when the same standard is applied across groups within a comparable setting. Robustness to prior width and fit to observed search and hit rates are assessed in the paper. Sensitivity to the assumed risk distributions and within-county variation in search practice should also be assessed. The model should be refitted with more flexible risk distributions, and encounters should be compared within the same patrol area and search authority where feasible.
+A sizable Black--White threshold gap is estimated despite relatively similar state-patrol hit rates (29.4\% and 32.0\%). The contrast is attributed in part to a small, disproportionate share of Black drivers assigned high contraband risk by the model. Because that upper tail is inferred, the gap should be tested under more flexible risk distributions, beyond the paper's checks on prior width. Where possible, encounters should also be compared within patrol areas and search authorities so that differences in local search standards are less likely to be attributed to race.
 
 \item \textbf{Legalization inference with two treated states.}
-Precise estimates are reported in Table~1, but exposure is assigned at the state level and search practices may change together within a state. A specific counterfactual for Colorado and Washington is also imposed by the common linear time trend. State-specific event-time estimates and pre-treatment fit should be shown against the comparison states. Comparable control-state pairs should be used as a placebo benchmark. Search counts and changes in stop volume and composition should be reported alongside searches per stop so that the contribution of changes in who was stopped can be assessed.
+In Colorado, a separate law setting a blood-THC limit for driving (HB~13-1325) was passed in May 2013. In Washington, no automobile exception was available, so warrantless searches in this setting were generally conducted by consent. The sharp Washington drop in Fig.~4 could reflect a change in how consent searches were recorded. That possibility should be checked against agency records and search counts by justification. State-specific event-time estimates should be reported to distinguish the timing of the two states' declines, with pre-treatment fit, stop composition, and placebo comparisons shown alongside them.
 \end{enumerate}
 
 \section{Minor Concerns}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{Analysis samples.} The number of stops, jurisdictions, and years retained after exclusions should be tabulated for each design. Coverage cannot be assessed from the full study sample of 95 million records alone.
+\item \textbf{Veil-of-darkness sample.} The number of stops, jurisdictions, and years retained for the main regressions should be tabulated. Fig.~2 illustrates the Texas sample only. Sample counts are reported for the other designs in Figs.~3--5.
 
 \item \textbf{Effect sizes.} Adjusted before-and-after search probabilities and percentage-point effects by race should be reported alongside the log-odds coefficients in Table~1. Changes in absolute gaps and relative disparities should then be quantified separately.
 
@@ -49,16 +49,16 @@ Precise estimates are reported in Table~1, but exposure is assigned at the state
 \end{enumerate}
 
 \section{Presentation Feedback}
-\textbf{Overall assessment.} This was a clear, well-executed replication presentation. The benchmarking problem was illustrated by the opening stop-rate comparison, and the replication estimates were clearly set alongside the published results. The separate Colorado and Washington plots and the 66 placebo pairs were used effectively to show why inference is difficult with two treated states.
+\textbf{Overall assessment.} This was a clear, well-executed replication. The benchmarking problem was illustrated by the opening stop-rate comparison, and the published and replicated estimates were clearly compared. The students' own event study (slide~15) and their 66 placebo comparisons were valuable extensions.
 
 \noindent\textbf{Potential improvements}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{Veil of darkness (slides 4--6).} The comparison between the four-state estimate ($-0.0768$) and the published estimate ($-0.033$) could be made more informative by reporting retained stop counts and re-estimating the published model on the same states and years. The 7.4\% figure could also be labeled as a reduction in the odds that a stopped Black or White driver is Black.
+\item \textbf{Veil of darkness (slides 4--6).} The paper's exact specification could be run on the replication sample to help explain the gap between $-0.0768$ and $-0.033$. The plotted Black share is roughly 15--18\% on slide~6 versus roughly 20--30\% in the paper's Texas illustration. A Texas-only plot with matched filters could be shown, and use of the paper's surname-based Hispanic recoding could be documented. If the recoding differs, its effect on the estimate could be checked. The 7.4\% figure could be labeled as a reduction in the odds that a stopped Black or White driver is Black.
 
-\item \textbf{Search thresholds (slides 7 and 13).} The attribution on slide~7 could be carried into the final takeaway to distinguish published threshold estimates from replicated results. Slide~7 could also clarify that different average hit rates can be observed under equal search thresholds when contraband risk is distributed differently across groups.
+\item \textbf{Search thresholds (slides 7 and 13).} Slide~7's attribution could be carried into the final takeaway. The outcome-test wording could clarify that different hit rates can be observed under equal thresholds when contraband risk is distributed differently across groups.
 
-\item \textbf{Legalization (slides 10--12 and 15--16).} The differing estimates on slides 10 and 16 could be explained by labeling each sample and specification. The main results could also include the state-clustered intervals and slide~15's estimate of $-0.08$ percentage points for White drivers. The placebo rank could be presented directly, with its interpretation as a $p$-value made conditional on the comparability of the treated and placebo pairs.
+\item \textbf{Legalization (slides 4, 10--12, and 15--16).} Slide~4's 56 million stops could be reconciled with the 66.5 million implied by Figs.~4--5 to explain why slide~10 matches to two decimals while slide~16 differs. The \emph{Placebo} column could be labeled as the minimum, mean, or other statistic reported. On slide~15, coefficients near $-0.17$ and $-0.15$ percentage points in quarters $-7$ and $-6$ rise toward zero. The apparent pre-trend could be discussed alongside the intervals and a joint test of the pre-policy coefficients.
 \end{enumerate}
 
 \section{References}
