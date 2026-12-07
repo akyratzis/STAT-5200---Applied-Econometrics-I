@@ -28,20 +28,20 @@ In Lodha's (2026) presentation, 336 reported values were matched to published pr
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
 \item \textbf{Anticipation and the timing of the comparison.}
-An enactment baseline allows anticipatory responses to be counted. A gap that opens before April 2024 is also consistent with a California-specific employment shock during the same period. Same-month comparisons limit seasonal differences, but a linear trend estimated from the post-pandemic recovery may extrapolate an unusually rapid rebound. Monthly event-time gaps should be reported around both dates, with pre-enactment fit shown under alternative trend windows. Changes from just before implementation could be reported separately as incremental changes after that date.
+In Figure~A7, pre-enactment employment growth is linked to the depth of the pandemic downturn, and the rest of the United States is shown to have rebounded similarly to California. This supports the choice of comparison group. On replication slide~11, the DD estimate is $-2.89$ percentage points from September 2023, $-2.12$ from December 2023, and $-1.24$ from March 2024. The smaller March estimate is consistent with much of the one-year gap having opened before implementation, though the comparisons can also differ because of seasonality. Monthly event-time gaps around both dates and alternative pre-policy trend windows should be shown to assess whether the early gap can be distinguished from a California-specific shock.
 
 \item \textbf{Industry coverage and comparison sectors.}
-Employment in NAICS 722513 is measured across covered chains and other establishments. The resulting estimates are best interpreted as sector-wide changes that can include spillovers and shifts between covered and uncovered employers. The triple difference also relies on the comparison industries being unaffected and on their capturing California-specific shocks relevant to fast food. The estimate could be checked after excluding health care from the comparison sector, given the separate California wage increase discussed in the paper. Where coverage can be identified, employment should be reported separately for covered chains and other establishments.
+Employment in NAICS 722513 is measured across covered chains and other establishments. Where coverage can be identified, results should be reported separately for those groups. The triple difference should also be checked after health care is excluded from the comparison sector, given the wage increase under SB~525. In the replication, full-service employment was reported to have fallen by about 2.4 percent. Full-service restaurants are rejected as a control in the paper because of potential spillovers. Employment in full-service restaurants and other low-wage sectors should be reported as separate outcomes so that patterns consistent with spillovers can be examined.
 
 \item \textbf{Placebo inference with one treated state.}
-The leave-one-out placebo ranks show how unusual California's estimates are among other states. A causal significance claim depends on how comparable the placebo distribution is to California's untreated variation. The paper notes that smaller states may have more volatile employment. Ranks based on gaps scaled by pre-policy volatility, or computed within a donor set selected on pre-policy fit, should be reported alongside the original ranks. The number of eligible placebo states and the resulting limits on $p$-value resolution should be shown.
+The minimum attainable one-sided $p$-value is $1/49 \approx 0.020$ with all 48 placebo jurisdictions and $1/23 \approx 0.043$ with the 22 non-increasers. At $p<0.10$, two of eight two-year QCEW estimates and one of eight one-year QWI estimates meet the threshold, compared with six of eight two-year QWI estimates (Table~8). The headline medians are descriptive summaries across specifications, and that distinction should be made explicit in the abstract. In footnote~8, the wider placebo distribution is attributed in part to more volatile employment in smaller jurisdictions. Ranks scaled by pre-policy volatility or computed within a donor set selected on pre-policy fit should be reported as sensitivity checks.
 \end{enumerate}
 
 \section{Minor Concerns}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{Data releases.} The QCEW and QWI release identifiers given in the data section should also be included in table notes or a replication manifest so that revisions can be traced.
-\item \textbf{Units.} Table~1's $-2.89$ should be labeled as a percentage-point difference in employment growth from the indexed baseline. The conversion of the preferred estimates to job counts should be shown with the baseline count.
+\item \textbf{Data releases.} QWI release R2026Q2 is cited in footnote~6, while R2026Q1 is cited in the notes to Figure~A7. The release used for each analysis should be identified in table and figure notes or a replication manifest.
+\item \textbf{Units and job counts.} Table~1's $-2.89$ should be labeled in percentage points, as in Table~A1. Tables~A1 and~A2 give raw counts through one year, including separate California baselines of 570,909 (QCEW) and 549,980 (QWI). Equivalent two-year tables should be provided to show how the headline estimate of roughly 20,000 fewer jobs was derived.
 \item \textbf{Wage denominator.} The elasticities should be labeled as ratios to changes in average weekly earnings. As noted in the paper, weekly earnings also reflect hours and workforce composition.
 \end{enumerate}
 
@@ -51,9 +51,9 @@ The leave-one-out placebo ranks show how unusual California's estimates are amon
 \noindent\textbf{Potential improvements}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{Main results (slides 8--10).} A small table with the one- and two-year medians by dataset could be added so the QCEW headline on slide~9 is seen alongside the smaller one-year QWI estimate and the convergence at two years.
-\item \textbf{Data revisions (slide 10).} The BLS release dates could be listed beside the scorecard, with one before-and-after table cell shown to illustrate the size of the revision.
-\item \textbf{Alternative comparisons (slides 11--13).} The March 2024 estimate could be labeled as an incremental comparison that may exclude anticipatory changes. The full-service result ($-0.46$) could be shown as a sensitivity check with possible spillovers. For the two synthetic controls, pre-policy fit and the largest donor weights could be shown alongside the estimates.
+\item \textbf{Main results (slides 8--10).} The one- and two-year medians could be shown together for QCEW and QWI so the smaller one-year QWI estimate and the two-year convergence can be seen alongside the QCEW headline.
+\item \textbf{Data revisions (slides 8 and 10).} Slide~8's $-3.0$ could be labeled with its BLS release and whether the national total minus California was used as in Figure~1(b). Table~3's $-2.74$ uses the 2026Q1 release and excludes Alaska and Michigan from the control. A before-and-after scorecard cell with the sample and specification held fixed could illustrate the effect of a data revision.
+\item \textbf{Alternative comparisons (slides 11--13).} The near-zero result on slide~13 could be identified as specific to the full-service DDD ($-0.46$, $p=0.39$), where spillovers are possible. The synthetic-control estimates are $-3.28$ and $-2.75$, and the March 2024 estimate is $-1.24$. The latter could be labeled as a change from just before implementation. Pre-policy fit and donor weights could be shown for the synthetic controls, and the repeated axis labels on slide~11 could be replaced with distinct ticks.
 \end{enumerate}
 
 \section{References}
