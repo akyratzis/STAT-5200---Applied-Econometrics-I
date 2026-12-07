@@ -1,0 +1,65 @@
+% Keep the complete report under three pages.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+
+\renewcommand{\labelenumi}{\roman{enumi})}
+
+\begin{document}
+
+\begin{center}
+    {\small STAT 5200 -- Applied Econometrics I\par}
+    \medskip
+    {\Large\bfseries Referee Report 3\par}
+    \medskip
+    {\large Employment Effects of California's Fast Food Minimum Wage:\\
+    Evidence from the QCEW and QWI\par}
+    \smallskip
+    {\small Clemens et al., NBER Working Paper No.\ 34033 (revised October 2026)\par}
+    \smallskip
+    {\small Apostolos Kyratzis -- 13130833\par}
+\end{center}
+
+\section{Summary of Paper and Replication Presentation}
+The employment effects of California's AB~1228 are examined by Clemens et al.\ (2025, revised 2026). Under the law, the minimum wage at covered fast-food chains was raised from \$16 to \$20 an hour. The law was enacted in September 2023 and the higher wage took effect in April 2024. Changes in California's limited-service restaurant employment were compared with changes in other states using difference-in-differences and triple differences, with and without adjustments for prior trends. Horizons were measured from enactment so that anticipatory adjustments could be included. Relative to the comparison groups, median employment declines of about 3\% in the Quarterly Census of Employment and Wages (QCEW) and 1.5\% in the Quarterly Workforce Indicators (QWI) were estimated after one year. After two years, median declines of about 3.5\% were estimated in both datasets, equivalent to roughly 20,000 fewer jobs relative to the estimated counterfactual.
+
+In Lodha's (2026) presentation, 336 reported values were matched to published precision when the authors' data vintage was used. With newer QCEW data, 44 of the 64 checked values for the two-year QCEW results changed. Alternative start dates, a full-service restaurant comparison, and two synthetic controls were used to illustrate sensitivity to the baseline and counterfactual.
+
+\section{Major Concerns}
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \textbf{Anticipation and the timing of the comparison.}
+An enactment baseline allows anticipatory responses to be counted. A gap that opens before April 2024 is also consistent with a California-specific employment shock during the same period. Same-month comparisons limit seasonal differences, but a linear trend estimated from the post-pandemic recovery may extrapolate an unusually rapid rebound. Monthly event-time gaps should be reported around both dates, with pre-enactment fit shown under alternative trend windows. Changes from just before implementation could be reported separately as incremental changes after that date.
+
+\item \textbf{Industry coverage and comparison sectors.}
+Employment in NAICS 722513 is measured across covered chains and other establishments. The resulting estimates are best interpreted as sector-wide changes that can include spillovers and shifts between covered and uncovered employers. The triple difference also relies on the comparison industries being unaffected and on their capturing California-specific shocks relevant to fast food. The estimate could be checked after excluding health care from the comparison sector, given the separate California wage increase discussed in the paper. Where coverage can be identified, employment should be reported separately for covered chains and other establishments.
+
+\item \textbf{Placebo inference with one treated state.}
+The leave-one-out placebo ranks show how unusual California's estimates are among other states. A causal significance claim depends on how comparable the placebo distribution is to California's untreated variation. The paper notes that smaller states may have more volatile employment. Ranks based on gaps scaled by pre-policy volatility, or computed within a donor set selected on pre-policy fit, should be reported alongside the original ranks. The number of eligible placebo states and the resulting limits on $p$-value resolution should be shown.
+\end{enumerate}
+
+\section{Minor Concerns}
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \textbf{Data releases.} The QCEW and QWI release identifiers given in the data section should also be included in table notes or a replication manifest so that revisions can be traced.
+\item \textbf{Units.} Table~1's $-2.89$ should be labeled as a percentage-point difference in employment growth from the indexed baseline. The conversion of the preferred estimates to job counts should be shown with the baseline count.
+\item \textbf{Wage denominator.} The elasticities should be labeled as ratios to changes in average weekly earnings. As noted in the paper, weekly earnings also reflect hours and workforce composition.
+\end{enumerate}
+
+\section{Presentation Feedback}
+\textbf{Overall assessment.} This was a clear and thorough replication. The raw-data reconstruction of Figure~1(b) and the side-by-side table made the results easy to verify. The automated scorecard was especially effective because the discrepancies were traced to the data vintage, and the extensions showed how much the choice of comparison can matter.
+
+\noindent\textbf{Potential improvements}
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \textbf{Main results (slides 8--10).} A small table with the one- and two-year medians by dataset could be added so the QCEW headline on slide~9 is seen alongside the smaller one-year QWI estimate and the convergence at two years.
+\item \textbf{Data revisions (slide 10).} The BLS release dates could be listed beside the scorecard, with one before-and-after table cell shown to illustrate the size of the revision.
+\item \textbf{Alternative comparisons (slides 11--13).} The March 2024 estimate could be labeled as an incremental comparison that may exclude anticipatory changes. The full-service result ($-0.46$) could be shown as a sensitivity check with possible spillovers. For the two synthetic controls, pre-policy fit and the largest donor weights could be shown alongside the estimates.
+\end{enumerate}
+
+\section{References}
+\noindent Clemens, J., Edwards, O., Meer, J., \& Nguyen, J. D. (2025, revised October 2026). \textit{Employment effects of California's fast food minimum wage: Evidence from the QCEW and QWI} (NBER Working Paper No.\ 34033). National Bureau of Economic Research.
+
+\medskip
+\noindent Lodha, N. (2026, November). \textit{Employment effects of California's fast food minimum wage: Evidence from the QCEW and QWI} [Student replication presentation]. STAT 5200, University of Pennsylvania. File \textit{Paper 3 - Replication Presentation.pdf}.
+
+\end{document}
