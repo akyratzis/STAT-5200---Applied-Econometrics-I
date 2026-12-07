@@ -1,0 +1,27 @@
+year,hhi,n_origins,group,row,spec,outcome,method,regressor,estimate,std_error,p_cluster,p_wild_bootstrap,n_obs,cluster,n_clusters
+2015,3270.95,46.4286,comparison,mean by year,,,,,,,,,,,
+2016,3171,50.5714,comparison,mean by year,,,,,,,,,,,
+2017,2870.57,52.4286,comparison,mean by year,,,,,,,,,,,
+2018,2920.47,52.5714,comparison,mean by year,,,,,,,,,,,
+2019,2936.83,54,comparison,mean by year,,,,,,,,,,,
+2020,3143.4,51.8571,comparison,mean by year,,,,,,,,,,,
+2021,2994.64,53,comparison,mean by year,,,,,,,,,,,
+2022,2757.19,54.8571,comparison,mean by year,,,,,,,,,,,
+2023,2441.52,57.8571,comparison,mean by year,,,,,,,,,,,
+2024,2115.43,56.7143,comparison,mean by year,,,,,,,,,,,
+2025,2397.2,55.7143,comparison,mean by year,,,,,,,,,,,
+2015,2288.38,28,exposed,mean by year,,,,,,,,,,,
+2016,2229.09,27.8571,exposed,mean by year,,,,,,,,,,,
+2017,2428.55,28.5714,exposed,mean by year,,,,,,,,,,,
+2018,2529.75,28.1429,exposed,mean by year,,,,,,,,,,,
+2019,2459.05,28.8571,exposed,mean by year,,,,,,,,,,,
+2020,2692.73,29.4286,exposed,mean by year,,,,,,,,,,,
+2021,2841.23,30.5714,exposed,mean by year,,,,,,,,,,,
+2022,2822.86,29,exposed,mean by year,,,,,,,,,,,
+2023,2553.78,31.7143,exposed,mean by year,,,,,,,,,,,
+2024,2333.25,31.5714,exposed,mean by year,,,,,,,,,,,
+2025,2110.14,35.1429,exposed,mean by year,,,,,,,,,,,
+,,,,regression,product + family x year FE,hhi,OLS,exp_lndc,398.289,150.568,0.0201933,0.0156016,154,hs6,14
+,,,,regression,product + family x year FE,n_origins,OLS,exp_lndc,-1.16993,0.882891,0.207953,0.138614,154,hs6,14
+,,,,regression,product + family x year FE,hhi,OLS,exp_post,656.757,310.726,0.0544483,0.0239024,154,hs6,14
+,,,,regression,product + family x year FE,n_origins,OLS,exp_post,-1.55044,1.48093,0.314205,0.222422,154,hs6,14

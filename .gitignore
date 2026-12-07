@@ -71,3 +71,9 @@ Replication Study/Paper - Replication Package/
 .Renviron
 .env
 *.secret
+
+# Project: raw UN Comtrade files (terms restrict redistribution). Re-downloaded
+# with Project/Python/comtrade_download.py; download_log.csv is tracked.
+Project/Data/Raw/Comtrade/*.csv.gz
+# The cleaned copy of the same flows (Data Processing/build_comtrade.py).
+Project/Data/Processed/comtrade_exports.parquet

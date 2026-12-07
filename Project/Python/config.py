@@ -33,6 +33,7 @@ TABLES_DIR = PROJECT_DIR / "Tables"
 PRODUCT_CODES_FILE = RAW_DIR / "Product_codes" / "product_codes.csv"
 CENSUS_RAW_DIR = RAW_DIR / "Census"     # one folder per HS6 product + log
 CONSTRUCTION_RAW_DIR = RAW_DIR / "Construction"   # construction spending
+COMTRADE_RAW_DIR = RAW_DIR / "Comtrade"  # annual exports, all countries
 
 # Processed datasets (built by Data Processing/build_panel.py).
 IMPORTS_PANEL_FILE = PROCESSED_DIR / "imports_hs6_month.parquet"
@@ -41,3 +42,7 @@ DATACENTER_FILE = PROCESSED_DIR / "datacenter_spending.parquet"
 # Estimation files (built by Data Processing/build_estimation.py).
 QUARTERLY_FILE = PROCESSED_DIR / "est_quarterly.parquet"
 MONTHLY_TARIFF_FILE = PROCESSED_DIR / "est_monthly_tariff.parquet"
+
+# Comtrade datasets (built by Data Processing/build_comtrade.py).
+COMTRADE_FILE = PROCESSED_DIR / "comtrade_exports.parquet"
+EST_COMTRADE_FILE = PROCESSED_DIR / "est_comtrade.parquet"

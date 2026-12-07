@@ -21,6 +21,14 @@ the same inputs and factories. Two shocks are studied:
   extended to transformers in August 2025) and fell after the Supreme Court
   ruling of February 2026.
 
+A second test uses UN Comtrade exports from every country: did exporters
+ship more of the large equipment to the US than to the rest of the world as
+US data-center spending grew? This separates US data-center demand from
+worldwide grid investment. A third part asks where the extra US imports
+came from: shares and concentration of supplier countries, and the demand
+response by supplier region, including China, which faced much higher
+tariffs than other suppliers.
+
 Background, the literature and the alternatives considered are in
 `Research_Questions.md`.
 
@@ -36,22 +44,33 @@ Project/
 │   ├── config.py                all file locations
 │   ├── census_download.py       step 1: US Census monthly imports
 │   ├── construction_download.py step 1: data-center construction spending
+│   ├── comtrade_download.py     step 1: UN Comtrade exports, all countries
 │   ├── Data Processing/         step 2: raw data -> Data/Processed
 │   │   ├── build_panel.py
-│   │   └── build_estimation.py
+│   │   ├── build_estimation.py
+│   │   └── build_comtrade.py
 │   └── Data Analysis/           step 3: Data/Processed -> Figures, Tables
-│       └── analysis.py
+│       ├── analysis.py          Census regressions
+│       ├── analysis_comtrade.py US-versus-rest-of-world regressions
+│       └── analysis_sourcing.py where the extra US imports came from
 ├── Data/
 │   ├── Raw/
 │   │   ├── Product_codes/       the products studied, size classes
 │   │   ├── Census/              imports by HS10 x country x month
+│   │   ├── Comtrade/            exports by country x partner x year
 │   │   └── Construction/        Census construction spending tables
 │   └── Processed/               datasets built in step 2
 ├── Figures/
 └── Tables/
 ```
 
-All data files are in the repository; none is larger than 3 MB.
+All data files are in the repository (none is larger than 10 MB), except
+the Comtrade flows, which UN Comtrade terms do not allow to be
+redistributed: the raw files and their cleaned copy
+(`Data/Processed/comtrade_exports.parquet`) are rebuilt with
+`comtrade_download.py` and `build_comtrade.py`. The download log (with
+checksums) and the estimation file, aggregated to US and rest of world, are
+tracked.
 
 ## Setup (once)
 
@@ -74,6 +93,14 @@ All data files are in the repository; none is larger than 3 MB.
    The script reads the key from this environment variable, sends it only to
    `api.census.gov`, and never prints or saves it.
 
+3. **A UN Comtrade key**, needed only to download the Comtrade data again
+   (the Penn subscription, or a free key from
+   <https://comtradedeveloper.un.org>), added the same way:
+
+   ```bash
+   export COMTRADE_API_KEY=your_key
+   ```
+
 All commands below are run from the `Python/` folder. The whole pipeline,
 without the downloads, runs in under a minute.
 
@@ -82,15 +109,17 @@ without the downloads, runs in under a minute.
 | Data | Source | Script | Output |
 |---|---|---|---|
 | US imports of the 16 products in `product_codes.csv`, by HS10 line, origin country and month, January 2015 – September 2026: value, units, duty collected | US Census Bureau, International Trade API, `timeseries/intltrade/imports/hs` | `census_download.py` | `Data/Raw/Census/<hs6>/imports_<hs6>_<year>.csv` (192 files), `download_log.csv` |
+| Exports of the 16 products by every reporting country to every partner, annual, 2014–2025: value (FOB) and net weight | UN Comtrade data API, `data/v1/get/C/A/HS`, exports as reported by the exporter | `comtrade_download.py` | `Data/Raw/Comtrade/comtrade_exports_<year>.csv.gz` (not tracked), `download_log.csv` |
 | Value of private construction put in place, monthly, January 2014 – October 2026, with a "Data center" series | US Census Bureau, construction spending tables (`privsatime.xlsx`, `privtime.xlsx`); the series is not in the Census API | `construction_download.py` | `Data/Raw/Construction/`, `download_log.csv` |
 
 ```bash
 ~/.venvs/stat5200/bin/python census_download.py
 ~/.venvs/stat5200/bin/python construction_download.py
+~/.venvs/stat5200/bin/python comtrade_download.py
 ```
 
 The import data were downloaded on 7 December 2026 (2024–2025 on
-19 November 2026); the logs record the time and SHA-256 of every file. The
+19 November 2026), the Comtrade data on 7 December 2026; the logs record the time and SHA-256 of every file. The
 Census revises past trade data once a year (April) and recent construction
 data every month.
 
@@ -99,6 +128,7 @@ data every month.
 ```bash
 ~/.venvs/stat5200/bin/python "Data Processing/build_panel.py"
 ~/.venvs/stat5200/bin/python "Data Processing/build_estimation.py"
+~/.venvs/stat5200/bin/python "Data Processing/build_comtrade.py"
 ```
 
 | Script | Output (`Data/Processed/`) | Content |
@@ -107,6 +137,8 @@ data every month.
 | | `datacenter_spending.parquet` | Data-center construction spending, monthly, seasonally adjusted annual rate |
 | `build_estimation.py` | `est_quarterly.parquet` | The 14 main-sample products × origin country × quarter, 2015Q1–2026Q3, zeros where a pair did not trade; log unit value with outliers flagged; log data-center spending |
 | | `est_monthly_tariff.parquet` | Product × country × month with trade, 2023–2026, with the collected tariff rate |
+| `build_comtrade.py` | `comtrade_exports.parquet` | Exports by exporter × destination country × HS6 × year, 2014–2025; non-country partners and the US as exporter dropped |
+| | `est_comtrade.parquet` | Main sample, the 109 exporters that report in all 12 years (97% of export value), destinations grouped into US and rest of world; zeros where a cell did not trade; log value per kg with outliers flagged |
 
 **Main sample.** 14 of the 16 downloaded products (`main_sample = 1` in
 `product_codes.csv`). Excluded: small transformers up to 1 kVA (850431),
@@ -125,6 +157,13 @@ drives and computer power supplies.
   equipment of different sizes within a product.
 - **Values exclude freight and duty.** The collected tariff is duty ÷ value
   of imports for consumption.
+- **Comtrade cross-check.** Exports to the US reported by the exporting
+  countries match US-reported Census imports within about 10% in every
+  year (`Tables/tab_8_comtrade_census_check.csv`). Comtrade reports net
+  weight, so its unit values are per kilogram rather than per unit. Reports
+  for 2025 were incomplete when downloaded (126 reporters against about 165
+  in earlier years; Taiwan and Vietnam missing), hence the balanced set of
+  exporters.
 - **HS6 codes are stable** over 2015–2026 for these products, so the
   analysis uses HS6 and needs no concordance of HS10 lines.
 
@@ -132,6 +171,8 @@ drives and computer power supplies.
 
 ```bash
 ~/.venvs/stat5200/bin/python "Data Analysis/analysis.py"
+~/.venvs/stat5200/bin/python "Data Analysis/analysis_comtrade.py"
+~/.venvs/stat5200/bin/python "Data Analysis/analysis_sourcing.py"
 ```
 
 | Output | Content |
@@ -145,6 +186,17 @@ drives and computer power supplies.
 | `Tables/tab_4_families.csv` | Demand-shock regressions family by family |
 | `Tables/tab_5_robustness.csv` | Dropping Mexico and Canada, ending in 2025, a post-2023 dummy as the shock, two-way clustering |
 | `Tables/event_study.csv` | The coefficients behind Figure 2 |
+| `Figures/fig_4_us_vs_row.pdf` | Exports of exposed vs comparison equipment, to the US and to the rest of the world |
+| `Figures/fig_5_event_study_us_vs_row.pdf` | Exposed × US by year, relative to 2022: log value per kg and export value |
+| `Tables/tab_6_us_vs_row.csv` | US vs rest of world: export value, net weight (PPML), log value per kg (OLS), and with a China interaction |
+| `Tables/tab_7_us_vs_row_robustness.csv` | Ending in 2024, post-2023 dummy, dropping China, dropping Mexico and Canada, clustering by exporter, two-way clustering |
+| `Tables/tab_8_comtrade_census_check.csv` | Comtrade exports to the US vs Census US imports, by year and group |
+| `Tables/tab_9_us_share_by_exporter.csv` | The 15 largest exporters of exposed equipment: export value and share going to the US, 2015–19 vs 2023–25 |
+| `Tables/event_study_us_vs_row.csv` | The coefficients behind Figure 5 |
+| `Figures/fig_6_sourcing_shares.pdf` | Shares of US imports by supplier region and year, exposed vs comparison |
+| `Tables/tab_10_sourcing_shares.csv` | Shares of US imports by supplier region, 2015–19, 2020–22, 2023–25 and 2026, with the tariff collected in 2025 |
+| `Tables/tab_11_concentration.csv` | Concentration of supplier countries (HHI) and number of origins by year; regressions on exposed × log data-center spending and exposed × post-2023 |
+| `Tables/tab_12_sourcing_regressions.csv` | The demand regression with the shock interacted with each supplier region (import value, units, log unit value), and China vs the average of the other regions |
 
 Every regression has product × country, country × period and family ×
 period fixed effects. Pooled regressions cluster standard errors by product
@@ -153,3 +205,21 @@ period fixed effects. Pooled regressions cluster standard errors by product
 effects directly, so the fixed effects are partialled out first
 (Frisch–Waugh), which leaves the coefficients unchanged. Family-level
 regressions have 2–5 products, so they cluster by origin country.
+
+The Comtrade regressions have four sets of fixed effects: exporter ×
+product × destination, exporter × product × year (each exporter's capacity
+and worldwide demand for each product), exporter × destination × year
+(tariffs and exchange rates common to an exporter's US sales) and family ×
+destination × year. The regressor, exposed × US × log data-center spending,
+varies by product, destination and year, so standard errors are clustered
+by product (14 clusters); clustering by exporter (109 clusters) gives much
+smaller standard errors and is reported only as a robustness check. They
+take about a minute.
+
+The sourcing regressions group origin countries into six regions: China;
+Mexico and Canada; Korea, Japan and Taiwan; South and Southeast Asia;
+Europe (with Turkey); rest of world. They use the fixed effects and
+clustering of `analysis.py`. Because of the country × quarter fixed
+effects, the China coefficient compares large with small equipment within
+China: it does not measure China's overall loss of US market share, which
+is absorbed by those fixed effects.

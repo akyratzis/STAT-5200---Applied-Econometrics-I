@@ -1,0 +1,8 @@
+spec,outcome,method,regressor,estimate,std_error,p_cluster,p_wild_bootstrap,n_obs,cluster,n_clusters
+(1),export value,PPML,x,0.253328,0.172961,0.143015,,21718,hs6,14
+(2),net weight,PPML,x,0.0185472,0.26453,0.944103,,21185,hs6,14
+(3),log unit value per kg,OLS,x,-0.0512012,0.0237153,0.050126,0.0333033,11954,hs6,14
+(4),export value,PPML,x,0.242732,0.182836,0.184313,,21718,hs6,14
+(4),export value,PPML,x_china,0.0779397,0.170228,0.647057,,21718,hs6,14
+(5),log unit value per kg,OLS,x,-0.0495193,0.0234371,0.0545238,0.0359036,11954,hs6,14
+(5),log unit value per kg,OLS,x_china,-0.052416,0.0487297,0.301644,0.265227,11954,hs6,14

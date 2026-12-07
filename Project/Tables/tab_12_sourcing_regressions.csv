@@ -1,0 +1,20 @@
+spec,outcome,method,regressor,estimate,std_error,p_cluster,p_wild_bootstrap,n_obs,cluster,n_clusters,region
+by region,import value,PPML,x0,0.981602,0.170266,8.15985e-09,,40006,hs6,14,China
+by region,import value,PPML,x1,0.283938,0.0719357,7.91004e-05,,40006,hs6,14,Mexico and Canada
+by region,import value,PPML,x2,0.299185,0.251941,0.235022,,40006,hs6,14,"Korea, Japan and Taiwan"
+by region,import value,PPML,x3,0.986797,0.394007,0.0122618,,40006,hs6,14,South and Southeast Asia
+by region,import value,PPML,x4,0.21176,0.111037,0.056506,,40006,hs6,14,Europe
+by region,import value,PPML,x5,0.463059,0.250969,0.0650249,,40006,hs6,14,Rest of world
+by region,units,PPML,x0,0.098618,0.212154,0.642044,,39983,hs6,14,China
+by region,units,PPML,x1,-0.117285,0.179076,0.512501,,39983,hs6,14,Mexico and Canada
+by region,units,PPML,x2,-0.334733,0.458964,0.465805,,39983,hs6,14,"Korea, Japan and Taiwan"
+by region,units,PPML,x3,0.575417,0.272928,0.0350042,,39983,hs6,14,South and Southeast Asia
+by region,units,PPML,x4,0.134163,0.108243,0.215178,,39983,hs6,14,Europe
+by region,units,PPML,x5,-0.774677,0.143997,7.45619e-08,,39983,hs6,14,Rest of world
+by region,log unit value,OLS,x0,0.0633145,0.307107,0.839856,0.833183,17660,hs6,14,China
+by region,log unit value,OLS,x1,0.0633298,0.0862084,0.475618,0.430843,17660,hs6,14,Mexico and Canada
+by region,log unit value,OLS,x2,0.149633,0.203127,0.47442,0.448445,17660,hs6,14,"Korea, Japan and Taiwan"
+by region,log unit value,OLS,x3,-0.113177,0.303625,0.715338,0.691869,17660,hs6,14,South and Southeast Asia
+by region,log unit value,OLS,x4,0.0150629,0.0711261,0.835565,0.818682,17660,hs6,14,Europe
+by region,log unit value,OLS,x5,0.162856,0.0846907,0.0766691,0.106711,17660,hs6,14,Rest of world
+China minus average of other regions,import value,PPML,contrast,0.532655,0.0918029,6.15324e-05,,40006,hs6,14,China vs others
