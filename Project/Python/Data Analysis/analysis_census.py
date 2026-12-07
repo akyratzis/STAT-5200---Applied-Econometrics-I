@@ -31,15 +31,15 @@ so there standard errors are clustered by origin country.
 
 Input : Data/Processed/est_quarterly.parquet, est_monthly_tariff.parquet,
         datacenter_spending.parquet (Data Processing/build_estimation.py)
-Output: Figures/fig_1_datacenter_imports.pdf
-        Figures/fig_2_event_study.pdf
-        Figures/fig_3_tariffs.pdf
-        Tables/tab_1_descriptives.csv
-        Tables/tab_2_demand.csv
-        Tables/tab_3_tariff.csv
-        Tables/tab_4_families.csv
-        Tables/tab_5_robustness.csv
-        Tables/event_study.csv
+Output: Figures/fig_01_datacenter_imports.pdf
+        Figures/fig_02_event_study.pdf
+        Figures/fig_03_tariffs.pdf
+        Tables/tab_01_descriptives.csv
+        Tables/tab_02_demand.csv
+        Tables/tab_03_tariff.csv
+        Tables/tab_04_families.csv
+        Tables/tab_05_robustness.csv
+        Tables/tab_06_event_study.csv
 """
 
 import sys
@@ -371,33 +371,33 @@ def main():
     q, m = load()
 
     tables = {
-        "tab_1_descriptives": table_descriptives(q),
-        "tab_2_demand": table_demand(q),
-        "tab_3_tariff": table_tariff(m),
-        "tab_4_families": table_families(q),
-        "tab_5_robustness": table_robustness(q),
+        "tab_01_descriptives": table_descriptives(q),
+        "tab_02_demand": table_demand(q),
+        "tab_03_tariff": table_tariff(m),
+        "tab_04_families": table_families(q),
+        "tab_05_robustness": table_robustness(q),
     }
     es = event_study(q)
-    tables["event_study"] = es
+    tables["tab_06_event_study"] = es
     for name, t in tables.items():
         t.to_csv(TABLES_DIR / f"{name}.csv", index=False, float_format="%.6g")
 
-    for name, fig in {"fig_1_datacenter_imports": fig_datacenter_imports(q),
-                      "fig_2_event_study": fig_event_study(es),
-                      "fig_3_tariffs": fig_tariffs(m)}.items():
+    for name, fig in {"fig_01_datacenter_imports": fig_datacenter_imports(q),
+                      "fig_02_event_study": fig_event_study(es),
+                      "fig_03_tariffs": fig_tariffs(m)}.items():
         fig.savefig(FIGURES_DIR / f"{name}.pdf")
         plt.close(fig)
 
     pd.set_option("display.width", 200, "display.max_columns", 20)
     cols = ["spec", "outcome", "method", "regressor", "estimate", "std_error",
             "p_cluster", "p_wild_bootstrap", "n_obs", "n_clusters"]
-    for name in ["tab_2_demand", "tab_3_tariff", "tab_4_families",
-                 "tab_5_robustness"]:
+    for name in ["tab_02_demand", "tab_03_tariff", "tab_04_families",
+                 "tab_05_robustness"]:
         print(f"\n{name}")
         print(tables[name][cols].round(4).to_string(index=False))
-    print("\ntab_1_descriptives")
-    print(tables["tab_1_descriptives"].round(1).to_string(index=False))
-    print("\nevent_study")
+    print("\ntab_01_descriptives")
+    print(tables["tab_01_descriptives"].round(1).to_string(index=False))
+    print("\ntab_06_event_study")
     print(es.round(3).to_string(index=False))
 
 

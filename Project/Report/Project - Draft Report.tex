@@ -1,0 +1,191 @@
+% Draft report: data, regressions and first results.
+% Compiled in Overleaf. Figures are read from ../Figures; the numbers in the
+% tables are typed by hand from ../Tables (re-check them after every rerun).
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\graphicspath{{../Figures/}}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\title{AI Data Centers and US Imports of Grid Power Equipment\\[0.2em]
+\large Draft: data, regressions and first results}
+\author{Apostolos Kyratzis - 13130833}
+\date{STAT 5200, Fall 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section*{Question}
+Did the AI data-center boom pull in US imports of grid power equipment
+(transformers, generator sets, switchgear, circuit breakers), did it raise
+their prices, and which countries supplied the extra demand? Within each
+product family I compare the large size classes that data centers and
+utilities buy (\emph{exposed}) with the small size classes of the same
+product (\emph{comparison}), which use the same inputs and factories.
+
+\section*{Data}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{US imports} (US Census Bureau, International Trade API):
+  monthly value, units and duty collected by 10-digit product and origin
+  country, January 2015 -- September 2026. I keep 14 HS6 products in five
+  families (7 exposed, 7 comparison), 208 origin countries.
+\item \textbf{Data-center demand} (US Census Bureau, construction spending):
+  monthly private data-center construction spending, which rose from
+  \$2.7bn in 2015 to \$50bn in 2025 (\$105bn annual rate in October 2026).
+\item \textbf{Exports of every country} (UN Comtrade): annual exports of the
+  same products by exporter and destination, 2014--2025; 109 exporters that
+  report in every year (97\% of world exports). Their exports to the US
+  match US-reported imports within 10\% in every year.
+\end{itemize}
+US imports of the exposed products rose from \$1.9bn a year in 2015--19 to
+\$6.8bn in 2023--25 (+263\%); comparison products grew from \$13.0bn to
+\$23.4bn (+80\%). Figure~\ref{fig:raw} shows the two series.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_01_datacenter_imports.pdf}
+\vspace{-0.6em}
+\caption{US data-center construction spending (A) and US imports of
+exposed vs comparison equipment (B).}
+\label{fig:raw}
+\end{figure}
+
+\section*{Regressions}
+\textbf{(1) Demand shock, US imports} ($p$ product, $c$ origin, $t$ quarter,
+$f$ family):
+\[
+y_{pct} = \beta\,\text{Exposed}_p \times \ln \text{DC}_t
+  + \alpha_{pc} + \delta_{ct} + \gamma_{ft} + \varepsilon_{pct},
+\]
+where DC is data-center spending (12-month average). The fixed effects
+absorb each supplier's usual level ($\alpha$), shocks common to a country
+such as exchange rates or country-wide tariffs ($\delta$), and shocks common
+to a family such as copper prices ($\gamma$). $y$ is the log unit value
+(OLS), units or import value (Poisson PPML, zeros kept). An event-study
+version replaces $\ln \text{DC}_t$ with year dummies (base 2022).
+
+\textbf{(2) US vs rest of world, Comtrade exports} ($d \in$ \{US, rest of
+world\}, $t$ year):
+\[
+y_{cpdt} = \beta\,\text{Exposed}_p \times \text{US}_d \times \ln \text{DC}_t
+  + \alpha_{cpd} + \lambda_{cpt} + \mu_{cdt} + \gamma_{fdt} + \varepsilon_{cpdt}.
+\]
+$\lambda_{cpt}$ holds fixed each exporter's capacity and worldwide demand
+for each product, so $\beta$ measures whether large equipment was shifted
+towards the US specifically, not whether grid investment rose everywhere.
+
+\textbf{(3) Sourcing}: regression (1) with the shock interacted with six
+supplier regions.
+
+\textbf{Inference.} Standard errors are clustered by HS6 product (14
+clusters); because there are few clusters, OLS results also report wild
+cluster bootstrap $p$-values (Webb weights, 9,999 draws).
+
+\section*{First results}
+
+\begin{table}[h]
+\centering\small
+\caption{Data-center spending and power-equipment trade}
+\label{tab:main}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{US imports (Census)} & \multicolumn{3}{c}{Exports, US vs rest of world (Comtrade)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Log unit value & Units & Value & Value & Net weight & Log value per kg \\
+ & (1) OLS & (2) PPML & (3) PPML & (4) PPML & (5) PPML & (6) OLS \\
+\midrule
+Exposed $\times$ ln DC & 0.044 & $-0.222$ & 0.312*** & & & \\
+ & (0.057) & (0.297) & (0.089) & & & \\
+Exposed $\times$ US $\times$ ln DC & & & & 0.253 & 0.019 & $-0.051$* \\
+ & & & & (0.173) & (0.265) & (0.024) \\
+Wild bootstrap $p$ & 0.42 & & & & & 0.03 \\
+Observations & 17,660 & 39,983 & 40,006 & 21,718 & 21,185 & 11,954 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+\parbox{0.97\textwidth}{\footnotesize Notes: Columns 1--3: product $\times$
+country $\times$ quarter, 2015Q1--2026Q3, with product--country,
+country--quarter and family--quarter fixed effects. Columns 4--6: exporter
+$\times$ product $\times$ destination (US, rest of world) $\times$ year,
+2014--2025, with the four sets of fixed effects in regression (2). Standard
+errors clustered by product (14 clusters) in parentheses. * $p<0.10$,
+** $p<0.05$, *** $p<0.01$.}
+\end{table}
+
+\textbf{Quantities and value, not prices.} Imports of exposed equipment rose
+with data-center spending: a 10\% increase in spending goes with about
+3\% more import value relative to the comparison sizes (column 3). There is
+no detectable effect on unit values (column 1) or on unit counts, which
+mix very different sizes within a product. The event study
+(Figure~\ref{fig:es}) is flat before 2022 and rises to 0.58 in 2025 and
+1.03 in 2026; unit values show no break.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_02_event_study.pdf}
+\vspace{-0.6em}
+\caption{Event study: exposed vs comparison by year, relative to 2022, with
+95\% confidence intervals.}
+\label{fig:es}
+\end{figure}
+
+\textbf{US-specific, but imprecise.} Measured against each exporter's sales
+to the rest of the world, the shift of large equipment towards the US has a
+similar size (0.25, column 4) but is not significant with 14 clusters
+($p=0.14$), and in the yearly version it appears only in 2025. Value per
+kilogram did not rise in the US relative to elsewhere (column 6).
+
+\textbf{Who supplied it.} Table~\ref{tab:src} shows that Korea, Japan and
+Taiwan, Brazil (rest of world) and South and Southeast Asia gained share in
+the exposed products, while Europe and Mexico--Canada lost share. China
+lost most of its share in the \emph{small} sizes (14.7\% $\rightarrow$
+4.2\%), where substitutes are easy to find, but kept its small share of the
+large sizes despite a 47\% tariff. The large China coefficient reflects
+this contrast within China, not a larger Chinese share of the boom.
+
+\begin{table}[h]
+\centering\small
+\caption{Supplier regions of exposed equipment}
+\label{tab:src}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{Share of US imports (\%)} & Tariff paid & Exposed $\times$ ln DC \\
+\cmidrule(lr){2-4}
+Region & 2015--19 & 2023--25 & 2026 & 2025 (\%) & $\times$ region (PPML) \\
+\midrule
+China                    & 3.3  & 3.4  & 4.8  & 46.9 & 0.982*** (0.170) \\
+Mexico and Canada        & 41.2 & 39.1 & 37.5 & 2.0  & 0.284*** (0.072) \\
+Korea, Japan and Taiwan  & 16.5 & 18.7 & 20.4 & 7.4  & 0.299 \phantom{***}(0.252) \\
+South and Southeast Asia & 0.7  & 1.8  & 2.6  & 14.8 & 0.987** \phantom{*}(0.394) \\
+Europe                   & 35.4 & 27.7 & 25.6 & 9.2  & 0.212* \phantom{**}(0.111) \\
+Rest of world            & 3.0  & 9.3  & 9.1  & 12.5 & 0.463* \phantom{**}(0.251) \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+\parbox{0.97\textwidth}{\footnotesize Notes: Shares of US import value of
+the seven exposed products; 2026 is January--September. Tariff paid is duty
+collected over the value of imports for consumption. Last column: import
+value regression (1) with the shock interacted with each region; standard
+errors clustered by product in parentheses.}
+\end{table}
+
+\textbf{Tariffs.} Across all origins, a higher collected tariff goes with
+much lower imports (elasticity of import value $-3.8$, 2023--2026), but
+imports of exposed equipment fall far less (interaction $+2.8$, both
+$p<0.01$), consistent with buyers who cannot easily wait or substitute.
+
+\textbf{Caveats.} Only 14 product clusters; unit values per unit mix sizes;
+utility grid investment and the 2025 tariffs move at the same time as
+data-center spending; Comtrade 2025 reports are incomplete.
+
+\textbf{Code and data:}
+\url{https://github.com/akyratzis/STAT-5200---Applied-Econometrics-I/tree/main/Project}
+
+\end{document}

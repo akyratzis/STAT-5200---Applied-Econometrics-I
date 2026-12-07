@@ -23,21 +23,21 @@ Countries are grouped into six supplier regions:
    lndc also rises steadily before 2023, when concentration trends differ.
 
 3. Who supplied the boom. The quarterly demand regression of
-   analysis.py with the shock interacted with each region:
+   analysis_census.py with the shock interacted with each region:
        y_pct = sum_r b_r * exposed_p x lndc_t x 1[c in r]
                + a_pc + d_ct + e_ft + u
    b_r is the response of imports from region r. The bystander question
    is whether b_China is smaller than for the other regions: China paid
    tariffs of 25-50% throughout, other suppliers far less.
 
-Inference as in analysis.py: clustered by HS6 product (14 clusters); OLS
+Inference as in analysis_census.py: clustered by HS6 product (14 clusters); OLS
 also gets the wild cluster bootstrap.
 
 Input : Data/Processed/est_quarterly.parquet, imports_hs6_month.parquet
-Output: Tables/tab_10_sourcing_shares.csv
-        Tables/tab_11_concentration.csv
-        Tables/tab_12_sourcing_regressions.csv
-        Figures/fig_6_sourcing_shares.pdf
+Output: Tables/tab_12_sourcing_shares.csv
+        Tables/tab_13_concentration.csv
+        Tables/tab_14_sourcing_regressions.csv
+        Figures/fig_06_sourcing_shares.pdf
 """
 
 import sys
@@ -54,7 +54,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analysis import load, rows, wild_p  # noqa: E402
+from analysis_census import load, rows, wild_p  # noqa: E402
 from config import FIGURES_DIR, IMPORTS_PANEL_FILE, TABLES_DIR  # noqa: E402
 
 warnings.filterwarnings("ignore")
@@ -222,25 +222,25 @@ def main():
     p = monthly()
     q, _ = load()
     h = concentration(p)
-    tables = {"tab_10_sourcing_shares": table_shares(p),
-              "tab_11_concentration": table_concentration(h),
-              "tab_12_sourcing_regressions": table_regressions(q)}
+    tables = {"tab_12_sourcing_shares": table_shares(p),
+              "tab_13_concentration": table_concentration(h),
+              "tab_14_sourcing_regressions": table_regressions(q)}
     for name, t in tables.items():
         t.to_csv(TABLES_DIR / f"{name}.csv", index=False, float_format="%.6g")
     fig = fig_shares(p)
-    fig.savefig(FIGURES_DIR / "fig_6_sourcing_shares.pdf",
+    fig.savefig(FIGURES_DIR / "fig_06_sourcing_shares.pdf",
                 bbox_inches="tight")
     plt.close(fig)
 
     pd.set_option("display.width", 220, "display.max_columns", 20)
     print("\ntab_10_sourcing_shares")
-    print(tables["tab_10_sourcing_shares"].round(1).to_string(index=False))
+    print(tables["tab_12_sourcing_shares"].round(1).to_string(index=False))
     print("\ntab_11_concentration")
-    print(tables["tab_11_concentration"].round(3).to_string(index=False))
+    print(tables["tab_13_concentration"].round(3).to_string(index=False))
     cols = ["outcome", "method", "region", "estimate", "std_error",
             "p_cluster", "p_wild_bootstrap", "n_obs"]
     print("\ntab_12_sourcing_regressions")
-    print(tables["tab_12_sourcing_regressions"][cols].round(4)
+    print(tables["tab_14_sourcing_regressions"][cols].round(4)
           .to_string(index=False))
 
 

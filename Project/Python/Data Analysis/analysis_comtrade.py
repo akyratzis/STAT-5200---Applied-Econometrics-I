@@ -36,10 +36,10 @@ cluster bootstrap. Robustness clusters by exporter.
 
 Input : Data/Processed/est_comtrade.parquet, comtrade_exports.parquet
         (Data Processing/build_comtrade.py), imports_hs6_month.parquet
-Output: Tables/tab_6_us_vs_row.csv, tab_7_us_vs_row_robustness.csv,
-        tab_8_comtrade_census_check.csv, tab_9_us_share_by_exporter.csv,
-        event_study_us_vs_row.csv
-        Figures/fig_4_us_vs_row.pdf, fig_5_event_study_us_vs_row.pdf
+Output: Tables/tab_07_us_vs_row.csv, tab_08_us_vs_row_robustness.csv,
+        tab_09_us_vs_row_event_study.csv, tab_10_comtrade_census_check.csv,
+        tab_11_us_share_by_exporter.csv
+        Figures/fig_04_us_vs_row.pdf, fig_05_us_vs_row_event_study.pdf
 """
 
 import sys
@@ -56,7 +56,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analysis import (BASE_YEAR, COMPARISON_COLOR, EXPOSED_COLOR,  # noqa: E402
+from analysis_census import (BASE_YEAR, COMPARISON_COLOR, EXPOSED_COLOR,  # noqa: E402
                       rows, wild_p)
 from config import (COMTRADE_FILE, EST_COMTRADE_FILE, FIGURES_DIR,  # noqa: E402
                     IMPORTS_PANEL_FILE, PRODUCT_CODES_FILE, TABLES_DIR)
@@ -252,16 +252,16 @@ def fig_event_study(es):
 
 def main():
     e = load()
-    tables = {"tab_6_us_vs_row": table_main(e),
-              "tab_7_us_vs_row_robustness": table_robustness(e),
-              "tab_8_comtrade_census_check": census_check(),
-              "tab_9_us_share_by_exporter": us_share_by_exporter(e)}
     es = event_study(e)
-    tables["event_study_us_vs_row"] = es
+    tables = {"tab_07_us_vs_row": table_main(e),
+              "tab_08_us_vs_row_robustness": table_robustness(e),
+              "tab_09_us_vs_row_event_study": es,
+              "tab_10_comtrade_census_check": census_check(),
+              "tab_11_us_share_by_exporter": us_share_by_exporter(e)}
     for name, t in tables.items():
         t.to_csv(TABLES_DIR / f"{name}.csv", index=False, float_format="%.6g")
-    for name, fig in {"fig_4_us_vs_row": fig_us_vs_row(e),
-                      "fig_5_event_study_us_vs_row": fig_event_study(es)
+    for name, fig in {"fig_04_us_vs_row": fig_us_vs_row(e),
+                      "fig_05_us_vs_row_event_study": fig_event_study(es)
                       }.items():
         fig.savefig(FIGURES_DIR / f"{name}.pdf")
         plt.close(fig)
@@ -269,13 +269,13 @@ def main():
     pd.set_option("display.width", 220, "display.max_columns", 20)
     cols = ["spec", "outcome", "method", "regressor", "estimate", "std_error",
             "p_cluster", "p_wild_bootstrap", "n_obs", "cluster", "n_clusters"]
-    for name in ["tab_6_us_vs_row", "tab_7_us_vs_row_robustness"]:
+    for name in ["tab_07_us_vs_row", "tab_08_us_vs_row_robustness"]:
         print(f"\n{name}")
         print(tables[name][cols].round(4).to_string(index=False))
-    for name in ["tab_8_comtrade_census_check", "tab_9_us_share_by_exporter"]:
+    for name in ["tab_10_comtrade_census_check", "tab_11_us_share_by_exporter"]:
         print(f"\n{name}")
         print(tables[name].round(2).to_string(index=False))
-    print("\nevent_study_us_vs_row")
+    print("\ntab_09_us_vs_row_event_study")
     print(es.round(3).to_string(index=False))
 
 

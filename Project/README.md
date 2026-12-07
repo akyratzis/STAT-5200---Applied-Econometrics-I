@@ -37,7 +37,7 @@ Background, the literature and the alternatives considered are in
 ```
 Project/
 ├── README.md
-├── Research_Questions.md        literature, candidate questions, plan
+├── Research_Questions.md        planning notes: literature, candidate questions
 ├── requirements.txt             pinned Python packages
 ├── Project.pdf                  the assignment
 ├── Python/
@@ -50,7 +50,7 @@ Project/
 │   │   ├── build_estimation.py
 │   │   └── build_comtrade.py
 │   └── Data Analysis/           step 3: Data/Processed -> Figures, Tables
-│       ├── analysis.py          Census regressions
+│       ├── analysis_census.py   Census regressions
 │       ├── analysis_comtrade.py US-versus-rest-of-world regressions
 │       └── analysis_sourcing.py where the extra US imports came from
 ├── Data/
@@ -60,9 +60,15 @@ Project/
 │   │   ├── Comtrade/            exports by country x partner x year
 │   │   └── Construction/        Census construction spending tables
 │   └── Processed/               datasets built in step 2
-├── Figures/
-└── Tables/
+├── Figures/                     fig_01 ... fig_06 (PDF)
+├── Tables/                      tab_01 ... tab_14 (CSV)
+└── Report/                      the LaTeX report (compiled in Overleaf)
 ```
+
+Outputs are numbered in pipeline order: 01–06 come from
+`analysis_census.py`, 07–11 from `analysis_comtrade.py` and 12–14 from
+`analysis_sourcing.py` (figures 01–03, 04–05 and 06). The numbers in the
+report need not match.
 
 All data files are in the repository (none is larger than 10 MB), except
 the Comtrade flows, which UN Comtrade terms do not allow to be
@@ -159,7 +165,7 @@ drives and computer power supplies.
   of imports for consumption.
 - **Comtrade cross-check.** Exports to the US reported by the exporting
   countries match US-reported Census imports within about 10% in every
-  year (`Tables/tab_8_comtrade_census_check.csv`). Comtrade reports net
+  year (`Tables/tab_10_comtrade_census_check.csv`). Comtrade reports net
   weight, so its unit values are per kilogram rather than per unit. Reports
   for 2025 were incomplete when downloaded (126 reporters against about 165
   in earlier years; Taiwan and Vietnam missing), hence the balanced set of
@@ -177,26 +183,26 @@ drives and computer power supplies.
 
 | Output | Content |
 |---|---|
-| `Figures/fig_1_datacenter_imports.pdf` | Data-center spending; imports of exposed vs comparison equipment |
-| `Figures/fig_2_event_study.pdf` | Exposed vs comparison by year, relative to 2022: log unit value and import value |
-| `Figures/fig_3_tariffs.pdf` | Tariff collected by month, exposed vs comparison, with the policy dates |
-| `Tables/tab_1_descriptives.csv` | Imports, units, unit values and number of origins by family and group, 2015–19 vs 2023–25 |
-| `Tables/tab_2_demand.csv` | Demand shock: log unit value (OLS, unweighted and value-weighted), units and import value (PPML) |
-| `Tables/tab_3_tariff.csv` | Tariff shock: log unit value, units and import value on ln(1 + tariff) and its interaction with exposure |
-| `Tables/tab_4_families.csv` | Demand-shock regressions family by family |
-| `Tables/tab_5_robustness.csv` | Dropping Mexico and Canada, ending in 2025, a post-2023 dummy as the shock, two-way clustering |
-| `Tables/event_study.csv` | The coefficients behind Figure 2 |
-| `Figures/fig_4_us_vs_row.pdf` | Exports of exposed vs comparison equipment, to the US and to the rest of the world |
-| `Figures/fig_5_event_study_us_vs_row.pdf` | Exposed × US by year, relative to 2022: log value per kg and export value |
-| `Tables/tab_6_us_vs_row.csv` | US vs rest of world: export value, net weight (PPML), log value per kg (OLS), and with a China interaction |
-| `Tables/tab_7_us_vs_row_robustness.csv` | Ending in 2024, post-2023 dummy, dropping China, dropping Mexico and Canada, clustering by exporter, two-way clustering |
-| `Tables/tab_8_comtrade_census_check.csv` | Comtrade exports to the US vs Census US imports, by year and group |
-| `Tables/tab_9_us_share_by_exporter.csv` | The 15 largest exporters of exposed equipment: export value and share going to the US, 2015–19 vs 2023–25 |
-| `Tables/event_study_us_vs_row.csv` | The coefficients behind Figure 5 |
-| `Figures/fig_6_sourcing_shares.pdf` | Shares of US imports by supplier region and year, exposed vs comparison |
-| `Tables/tab_10_sourcing_shares.csv` | Shares of US imports by supplier region, 2015–19, 2020–22, 2023–25 and 2026, with the tariff collected in 2025 |
-| `Tables/tab_11_concentration.csv` | Concentration of supplier countries (HHI) and number of origins by year; regressions on exposed × log data-center spending and exposed × post-2023 |
-| `Tables/tab_12_sourcing_regressions.csv` | The demand regression with the shock interacted with each supplier region (import value, units, log unit value), and China vs the average of the other regions |
+| `Figures/fig_01_datacenter_imports.pdf` | Data-center spending; imports of exposed vs comparison equipment |
+| `Figures/fig_02_event_study.pdf` | Exposed vs comparison by year, relative to 2022: log unit value and import value |
+| `Figures/fig_03_tariffs.pdf` | Tariff collected by month, exposed vs comparison, with the policy dates |
+| `Tables/tab_01_descriptives.csv` | Imports, units, unit values and number of origins by family and group, 2015–19 vs 2023–25 |
+| `Tables/tab_02_demand.csv` | Demand shock: log unit value (OLS, unweighted and value-weighted), units and import value (PPML) |
+| `Tables/tab_03_tariff.csv` | Tariff shock: log unit value, units and import value on ln(1 + tariff) and its interaction with exposure |
+| `Tables/tab_04_families.csv` | Demand-shock regressions family by family |
+| `Tables/tab_05_robustness.csv` | Dropping Mexico and Canada, ending in 2025, a post-2023 dummy as the shock, two-way clustering |
+| `Tables/tab_06_event_study.csv` | The coefficients behind Figure 2 |
+| `Figures/fig_04_us_vs_row.pdf` | Exports of exposed vs comparison equipment, to the US and to the rest of the world |
+| `Figures/fig_05_us_vs_row_event_study.pdf` | Exposed × US by year, relative to 2022: log value per kg and export value |
+| `Tables/tab_07_us_vs_row.csv` | US vs rest of world: export value, net weight (PPML), log value per kg (OLS), and with a China interaction |
+| `Tables/tab_08_us_vs_row_robustness.csv` | Ending in 2024, post-2023 dummy, dropping China, dropping Mexico and Canada, clustering by exporter, two-way clustering |
+| `Tables/tab_09_us_vs_row_event_study.csv` | The coefficients behind Figure 5 |
+| `Tables/tab_10_comtrade_census_check.csv` | Comtrade exports to the US vs Census US imports, by year and group |
+| `Tables/tab_11_us_share_by_exporter.csv` | The 15 largest exporters of exposed equipment: export value and share going to the US, 2015–19 vs 2023–25 |
+| `Figures/fig_06_sourcing_shares.pdf` | Shares of US imports by supplier region and year, exposed vs comparison |
+| `Tables/tab_12_sourcing_shares.csv` | Shares of US imports by supplier region, 2015–19, 2020–22, 2023–25 and 2026, with the tariff collected in 2025 |
+| `Tables/tab_13_concentration.csv` | Concentration of supplier countries (HHI) and number of origins by year; regressions on exposed × log data-center spending and exposed × post-2023 |
+| `Tables/tab_14_sourcing_regressions.csv` | The demand regression with the shock interacted with each supplier region (import value, units, log unit value), and China vs the average of the other regions |
 
 Every regression has product × country, country × period and family ×
 period fixed effects. Pooled regressions cluster standard errors by product
@@ -219,7 +225,7 @@ take about a minute.
 The sourcing regressions group origin countries into six regions: China;
 Mexico and Canada; Korea, Japan and Taiwan; South and Southeast Asia;
 Europe (with Turkey); rest of world. They use the fixed effects and
-clustering of `analysis.py`. Because of the country × quarter fixed
+clustering of `analysis_census.py`. Because of the country × quarter fixed
 effects, the China coefficient compares large with small equipment within
 China: it does not measure China's overall loss of US market share, which
 is absorbed by those fixed effects.

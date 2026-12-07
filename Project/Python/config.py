@@ -2,10 +2,12 @@
 Paths shared by all project scripts.
 
 Scripts
-    Python/config.py               this file
-    Python/census_download.py      step 1: downloads US Census monthly imports
-    Python/Data Processing/        step 2: raw data -> Data/Processed
-    Python/Data Analysis/          step 3: Data/Processed -> Figures and Tables
+    Python/config.py                 this file
+    Python/census_download.py        step 1: US Census monthly imports
+    Python/construction_download.py  step 1: data-center construction spending
+    Python/comtrade_download.py      step 1: UN Comtrade annual exports
+    Python/Data Processing/          step 2: raw data -> Data/Processed
+    Python/Data Analysis/            step 3: Data/Processed -> Figures, Tables
 
 Scripts in the subfolders import this file with
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -15,6 +17,9 @@ Everything lives inside this repository (Project/):
     Data/Raw/Product_codes   the HS6 products studied and their size classes
     Data/Raw/Census          monthly US imports by HS10 product and country,
                              as served by the Census API, and the download log
+    Data/Raw/Construction    Census construction spending tables
+    Data/Raw/Comtrade        annual exports by country and partner (UN
+                             Comtrade API; data files not tracked)
     Data/Processed           datasets built by the Data Processing scripts
     Figures, Tables          outputs of the Data Analysis scripts
 """
