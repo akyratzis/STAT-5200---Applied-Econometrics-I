@@ -26,7 +26,8 @@ I examine import value, physical units and unit values, then compare
 exports by destination and examine supplier shares and collected tariffs.
 
 Waugh (2026) documents rapid growth in trade in goods used in AI
-infrastructure \cite{waugh}. I focus on power equipment and measure
+infrastructure and finds that Mexico and Taiwan account for about half of
+US trade in these products \cite{waugh}. I focus on power equipment and measure
 whether the rise in import spending was concentrated in larger size
 classes. Boehm and Pandalai-Nayar (2022) find that supply becomes less
 responsive as capacity utilization rises \cite{boehm}, which motivates
@@ -34,6 +35,14 @@ examining quantities and unit values alongside spending. Fajgelbaum
 et al.\ (2024) compare exports across destinations to study trade
 reallocation after the US--China trade war \cite{fajgelbaum}. I use a
 related comparison to ask whether growth was concentrated in the US market.
+Studies of the 2018 tariffs find nearly complete pass-through of US tariffs
+to the prices paid by US importers \cite{amiti,fajgelbaum2020}, which
+motivates asking how much the higher 2025 tariffs reduced imports of large
+equipment relative to small equipment. On methods, I follow the trade
+literature in estimating multiplicative models by Poisson pseudo-maximum
+likelihood \cite{santossilva}, and use the wild cluster bootstrap because
+conventional cluster-robust tests over-reject when there are few clusters
+\cite{cameron,webb}.
 
 \section{Data}
 
@@ -106,13 +115,14 @@ US than elsewhere. Both event studies replace the spending term with
 the corresponding exposure interactions by year, using 2022 as the base.
 
 For trade values, counts and net weight, I estimate a conditional mean
-of \(\exp(\eta)\) by Poisson pseudo-maximum likelihood (PPML), which can
-retain zero flows. The demand panels fill in missing periods for trading
+of \(\exp(\eta)\) by Poisson pseudo-maximum likelihood (PPML), which
+retains zero flows and remains consistent under heteroskedasticity
+\cite{santossilva}. The demand panels fill in missing periods for trading
 relationships observed at least once. For log unit values I use OLS
 and trim the bottom and top 1\% within each product. Pooled models
 cluster standard errors by HS6 product (14 clusters). Main OLS estimates
-also report wild cluster bootstrap \(p\)-values using 9,999 draws and Webb
-weights. Family regressions cluster by origin.
+also report wild cluster bootstrap \(p\)-values \cite{cameron} using
+9,999 draws and Webb weights \cite{webb}. Family regressions cluster by origin.
 
 In the monthly tariff model (January 2023--September 2026), I replace the
 spending term in equation~\eqref{eq:census} with \(\log(1+\tau_{pct})\)
@@ -137,9 +147,18 @@ relative to comparison equipment. The coefficient falls from 0.31 to
 0.19 when the sample ends in 2025. Excluding Mexico and Canada gives
 a similar coefficient of 0.31 with a larger standard error. Diesel
 generators have the largest family-specific value estimate (0.93),
-followed by dry-type transformers (0.56) and switchgear (0.44).
-The pooled unit count and unit-value estimates are imprecise, including
-the value-weighted unit-value estimate.
+followed by dry-type transformers (0.56) and switchgear (0.44); the
+circuit-breaker estimate is small (0.06, \(p=0.39\)). Liquid-dielectric
+transformers, the largest exposed family (imports of the large sizes rose
+from \$1.2 billion to \$4.5 billion a year), show a different pattern.
+Relative to small transformers of the same type, import value does not
+respond (0.03, \(p=0.80\)), because imports of the small sizes grew even
+faster (from \$0.3 billion to \$1.3 billion), while unit counts rise sharply (1.35, \(p<0.001\)) and unit value
+falls (\(-0.17\), \(p=0.11\)). More, but on average lower-value, large
+transformers entered, which points to a shift in the size mix within
+these HS6 codes. The pooled unit count
+and unit-value estimates are imprecise, including the value-weighted
+unit-value estimate.
 
 \begin{table}[!htbp]
 \centering\small
@@ -187,9 +206,13 @@ Bars show 95\% confidence intervals.}
 \textbf{US versus other destinations.} The pooled export-value estimate
 of 0.25 is positive but imprecise (\(p=0.143\) with product clustering)
 and falls to 0.13 when the sample ends in 2024. The 2025 event-study
-estimate is 0.50 relative to 2022 (95\% CI 0.18 to 0.83). Earlier
-coefficients suggest some convergence toward the 2022 baseline, which
-weakens the pre-period comparison. Net weight is imprecise. The pooled
+estimate is 0.50 relative to 2022 (95\% CI 0.18 to 0.83), but the
+pre-period is not flat: the coefficients are about \(-0.35\) in
+2014--2018 (the 2018 interval, \(-0.75\) to \(-0.01\), excludes zero)
+and approach zero only in 2020--2021. Large equipment was already
+shifting towards the US before the data center boom, so the pooled
+estimate partly reflects this earlier trend, and only the 2025 increase
+stands out from it. Net weight is imprecise. The pooled
 value-per-kg estimate is modestly negative (bootstrap \(p=0.033\)).
 Changes in shipment mix can shift value per kilogram.
 
@@ -268,10 +291,26 @@ panels, figures, and tables. The README describes how to obtain the
 underlying Comtrade files for a full rebuild.
 
 \begin{thebibliography}{9}
+\bibitem{amiti}
+Amiti, Mary, Stephen J. Redding, and David E. Weinstein. 2019.
+\href{https://doi.org/10.1257/jep.33.4.187}{The Impact of the 2018 Tariffs on Prices and Welfare}.
+\emph{Journal of Economic Perspectives} 33(4), 187--210.
+
 \bibitem{boehm}
 Boehm, Christoph E., and Nitya Pandalai-Nayar. 2022.
 \href{https://doi.org/10.1257/aer.20210811}{Convex Supply Curves}.
 \emph{American Economic Review} 112(12), 3941--3969.
+
+\bibitem{cameron}
+Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller. 2008.
+\href{https://doi.org/10.1162/rest.90.3.414}{Bootstrap-Based Improvements for Inference with Clustered Errors}.
+\emph{Review of Economics and Statistics} 90(3), 414--427.
+
+\bibitem{fajgelbaum2020}
+Fajgelbaum, Pablo D., Pinelopi K. Goldberg, Patrick J. Kennedy, and
+Amit K. Khandelwal. 2020.
+\href{https://doi.org/10.1093/qje/qjz036}{The Return to Protectionism}.
+\emph{Quarterly Journal of Economics} 135(1), 1--55.
 
 \bibitem{fajgelbaum}
 Fajgelbaum, Pablo, Pinelopi Goldberg, Patrick Kennedy, Amit Khandelwal,
@@ -279,10 +318,20 @@ and Daria Taglioni. 2024.
 \href{https://doi.org/10.1257/aeri.20230094}{The US-China Trade War and Global Reallocations}.
 \emph{American Economic Review: Insights} 6(2), 295--312.
 
+\bibitem{santossilva}
+Santos Silva, J. M. C., and Silvana Tenreyro. 2006.
+\href{https://doi.org/10.1162/rest.88.4.641}{The Log of Gravity}.
+\emph{Review of Economics and Statistics} 88(4), 641--658.
+
 \bibitem{waugh}
 Waugh, Michael E. 2026.
 \href{https://doi.org/10.3386/w35053}{Trade in AI-Related Products}.
 NBER Working Paper 35053.
+
+\bibitem{webb}
+Webb, Matthew D. 2023.
+Reworking Wild Bootstrap-Based Inference for Clustered Errors.
+\emph{Canadian Journal of Economics} 56(3), 839--858.
 \end{thebibliography}
 
 \end{document}
