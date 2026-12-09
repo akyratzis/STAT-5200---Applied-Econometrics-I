@@ -163,9 +163,10 @@ drives and computer power supplies.
   equipment of different sizes within a product.
 - **Values exclude freight and duty.** The collected tariff is duty ÷ value
   of imports for consumption.
-- **Comtrade cross-check.** Exports to the US reported by the exporting
-  countries match US-reported Census imports within about 10% in every
-  year (`Tables/tab_10_comtrade_census_check.csv`). Comtrade reports net
+- **Comtrade cross-check.** Exports to the US in all available exporter
+  reports differ from US-reported Census imports by at most 11.4% of Census
+  import value by year and exposure group over 2015–2025
+  (`Tables/tab_10_comtrade_census_check.csv`). Comtrade reports net
   weight, so its unit values are per kilogram rather than per unit. Reports
   for 2025 were incomplete when downloaded (126 reporters against about 165
   in earlier years; Taiwan and Vietnam missing), hence the balanced set of
@@ -176,10 +177,16 @@ drives and computer power supplies.
 ## 3. Analysis
 
 ```bash
-~/.venvs/stat5200/bin/python "Data Analysis/analysis.py"
+~/.venvs/stat5200/bin/python "Data Analysis/analysis_census.py"
 ~/.venvs/stat5200/bin/python "Data Analysis/analysis_comtrade.py"
 ~/.venvs/stat5200/bin/python "Data Analysis/analysis_sourcing.py"
 ```
+
+To reproduce the saved results from a local raw-data snapshot, run steps 2
+and 3 in order. Step 1 fetches the current source releases, which may contain
+revisions. Verify the snapshot against the SHA-256 values in the download
+logs. The full Comtrade script needs the cleaned bilateral flows for its
+Census cross-check, in addition to the tracked estimation panel.
 
 | Output | Content |
 |---|---|
