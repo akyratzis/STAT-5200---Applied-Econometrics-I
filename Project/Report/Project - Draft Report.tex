@@ -66,15 +66,14 @@ and reached a \$105.2 billion annual rate in October 2026 (seasonally
 adjusted). The quarterly measure averages the trailing 12-month mean
 within each quarter. The annual measure averages the monthly annual rates.
 
-\textbf{International exports.} UN Comtrade reports annual export values
-and net weights for 2014--2025. I group shipments into the US and other
+\textbf{International exports.} I use annual export values from UN
+Comtrade for 2014--2025. I group shipments into the US and other
 country destinations and use 109 exporters that report in every year.
 They account for 96.9\% of recorded export value for the study products.
 Coverage fell in 2025. A separate mirror comparison using all available
 exporter reports finds that exports to the US differ from Census imports
 by at most 11.4\% of US import value by exposure group and year in their
-common sample. Comtrade unit values use shipments with positive reported
-weight and are measured in dollars per kilogram.
+common sample.
 
 \begin{figure}[!htbp]
 \centering
@@ -114,11 +113,11 @@ coefficient tests whether the large-versus-small gap widened more in the
 US than elsewhere. Both event studies replace the spending term with
 the corresponding exposure interactions by year, using 2022 as the base.
 
-For trade values, counts and net weight, I estimate a conditional mean
+For trade values and Census import counts, I estimate a conditional mean
 of \(\exp(\eta)\) by Poisson pseudo-maximum likelihood (PPML), which
 retains zero flows and remains consistent under heteroskedasticity
 \cite{santossilva}. The demand panels fill in missing periods for trading
-relationships observed at least once. For log unit values I use OLS
+relationships observed at least once. For Census log unit values I use OLS
 and trim the bottom and top 1\% within each product. Pooled models
 cluster standard errors by HS6 product (14 clusters). Main OLS estimates
 also report wild cluster bootstrap \(p\)-values \cite{cameron} using
@@ -165,27 +164,27 @@ unit-value estimate.
 \caption{Data center spending and power equipment trade}
 \label{tab:main}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrr}
 \toprule
  & \multicolumn{3}{c}{US imports (Census)}
- & \multicolumn{3}{c}{US vs.\ other markets (Comtrade)} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
- & Log value/unit & Units & Value & Value & Net weight & Log value/kg \\
- & OLS & PPML & PPML & PPML & PPML & OLS \\
+ & \multicolumn{1}{c}{Comtrade} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+ & Log value/unit & Units & Value & US vs.\ other markets \\
+ & OLS & PPML & PPML & Export value (PPML) \\
 \midrule
-Exposed \(\times\log(\mathrm{DC})\) & 0.044 & $-0.222$ & 0.312 & & & \\
- & (0.057) & (0.297) & (0.089) & & & \\
+Exposed \(\times\log(\mathrm{DC})\) & 0.044 & $-0.222$ & 0.312 & \\
+ & (0.057) & (0.297) & (0.089) & \\
 Exposed \(\times\) US \(\times\log(\mathrm{DC})\)
- & & & & 0.253 & 0.019 & $-0.051$ \\
- & & & & (0.173) & (0.265) & (0.024) \\
-Clustered \(p\) & 0.456 & 0.454 & $<0.001$ & 0.143 & 0.944 & 0.0501 \\
-Wild bootstrap \(p\) & 0.417 & & & & & 0.033 \\
-Observations & 17,660 & 39,983 & 40,006 & 21,718 & 21,185 & 11,954 \\
+ & & & & 0.253 \\
+ & & & & (0.173) \\
+Clustered \(p\) & 0.456 & 0.454 & $<0.001$ & 0.143 \\
+Wild bootstrap \(p\) & 0.417 & & & \\
+Observations & 17,660 & 39,983 & 40,006 & 21,718 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \parbox{\linewidth}{\footnotesize Standard errors clustered by HS6 product
-in parentheses. Census models use 2015Q1--2026Q3. Comtrade models use
+in parentheses. Census models use 2015Q1--2026Q3. The Comtrade model uses
 2014--2025. See equations~\eqref{eq:census} and~\eqref{eq:comtrade} for
 the fixed effects.}
 \end{table}
@@ -212,9 +211,7 @@ pre-period is not flat: the coefficients are about \(-0.35\) in
 and approach zero only in 2020--2021. Large equipment was already
 shifting towards the US before the data center boom, so the pooled
 estimate partly reflects this earlier trend, and only the 2025 increase
-stands out from it. Net weight is imprecise. The pooled
-value-per-kg estimate is modestly negative (bootstrap \(p=0.033\)).
-Changes in shipment mix can shift value per kilogram.
+stands out from it.
 
 \textbf{Supplier mix.} Mexico and Canada supplied about \$1.9 billion
 of the \$4.9 billion increase in annual exposed import value even as

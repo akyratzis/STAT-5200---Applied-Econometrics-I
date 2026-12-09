@@ -22,8 +22,8 @@ f family):
          products an exporter ships to the US (e.g. the China tariffs)
   k_fdt  family-destination-year: US demand for the family as a whole
 b > 0: exporters shifted large equipment towards the US, relative to small
-equipment, when US data-center spending was high. y is export value
-(Poisson PPML), net weight (PPML), or the log unit value per kg (OLS).
+equipment, when US data-center spending was high. The outcome is export
+value, modeled with Poisson PPML.
 
 Extensions:
   China   adds exposed x US x lndc x China: did China, facing high US
@@ -31,8 +31,8 @@ Extensions:
           question)
   event   exposed x US x year dummies, base 2022
 
-Inference: clustered by HS6 product (14 clusters); OLS also gets the wild
-cluster bootstrap. Robustness clusters by exporter.
+Inference: clustered by HS6 product (14 clusters), with alternative
+clustering by exporter and by product and exporter.
 
 Input : Data/Processed/est_comtrade.parquet, comtrade_exports.parquet
         (Data Processing/build_comtrade.py), imports_hs6_month.parquet
@@ -47,7 +47,6 @@ import warnings
 from pathlib import Path
 
 import matplotlib
-import numpy as np
 import pandas as pd
 import pyfixest as pf
 
@@ -57,7 +56,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analysis_census import (BASE_YEAR, COMPARISON_COLOR, EXPOSED_COLOR,  # noqa: E402
-                      rows, wild_p)
+                             rows)
 from config import (COMTRADE_FILE, EST_COMTRADE_FILE, FIGURES_DIR,  # noqa: E402
                     IMPORTS_PANEL_FILE, PRODUCT_CODES_FILE, TABLES_DIR)
 
@@ -87,33 +86,17 @@ def load():
     return e
 
 
-def fit(d, y, xs, method, cluster="hs6_id", boot=True, label="", outcome=""):
-    fml = f"{y} ~ {' + '.join(xs)} | {' + '.join(FE)}"
-    if method == "PPML":
-        m = pf.fepois(fml, data=d, vcov={"CRV1": cluster},
-                      demeaner=DEMEANER)
-        pb = None
-    else:
-        d = d[d["uv_sample"]]
-        m = pf.feols(fml, data=d, vcov={"CRV1": cluster},
-                      demeaner=DEMEANER)
-        pb = (wild_p(d, y, xs, FE, cluster)
-              if boot and "+" not in cluster else None)
+def fit(d, xs, label, cluster="hs6_id"):
+    fml = f"value ~ {' + '.join(xs)} | {' + '.join(FE)}"
+    model = pf.fepois(fml, data=d, vcov={"CRV1": cluster}, demeaner=DEMEANER)
     n_cl = d[cluster.split("+")[0]].nunique()
-    return rows(m, label, outcome, method, cluster.replace("_id", ""), n_cl,
-                pb)
+    return rows(model, label, "export value", "PPML",
+                cluster.replace("_id", ""), n_cl)
 
 
 def table_main(e):
-    r = []
-    r += fit(e, "value", ["x"], "PPML", label="(1)", outcome="export value")
-    r += fit(e, "net_kg", ["x"], "PPML", label="(2)", outcome="net weight")
-    r += fit(e, "lnuv", ["x"], "OLS", label="(3)",
-             outcome="log unit value per kg")
-    r += fit(e, "value", ["x", "x_china"], "PPML", label="(4)",
-             outcome="export value")
-    r += fit(e, "lnuv", ["x", "x_china"], "OLS", label="(5)",
-             outcome="log unit value per kg")
+    r = fit(e, ["x"], label="(1)")
+    r += fit(e, ["x", "x_china"], label="(2)")
     return pd.DataFrame(r)
 
 
@@ -132,10 +115,7 @@ def table_robustness(e):
     }
     r = []
     for label, (d, x, cl) in specs.items():
-        r += fit(d, "value", [x], "PPML", cluster=cl, label=label,
-                 outcome="export value")
-        r += fit(d, "lnuv", [x], "OLS", cluster=cl, boot=(cl == "hs6_id"),
-                 label=label, outcome="log unit value per kg")
+        r += fit(d, [x], label=label, cluster=cl)
     return pd.DataFrame(r)
 
 
@@ -150,24 +130,19 @@ def event_study(e):
         dummies.append(f"ev{y}")
     rhs = " + ".join(dummies)
     fes = " + ".join(FE)
+    model = pf.fepois(f"value ~ {rhs} | {fes}", data=e,
+                      vcov={"CRV1": "hs6_id"}, demeaner=DEMEANER)
+    t = model.tidy()
     out = []
-    for outcome, model in [
-            ("log unit value per kg",
-             pf.feols(f"lnuv ~ {rhs} | {fes}", data=e[e["uv_sample"]],
-                      vcov={"CRV1": "hs6_id"}, demeaner=DEMEANER)),
-            ("export value", pf.fepois(f"value ~ {rhs} | {fes}", data=e,
-                                       vcov={"CRV1": "hs6_id"}, demeaner=DEMEANER))]:
-        t = model.tidy()
-        for y in years:
-            if y == BASE_YEAR:
-                out.append({"outcome": outcome, "year": y, "estimate": 0.0,
-                            "std_error": 0.0, "ci_low": 0.0, "ci_high": 0.0})
-                continue
-            r = t.loc[f"ev{y}"]
-            out.append({"outcome": outcome, "year": y,
-                        "estimate": r["Estimate"],
-                        "std_error": r["Std. Error"],
-                        "ci_low": r["2.5%"], "ci_high": r["97.5%"]})
+    for y in years:
+        if y == BASE_YEAR:
+            out.append({"outcome": "export value", "year": y, "estimate": 0.0,
+                        "std_error": 0.0, "ci_low": 0.0, "ci_high": 0.0})
+            continue
+        r = t.loc[f"ev{y}"]
+        out.append({"outcome": "export value", "year": y,
+                    "estimate": r["Estimate"], "std_error": r["Std. Error"],
+                    "ci_low": r["2.5%"], "ci_high": r["97.5%"]})
     return pd.DataFrame(out)
 
 
@@ -230,22 +205,17 @@ def fig_us_vs_row(e):
 
 
 def fig_event_study(es):
-    fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
-    for a, (outcome, title) in zip(ax, [
-            ("log unit value per kg", "A. Log unit value per kg (OLS)"),
-            ("export value", "B. Export value (PPML)")]):
-        d = es[es["outcome"] == outcome]
-        a.axhline(0, color="black", lw=0.6)
-        a.axvline(BASE_YEAR + 0.5, color=COMPARISON_COLOR, ls="--", lw=0.8)
-        a.errorbar(d["year"], d["estimate"],
-                   yerr=[d["estimate"] - d["ci_low"],
-                         d["ci_high"] - d["estimate"]],
-                   fmt="o", color=EXPOSED_COLOR, ecolor=EXPOSED_COLOR,
-                   capsize=3, ms=4)
-        a.set_title(title, loc="left", fontsize=10)
-        a.set_xlabel("Year")
-        a.set_ylabel(f"Exposed x US, relative to {BASE_YEAR}")
-        a.spines[["top", "right"]].set_visible(False)
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    ax.axhline(0, color="black", lw=0.6)
+    ax.axvline(BASE_YEAR + 0.5, color=COMPARISON_COLOR, ls="--", lw=0.8)
+    ax.errorbar(es["year"], es["estimate"],
+                yerr=[es["estimate"] - es["ci_low"],
+                      es["ci_high"] - es["estimate"]],
+                fmt="o", color=EXPOSED_COLOR, capsize=3, ms=4)
+    ax.set_title("Export value (PPML)", loc="left", fontsize=10)
+    ax.set_xlabel("Year")
+    ax.set_ylabel(f"Exposed x US, relative to {BASE_YEAR}")
+    ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     return fig
 
@@ -268,7 +238,7 @@ def main():
 
     pd.set_option("display.width", 220, "display.max_columns", 20)
     cols = ["spec", "outcome", "method", "regressor", "estimate", "std_error",
-            "p_cluster", "p_wild_bootstrap", "n_obs", "cluster", "n_clusters"]
+            "p_cluster", "n_obs", "cluster", "n_clusters"]
     for name in ["tab_07_us_vs_row", "tab_08_us_vs_row_robustness"]:
         print(f"\n{name}")
         print(tables[name][cols].round(4).to_string(index=False))

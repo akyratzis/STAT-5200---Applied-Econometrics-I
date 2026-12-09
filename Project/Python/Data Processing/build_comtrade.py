@@ -20,11 +20,6 @@ Builds the Comtrade datasets for the US-versus-rest-of-world test.
    for every exporter-product-group that traded at least once; years
    without trade are zeros. Columns:
        value       exports, US$
-       value_kg    exports with a reported net weight, US$
-       net_kg      net weight of those exports, kg
-       lnuv        log(value_kg / net_kg), US$ per kg; missing if either 0
-       uv_sample   True if lnuv is within the 1st-99th percentile of its
-                   product
        us          1 if the destination is the US
        dc, lndc    US data-center construction spending, annual mean of
                    the monthly seasonally adjusted annual rate (US$ million),
@@ -47,7 +42,6 @@ US = 842
 # Partner codes that are not countries. Taiwan (490, "Other Asia, nes") is
 # a country and is kept.
 NOT_COUNTRIES = {0, 473, 527, 568, 577, 636, 637, 837, 838, 839, 899}
-TRIM = (0.01, 0.99)
 
 
 def load_raw():
@@ -95,20 +89,15 @@ def build_estimation(x):
     x = x[x["exporter_code"].isin(balanced)]
 
     x["us"] = (x["dest_code"] == US).astype(int)
-    has_kg = x["net_kg"].fillna(0) > 0
-    x["value_kg"] = x["value"].where(has_kg, 0)
-    x["net_kg"] = x["net_kg"].where(has_kg, 0)
     keys = ["exporter_code", "hs6", "us"]
-    g = (x.groupby(keys + ["year"], as_index=False)
-         [["value", "value_kg", "net_kg"]].sum())
+    g = x.groupby(keys + ["year"], as_index=False)["value"].sum()
 
     # Zeros for the years in which an exporter-product-group did not trade.
     cells = g.loc[g["value"] > 0, keys].drop_duplicates()
     grid = cells.merge(pd.DataFrame({"year": sorted(x["year"].unique())}),
                        how="cross")
     g = grid.merge(g, on=keys + ["year"], how="left")
-    g[["value", "value_kg", "net_kg"]] = g[["value", "value_kg",
-                                            "net_kg"]].fillna(0)
+    g["value"] = g["value"].fillna(0)
 
     names = x[["exporter_code", "exporter_iso", "exporter"]].drop_duplicates(
         "exporter_code")
@@ -117,11 +106,6 @@ def build_estimation(x):
          .merge(datacenter_annual(), on="year", how="left"))
     g["lndc"] = np.log(g["dc"])
 
-    ok = (g["value_kg"] > 0) & (g["net_kg"] > 0)
-    g["lnuv"] = np.log(g["value_kg"].where(ok) / g["net_kg"].where(ok))
-    lo = g.groupby("hs6")["lnuv"].transform(lambda s: s.quantile(TRIM[0]))
-    hi = g.groupby("hs6")["lnuv"].transform(lambda s: s.quantile(TRIM[1]))
-    g["uv_sample"] = g["lnuv"].between(lo, hi)
     return g, len(balanced), years_reported.size
 
 
@@ -140,7 +124,7 @@ def main():
              / x[x["hs6"].isin(e["hs6"].unique())]["value"].sum())
     print(f"{EST_COMTRADE_FILE.name}: {len(e):,} rows; {n_bal} of {n_all} "
           f"exporters report in every year ({100 * share:.1f}% of export "
-          f"value); {e['uv_sample'].sum():,} with a unit value")
+          f"value)")
 
 
 if __name__ == "__main__":

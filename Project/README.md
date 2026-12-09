@@ -144,7 +144,7 @@ data every month.
 | `build_estimation.py` | `est_quarterly.parquet` | The 14 main-sample products × origin country × quarter, 2015Q1–2026Q3, zeros where a pair did not trade; log unit value with outliers flagged; log data-center spending |
 | | `est_monthly_tariff.parquet` | Product × country × month with trade, 2023–2026, with the collected tariff rate |
 | `build_comtrade.py` | `comtrade_exports.parquet` | Exports by exporter × destination country × HS6 × year, 2014–2025; non-country partners and the US as exporter dropped |
-| | `est_comtrade.parquet` | Main sample, the 109 exporters that report in all 12 years (97% of export value), destinations grouped into US and rest of world; zeros where a cell did not trade; log value per kg with outliers flagged |
+| | `est_comtrade.parquet` | Main sample, the 109 exporters that report in all 12 years (97% of export value), destinations grouped into US and rest of world; export value with zeros where a cell did not trade |
 
 **Main sample.** 14 of the 16 downloaded products (`main_sample = 1` in
 `product_codes.csv`). Excluded: small transformers up to 1 kVA (850431),
@@ -166,11 +166,9 @@ drives and computer power supplies.
 - **Comtrade cross-check.** Exports to the US in all available exporter
   reports differ from US-reported Census imports by at most 11.4% of Census
   import value by year and exposure group over 2015–2025
-  (`Tables/tab_10_comtrade_census_check.csv`). Comtrade reports net
-  weight, so its unit values are per kilogram rather than per unit. Reports
-  for 2025 were incomplete when downloaded (126 reporters against about 165
-  in earlier years; Taiwan and Vietnam missing), hence the balanced set of
-  exporters.
+  (`Tables/tab_10_comtrade_census_check.csv`). Reports for 2025 were
+  incomplete when downloaded (126 reporters against about 165 in earlier
+  years; Taiwan and Vietnam missing), hence the balanced set of exporters.
 - **HS6 codes are stable** over 2015–2026 for these products, so the
   analysis uses HS6 and needs no concordance of HS10 lines.
 
@@ -200,8 +198,8 @@ Census cross-check, in addition to the tracked estimation panel.
 | `Tables/tab_05_robustness.csv` | Dropping Mexico and Canada, ending in 2025, a post-2023 dummy as the shock, two-way clustering |
 | `Tables/tab_06_event_study.csv` | The coefficients behind Figure 2 |
 | `Figures/fig_04_us_vs_row.pdf` | Exports of exposed vs comparison equipment, to the US and to the rest of the world |
-| `Figures/fig_05_us_vs_row_event_study.pdf` | Exposed × US by year, relative to 2022: log value per kg and export value |
-| `Tables/tab_07_us_vs_row.csv` | US vs rest of world: export value, net weight (PPML), log value per kg (OLS), and with a China interaction |
+| `Figures/fig_05_us_vs_row_event_study.pdf` | Exposed × US by year, relative to 2022: export value (PPML) |
+| `Tables/tab_07_us_vs_row.csv` | US vs rest of world: export value (PPML), baseline and with a China interaction |
 | `Tables/tab_08_us_vs_row_robustness.csv` | Ending in 2024, post-2023 dummy, dropping China, dropping Mexico and Canada, clustering by exporter, two-way clustering |
 | `Tables/tab_09_us_vs_row_event_study.csv` | The coefficients behind Figure 5 |
 | `Tables/tab_10_comtrade_census_check.csv` | Comtrade exports to the US vs Census US imports, by year and group |
@@ -211,9 +209,9 @@ Census cross-check, in addition to the tracked estimation panel.
 | `Tables/tab_13_concentration.csv` | Concentration of supplier countries (HHI) and number of origins by year; regressions on exposed × log data-center spending and exposed × post-2023 |
 | `Tables/tab_14_sourcing_regressions.csv` | The demand regression with the shock interacted with each supplier region (import value, units, log unit value), and China vs the average of the other regions |
 
-Every regression has product × country, country × period and family ×
-period fixed effects. Pooled regressions cluster standard errors by product
-(14 clusters); OLS results also report wild cluster bootstrap p-values
+The Census trade-flow regressions have product × country, country × period
+and family × period fixed effects. Pooled regressions cluster standard
+errors by product (14 clusters); OLS results also report wild cluster bootstrap p-values
 (Webb weights, 9,999 draws). `wildboottest` does not handle three-way fixed
 effects directly, so the fixed effects are partialled out first
 (Frisch–Waugh), which leaves the coefficients unchanged. Family-level
