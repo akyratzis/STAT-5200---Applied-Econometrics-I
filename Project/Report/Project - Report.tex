@@ -18,58 +18,53 @@
 
 \section{Introduction}
 
-The recent AI-boom has caused rapid growth in the build-out of data centers for scaling AI applications. To handle the increased energy load, existing power grids need specialized electrical equipment such as transformers, switch-gears and generators to
-upgrade their capacity and allow data centers to go online. As US data center construction grew
-from \$2.7 billion in 2015 to almost \$50 billion in 2025, the expansion
-has likely increased the demand for large power equipment. This report aims to quantify the extent of that increase by examining data from US imports. We estimate the size of the
-association with import value, units and unit values, and examine
-which countries supplied the growth and how imports varied with tariffs (codex: what does this sentence mean? can you clarify a bit what exactly we are asking in this study?).
+The AI build-out has increased demand for data center capacity.
+Connecting these facilities to the grid and keeping them online requires
+equipment such as transformers, switchgear and backup generators.
+US data center construction spending rose from \$2.7 billion in 2015
+to almost \$50 billion in 2025. We ask how much US import spending on
+large electrical equipment rose relative to smaller equipment as the
+build-out progressed.
 
-The design compares large and small equipment sizes within the same equipment
-product family. For example, we compare liquid-dielectric transformers above
-650 kVA with smaller units. Comparing sizes within a family helps account
-for common changes in materials costs or equipment demand, while
-comparing shipments from the same country of origin helps account for exchange
-rates and other country-wide changes. The comparison still depends on
-how demand for different sizes would have evolved without the build-out.
-Utilities buy large equipment, and data centers and their grid connections
-can also use smaller equipment (codex: i do not understand this paragraph, what is it supposed to tell us?).
+Smaller equipment gives us a benchmark for changes across each product
+family. If a broad increase in demand lifts imports of large and small
+diesel generators by the same percentage, the ratio of large to small
+imports stays the same. We put both sizes into one regression and ask
+whether that ratio rises as construction spending grows. The comparison
+accounts for changes shared within an equipment family, although
+other buyers, including utilities, can also drive demand for large
+equipment.
 
-In the baseline PPML model, a 10\% increase in data center spending is
-associated with a 3.02\% increase in the large-to-small import-value
-ratio. The largest gaps relative to 2022 appear in 2025 and 2026. The OLS
-estimate for the dollar gap and the pooled estimates for unit counts and
-unit values are imprecise. The comparison with exports to other
-destinations shows a US-specific increase in 2025, with an imprecise
-estimate over the full sample. Mexico and Canada supplied the largest
-increase in annual import dollars, while Brazil and South Korea gained
-the most share among individual origins. The negative association between
-collected duties and import value was weaker for large equipment (codex: this paragraph also makes no sense - you are trying to put all the results into one paragraph, we neeed to restructure and make clear which result answers which question - this is not coherent).
+\textbf{How large was the shift?} In the baseline model, 10\% higher
+construction spending is associated with a 3.02\% higher ratio of
+large- to small-equipment import value. The largest gaps relative to
+2022 appear in 2025 and 2026. Estimates for units and dollars per unit
+are imprecise, leaving open the roles of quantities, prices and
+equipment mix.
+
+\textbf{Was it specific to the US?} Comparing the same exporters' sales
+to the US and other markets, we find a relative increase in US shipments
+in 2025. The estimate for the full period is imprecise.
+
+\textbf{Who supplied the increase, and how did imports vary with tariffs?}
+Mexico and Canada contributed the most additional import dollars.
+In the monthly data, imports of both sizes tended to be lower at higher
+collected duty rates, with a smaller decline in fitted import value
+for large equipment.
 
 Waugh (2026) documents rapid growth in trade in goods used in AI
-infrastructure and finds that Mexico and Taiwan account for about half of
-US trade in these products \cite{waugh}. I focus on power equipment and measure
-whether the rise in import spending was concentrated in larger size
-classes. Boehm and Pandalai-Nayar (2022) find that supply becomes less
-responsive as capacity utilization rises \cite{boehm}, which motivates
-examining quantities and unit values alongside spending. Fajgelbaum
-et al.\ (2024) compare exports across destinations to study trade
-reallocation after the US--China trade war \cite{fajgelbaum}. I use a
-related comparison to ask whether growth was concentrated in the US market.
-Studies of the 2018 tariffs find nearly complete pass-through of US tariffs
-to the prices paid by US importers \cite{amiti,fajgelbaum2020}, which
-motivates asking whether imports of large and small equipment responded
-differently to higher collected rates. On methods, I follow the trade
-literature in estimating multiplicative models by Poisson pseudo-maximum
-likelihood \cite{santossilva}, and use the wild cluster bootstrap because
-conventional cluster-robust tests over-reject when there are few clusters
-\cite{cameron,webb} (codex: also here, this is unclear about the usage of bootstrap etc).
+infrastructure \cite{waugh}. This report focuses on power equipment
+and asks whether growth was concentrated in high-capacity categories.
+Boehm and Pandalai-Nayar (2022) find that supply becomes less responsive
+as capacity utilization rises, which motivates examining counts and
+unit values separately from total import spending \cite{boehm}.
+Fajgelbaum et al.\ (2024) compare destinations to study trade
+reallocation after the US--China trade war \cite{fajgelbaum}. We use a
+similar comparison to ask whether the shift was concentrated in the US.
+Research on the 2018 tariffs also motivates examining how trade varied
+with collected duties \cite{amiti,fajgelbaum2020}.
 
 \section{Data}
-
-Table~\ref{tab:data} summarizes the data sources used in this study, along with how the data observations enter the estimation models.
-
-(codex: can you make sure the table entries are a bit more separated?)
 
 \begin{table}[!htbp]
 \centering\small
@@ -83,12 +78,15 @@ Source & Original records & Use in the analysis \\
 US Census International Trade API &
 Monthly imports by tariff line and origin, January 2015--September 2026 &
 Import values, counts, unit values, supplier shares, and collected duty rates \\
+\addlinespace[0.5em]
 US Census Construction Spending &
 Monthly private data center construction spending, January 2014--October 2026 &
 A single national spending series attached to each quarter or year \\
+\addlinespace[0.5em]
 UN Comtrade &
 Annual export values by exporter, product and destination, 2014--2025 &
 Comparison of exports to the US and other destinations for 109 exporters \\
+\addlinespace[0.5em]
 HS6 product classification &
 Project mapping from customs descriptions to five families and size groups &
 Seven exposed products and seven comparison products in the main sample \\
@@ -97,24 +95,25 @@ Seven exposed products and seven comparison products in the main sample \\
 \end{table}
 
 
-\textbf{US imports and product codes.} The Census International Trade API
-reports monthly imports by 10-digit US Harmonized Tariff Schedule (HTS)
-code and origin. We isolate the first six digits of the reported code to
-obtain the international Harmonized System subheading (HS6) used in the
-comparison with Comtrade \cite{usitc}. The customs schedule defines the
-product descriptions and their capacity or voltage boundaries. The
-\href{https://github.com/akyratzis/STAT-5200---Applied-Econometrics-I/blob/main/Project/Data/Raw/Product_codes/product_codes.csv}{project classification file}
-assigns these official codes to equipment families and to the exposed
-or comparison group (codex: what does this sentence means? - what is the "customs schedule").
+\textbf{Which products do we study?} Census import records carry
+10-digit codes from the US Harmonized Tariff Schedule (HTS), the
+official classification of goods imported into the United States.
+We keep the first six digits, the international Harmonized System
+code (HS6), so the same product definitions can be used with
+Comtrade \cite{usitc}. The official descriptions give capacity or
+voltage ranges. For example, HS6 code 850213 covers diesel generator
+sets above 375 kVA. We use those ranges to label codes as large
+(\emph{exposed}) or small (\emph{comparison}), as recorded in the
+\href{https://github.com/akyratzis/STAT-5200---Applied-Econometrics-I/blob/main/Project/Data/Raw/Product_codes/product_codes.csv}{project classification file}.
 
-We focus on five product families used for grid connection, power distribution and
-protection, or backup generation. Each has HS6 categories that allow a
-larger-versus-smaller comparison within the same equipment family
-(Table~\ref{tab:codes}). The study uses the boundaries available in
-customs records. It cannot tell whether a shipment served a data center.
-Other buyers use high-capacity equipment, and data centers can use
-smaller equipment (codex: these last two sentences make no sense). Of 16 downloaded codes, we retain 14 across 208
-countries of origin.
+We focus on five families used for grid connection, power distribution,
+protection or backup generation. Each has categories that allow a
+comparison across sizes within the same family (Table~\ref{tab:codes}).
+Of 16 downloaded codes, we retain 14. We exclude transformers up to
+1 kVA (850431), which are less comparable to grid equipment, and static
+converters (850440), which combine products such as UPS units and
+inverters without a comparable HS6 size split. The size groups describe
+the equipment. The import records do not show who ultimately uses it.
 
 \begin{table}[!htbp]
 \centering\small
@@ -134,60 +133,63 @@ Circuit breakers & 853620 (\(\leq 1{,}000\) V) & 853521, 853529 (\(>1{,}000\) V)
 \end{tabularx}
 \end{table}
 
-\textbf{From customs records to the analysis panel.} For diesel
-generator sets over 375 kVA, I sum customs values and unit counts across
-all tariff lines beginning with 850213 and across the three months in
-each quarter, separately by origin. I drop geographic totals and apply
-the same aggregation to the other codes.
-For each product and origin that trades at least once, I fill quarters
-with no reported trade with zero value and zero units. I do not create
-product-origin pairs that never traded during the sample. The resulting
-panel has 50,572 observations from 2015Q1 to 2026Q3, including 30,677
-with zero import value (codex: why do you mention only diesel generators? what is this paragraph for? to describe how we process the data? if then, you can be more descriptive on what "panel data" we build, but as it is this also makes no sense).
+\textbf{How do we build the Census panel?} Each row represents one
+HS6 product imported from one country in one quarter. We remove
+geographic totals, then add up import value and unit counts across all
+10-digit codes within the HS6 category and across the months in that
+quarter. We repeat the same steps for all 14 categories and 208
+origins. For product--origin pairs that trade at least once, we record
+zero imports in quarters with no reported trade. This gives 50,572
+rows from 2015Q1 to 2026Q3, including 30,677 with zero import value.
 
-I divide customs value, excluding freight and duty, by the unit count
-after aggregation. Value per unit is undefined without reported units.
-It can rise if shipments shift toward higher-capacity equipment within
-an HS6 code, even at unchanged prices for individual models. I keep a
-separate monthly panel for tariffs, where rates require positive import
-value for consumption (codex: similar, what does this paragraph explain? it is unclear - also, do we use unit values anywhere in the analysis?).
+\textbf{What do the import outcomes measure?} We estimate one set of
+regressions for dollars spent and separate regressions for the number
+of units and dollars per unit. Dollars per unit is the customs value,
+excluding freight and duty, divided by the number of units after
+aggregation. It requires a positive unit count, and it can
+rise if the mix shifts toward more expensive models within the same
+code. For the tariff regressions we keep the records monthly so we can
+relate imports to the collected duty rate in that month.
 
-\textbf{Construction spending.} The Census Bureau's private data center
-series measures the value of construction work performed during the month
-on new or existing facilities. It covers AI and other data centers.
-Building work, installed electrical and cooling systems, labor and
-design costs are included. Servers, racks and land purchases are
-excluded. Census follows a sample of projects from start to completion,
-asks owners to report the value of work done each month, estimates
-missing reports, and weights the projects to estimate a national
-total \cite{censusvip}.
+\textbf{What does construction spending measure?} The Census series
+estimates the value of work performed each month on privately owned
+data centers serving AI and other uses. It includes building work,
+installed electrical and cooling systems, labor and design costs.
+Servers, racks and land purchases are excluded. Census follows
+sampled projects from start to completion, asks owners how much work
+was done each month, estimates missing reports and weights the sample
+to estimate a national total~\cite{censusvip}.
 
-I use the nominal, seasonally adjusted annual rates from January 2014
-through October 2026. Spending averaged \$2.7 billion in 2015 and
-\$49.7 billion in 2025. The October 2026 pace was \$105.2 billion at an
-annual rate. The quarterly measure averages the trailing 12-month means
-within each quarter, while the Comtrade measure averages monthly annual
-rates within each year. These figures track the pace of the physical
-build-out. They do not identify which imports went into a facility (codex: why do we take a 12-month average? again, if the purpose here is to describe what the data center spending time series represent - you can do a better job at describing it).
+The monthly figures are nominal, seasonally adjusted annual rates.
+October 2026, for example, had an annualized pace of \$105.2 billion.
+For the quarterly regressions, we take a trailing 12-month average to
+smooth fluctuations in the pace of construction, then average those
+smoothed values within each quarter. For annual regressions, we average
+the published monthly rates in each calendar year.
 
-\textbf{International exports.} I use annual export values from UN
-Comtrade for 2014--2025. I group shipments into the US and other
-country destinations and use 109 exporters that report in every year.
-They account for 96.9\% of recorded export value for the study products.
-Coverage fell in 2025. A separate mirror comparison using all available
-exporter reports finds that exports to the US differ from Census imports
-by at most 11.3\% of US import value by exposure group and year in their
-common sample (codex: what is this last sentence saying? i think you include a lot of unseful information that confuse the reader).
+\textbf{How do we compare export destinations?} UN Comtrade reports
+annual export values by product, exporting country and destination.
+For each exporter and product, we total exports to the US and to
+all other countries separately. We use 109 exporters that report in
+every year from 2014 to 2025. This keeps changes in who reports from
+being mistaken for changes in trade, although coverage is thinner
+in 2025.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fig_01_datacenter_imports.pdf}
-\caption{US data center construction spending and imports by equipment size.
-Import series are trailing four-quarter totals indexed to 2015Q4.}
+\caption{US data center construction spending and imports by equipment
+size. Each import series is a trailing four-quarter total set to 100
+in 2015Q4.}
 \label{fig:raw}
 \end{figure}
 
-(codex: question on the graph: it is clear that the large size classes are outpacing small size classes by a lot - then why our results show only a 3 percent relative increase for a 10 percent raise in spending?)
+Figure~\ref{fig:raw} shows cumulative growth in total imports since
+2015Q4. The regression's 3.02\% is the estimated increase in the
+large-to-small import-value ratio associated with a 10\% increase in
+spending, after accounting for the fixed effects. For scale, the same
+coefficient implies about a 24\% increase in the fitted ratio for a
+doubling of spending.
 
 \section{Empirical models}
 
@@ -269,10 +271,13 @@ values within each product. In the trade-value and count panels, PPML
 can use zero flows, although fixed-effect groups that perfectly predict
 zero are removed at estimation. The pooled models cluster standard
 errors by HS6 product because exposure is assigned at that level. With
-14 clusters, I also report wild cluster bootstrap \(p\)-values for key
-OLS estimates, using 9,999 draws and Webb weights \cite{cameron,webb}.
-The family regressions cluster by origin because there are only a few
-products within each family.
+only 14 product clusters, conventional tests can give misleading
+\(p\)-values. For key OLS estimates, I also use a wild cluster
+bootstrap: I reweight residuals with the same random weight for every
+observation in a product cluster and use the resulting distribution
+to test whether the coefficient could be zero. I use 9,999 draws and
+Webb weights \cite{cameron,webb}. The family regressions cluster by
+origin because each family includes only a few products.
 
 In the monthly tariff model (January 2023--September 2026), I replace the
 spending term in equation~\eqref{eq:census} with \(\log(1+\tau_{pct})\)
@@ -474,7 +479,6 @@ and the monthly model includes observations where trade occurred. The
 tariff estimates for unit counts and unit values do not differ clearly
 between sizes.
 
-\newpage
 \section{Conclusion}
 
 In the proportional models, US spending on large imported equipment
@@ -510,6 +514,8 @@ panels, figures, and tables. The README describes how to obtain the
 underlying Comtrade files for a full rebuild.
 
 \begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{0.25em}
 \bibitem{amiti}
 Amiti, Mary, Stephen J. Redding, and David E. Weinstein. 2019.
 \href{https://doi.org/10.1257/jep.33.4.187}{The Impact of the 2018 Tariffs on Prices and Welfare}.
