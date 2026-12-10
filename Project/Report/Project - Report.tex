@@ -196,22 +196,19 @@ doubling of spending.
 \subsection{US import value and the comparison across sizes}
 
 Let \(p\) denote product, \(c\) origin, \(t\) quarter, and \(f(p)\)
-the product family. Let \(E_p\) be one for the large size classes and
-zero for the comparison classes, and let \(D_t\) denote data center
-construction spending in billions of dollars. We use the same fixed
-effects in three import-value specifications:
+the product family. Let \(E_p\) be one for large equipment and zero
+for the comparison group. Our main model relates the expected import
+value \(\mu_{pct}\) to quarterly data center spending \(D_t\):
 \begin{equation}
-\eta_{pct} = \beta E_p g(D_t)
+\log(\mu_{pct}) = \beta E_p \log(D_t)
  + \alpha_{pc} + \delta_{ct} + \gamma_{f(p)t}.
 \label{eq:census}
 \end{equation}
-For OLS in levels, \(g(D_t)=D_t\) and \(\eta_{pct}\) is expected import
-value in millions of dollars. For PPML, \(\eta_{pct}\) is the log of
-expected import value, with either \(g(D_t)=D_t\) or
-\(g(D_t)=\log(D_t)\). Expressing spending in billions changes the units
-of the level coefficient. For the log specification it shifts the
-interaction by a constant for each exposed product, which the fixed
-effects absorb.
+The interaction measures how the large-to-small import-value ratio
+changes with spending. Taking the log of spending lets us express the
+coefficient as an elasticity. For example, holding the fixed effects
+constant, a 10\% increase in spending is associated with a
+\(100(1.10^\beta-1)\)\% change in that ratio.
 
 The product by origin effects \(\alpha_{pc}\) absorb persistent trade
 differences, such as a country's specialization in a given size class.
@@ -225,28 +222,21 @@ measure how their relative imports change as spending rises, after
 accounting for shifts common to both sizes. US grid upgrades that
 specifically raise demand for large equipment can still move that gap.
 
-\textbf{Why PPML.} OLS in levels estimates a dollar difference by
-minimizing squared prediction errors. PPML fits a proportional model
-with mean \(\exp(\eta_{pct})\), using observed import dollars directly.
-It accommodates zero flows and does not require dollar values to follow
-a Poisson distribution. The trade literature uses this approach because
-OLS on log observed trade targets the mean of log trade among positive
-flows. With heteroskedasticity, that can imply a different elasticity from
-the one for expected trade in dollars \cite{santossilva}.
-
-With spending in levels, a \$1 billion increase changes the predicted
-large-to-small import-value ratio by \(100(e^\beta-1)\) percent under
-PPML, holding the fixed effects constant. With log spending, a 10\%
-increase changes that ratio by \(100(1.10^\beta-1)\) percent. Under OLS
-a \$1 billion increase changes the predicted dollar gap by \(\beta\)
-million dollars per product-origin-quarter observation. These are
-different comparisons of the same outcome. To check how much the OLS
-estimate changes because of the estimation sample, we also fit the level
-OLS equation on the exact observations retained by both PPML specifications.
+\textbf{Why PPML.} We fit this model by Poisson pseudo-maximum
+likelihood (PPML), following Santos Silva and Tenreyro
+\cite{santossilva}. PPML estimates expected imports in dollars with an
+exponential mean, so the coefficient describes a proportional change.
+The estimator uses observed import values directly, including zero
+flows, without requiring those values to follow a Poisson distribution.
+OLS on log observed trade would drop zero flows and estimate a different
+quantity: the average of log trade among positive flows. If trade
+variability changes with its expected level, the log-OLS slope can
+differ from the elasticity of expected trade in dollars.
 
 \subsection{International destination comparison}
 
-For Comtrade, \(d\) denotes the US or the rest of the world. We estimate
+For Comtrade, \(d\) denotes the US or the rest of the world, and
+\(\eta_{cpdt}\) is the log of expected export value. We estimate
 \begin{equation}
 \eta_{cpdt} = \beta\,\mathrm{Exposed}_p \mathrm{US}_d
  \log(\mathrm{DC}_t) + \alpha_{cpd} + \lambda_{cpt}
@@ -304,62 +294,42 @@ effects in equation~\eqref{eq:census}.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Three models of Census import value and a common-sample check}
+\caption{Main PPML estimate for Census import value}
 \label{tab:main}
 \begin{tabular}{lrrrr}
 \toprule
- & \multicolumn{3}{c}{Main specifications} & OLS check \\
-\cmidrule(lr){2-4}
- & OLS & PPML & PPML & PPML sample \\
-Spending interacted with exposure & Level & Level & Log & Level \\
+Regressor & Estimate & Standard error & Clustered \(p\) & Observations \\
 \midrule
-Coefficient & $-0.0944$ & $0.01848$ & $0.31225$ & $-0.1113$ \\
-Standard error & $0.0974$ & $0.00344$ & $0.08868$ & $0.1087$ \\
-Clustered \(p\) & $0.350$ & $<0.001$ & $<0.001$ & $0.325$ \\
-Wild bootstrap \(p\) & $0.400$ & & & $0.393$ \\
-Observations used & 47,987 & 40,006 & 40,006 & 40,006 \\
+Large equipment \(\times\) log spending & 0.312 & 0.089 & \(<0.001\) & 40,006 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\parbox{\linewidth}{\footnotesize Each main specification starts from
-the same 50,572 observations in 2015Q1--2026Q3 and includes the fixed
-effects in equation~\eqref{eq:census}. Level spending is measured in
-billions of US dollars. The OLS outcome is import value in millions of
-US dollars. The PPML outcome is import value in dollars. The fits drop
-singletons in the fixed effects. PPML can use zeros, but also drops
-rows in groups that perfectly predict zero imports. Both PPML fits
-retain the same 40,006 rows, which also enter the OLS check in column 4.
-Standard errors are clustered by HS6 product (14 clusters).}
+\parbox{\linewidth}{\footnotesize Outcome: quarterly import value in
+US dollars, 2015Q1--2026Q3. The model uses product by origin, origin by
+quarter, and family by quarter fixed effects. Standard errors are
+clustered by HS6 product (14 clusters). Of the 50,572 starting rows,
+40,006 enter estimation after removing singleton observations and
+groups that perfectly predict zero imports.}
 \end{table}
 
-In the first column, an additional \$1 billion of spending is associated
-with a \$94,000 decrease in the large-versus-small import-value gap per
-product, origin and quarter. The standard error is about \$97,000, so the
-estimate is compatible with increases or decreases in the dollar gap.
-In the second column, the same \$1 billion increase is associated with
-a 1.87\% increase in the expected large-to-small import-value ratio.
-The third column instead implies a 3.02\% increase in that ratio for
-10\% higher construction spending. For example, if the fitted ratio
-starts at \$2 of large-equipment imports per \$1 of small-equipment
-imports, a 10\% spending increase takes it to about \$2.06 per \$1,
-holding the fixed effects constant.
+The coefficient of 0.312 in Table~\ref{tab:main} implies that 10\%
+higher construction spending is associated with a 3.02\% higher
+large-to-small import-value ratio. For example, if the fitted ratio
+starts at \$2 of large-equipment imports per \$1 of smaller-equipment
+imports, it rises to about \$2.06 per \$1, holding the fixed effects
+constant.
 
-The OLS check in the fourth column uses the same 40,006 observations
-retained by both PPML fits. It gives an estimate of about \(-\$111{,}000\)
-per additional \$1 billion (clustered \(p=0.325\), bootstrap \(p=0.393\)).
-The estimate stays close to the original OLS result even after holding
-the sample fixed. Thus the difference across the fitted results persists
-on the same rows. The OLS model estimates an additive dollar gap, while
-PPML estimates a proportional gap. These results support a positive
-association in the proportional specifications, with limited evidence for
-a change in the additive dollar gap.
+The replication table reports two alternative functional forms.
+The PPML association stays positive with spending in dollars. OLS
+estimates the gap in dollars and is imprecise, including when fitted
+on the exact rows used by PPML. Within the log-spending PPML model,
+the coefficient falls to 0.19 when the sample ends in 2025 and is
+0.31 when Mexico and Canada are excluded.
 
-In the baseline PPML model, the coefficient falls to 0.19 when the sample
-ends in 2025 and is 0.31 without Mexico and Canada. The pooled unit count
-estimate is \(-0.222\) (SE 0.297), and the log unit-value estimate is 0.044
-(SE 0.057; wild bootstrap \(p=0.417\)). Those estimates leave open how
-much of the value increase reflects quantities, prices, or changes in
-the mix of equipment.
+The pooled unit-count estimate is \(-0.222\) (SE 0.297), and the log
+unit-value estimate is 0.044 (SE 0.057; wild bootstrap \(p=0.417\)).
+Those estimates leave open how much of the value increase reflects
+quantities, prices, or changes in the equipment mix.
 
 \textbf{By type of equipment.} The import-value estimate is largest for diesel
 generators (0.93), dry-type transformers (0.56) and switchgear (0.44),
@@ -481,11 +451,9 @@ between sizes.
 
 \section{Conclusion}
 
-In the proportional models, US spending on large imported equipment
-grew faster than spending on smaller equipment as data center construction
-expanded. The OLS dollar-gap estimate remains imprecise on the same
-sample. The international comparison suggests a US-specific increase in
-2025. Mexico and Canada supplied the largest dollar increase, and the
+The main PPML model estimates that US import spending shifted toward
+large equipment as data center construction expanded. The international
+comparison suggests a US-specific increase in 2025. Mexico and Canada supplied the largest dollar increase, and the
 negative tariff association was weaker for large equipment.
 
 Construction spending can include installed electrical equipment. An
@@ -510,8 +478,11 @@ unit values and collected tariff rates.
 \textbf{Replication.} The
 \href{https://github.com/akyratzis/STAT-5200---Applied-Econometrics-I/tree/main/Project}{project repository}
 contains Python scripts, setup instructions, download logs, estimation
-panels, figures, and tables. The README describes how to obtain the
-underlying Comtrade files for a full rebuild.
+panels, figures, and tables. The
+\href{https://github.com/akyratzis/STAT-5200---Applied-Econometrics-I/blob/main/Project/Tables/tab_02_demand.csv}{Census replication table}
+contains the main PPML estimate and the checks with spending in dollars:
+PPML, OLS, and OLS on the PPML sample. The README describes how to obtain
+the underlying Comtrade files for a full rebuild.
 
 \begin{thebibliography}{10}
 \small
