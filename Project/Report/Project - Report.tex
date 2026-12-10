@@ -1,6 +1,6 @@
 % STAT 5200 final project. Estimates are transcribed from ../Tables.
 \documentclass[11pt]{article}
-\usepackage[margin=0.9in]{geometry}
+\usepackage[hmargin=0.9in,vmargin=0.8in]{geometry}
 \usepackage{amsmath,booktabs,graphicx,tabularx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
@@ -96,38 +96,63 @@ Seven exposed products and seven comparison products in the main sample \\
 \end{table}
 
 
-\textbf{US imports.} The Census International Trade API reports monthly
-imports by 10-digit tariff line and origin from January 2015 through
-September 2026. I aggregate to six-digit Harmonized System (HS6) codes
-and remove geographic totals. The main panel covers 208 origins and 14
-products, split equally between exposed and comparison products. Exposed
-products are liquid-dielectric transformers above 650 kVA, dry-type
-transformers above 500 kVA, diesel generators above 375 kVA, and
-switchgear and circuit breakers above 1,000 V. Smaller products within
-each family form the comparison group. I exclude electronics transformers
-up to 1 kVA and static converters, a mixed category without a comparable
-size class. Import unit value is customs value, excluding freight and
-duty, divided by the number of units.
+\textbf{US imports and product codes.} The Census International Trade API
+reports monthly imports by 10-digit US Harmonized Tariff Schedule (HTS)
+code and origin. I take the first six digits of the reported code to
+obtain the international Harmonized System subheading (HS6) used in the
+comparison with Comtrade \cite{usitc}. The customs schedule defines the
+product descriptions and their capacity or voltage boundaries. The
+\href{https://github.com/akyratzis/STAT-5200---Applied-Econometrics-I/blob/main/Project/Data/Raw/Product_codes/product_codes.csv}{project classification file}
+assigns these official codes to equipment families and to the exposed
+or comparison group.
 
-\textbf{From customs records to the analysis panel.} Consider a large
-diesel generator set (over 375 kVA) imported from a given country. I sum
-its customs values and unit counts across all detailed tariff lines
-within its HS6 code and across the three months of the quarter. That
-gives one observation for large generator sets from that country in that
-quarter. I apply the same procedure to the smaller generator categories.
+I chose five families used for grid connection, power distribution and
+protection, or backup generation. Each has HS6 categories that allow a
+larger-versus-smaller comparison within the same equipment family
+(Table~\ref{tab:codes}). The study uses the boundaries available in
+customs records. It cannot tell whether a shipment served a data center.
+Other buyers use high-capacity equipment, and data centers can use
+smaller equipment. Of 16 downloaded codes, I retain 14 across 208
+origins. I exclude very small transformers up to 1 kVA (850431), which
+are less comparable to grid equipment, and static converters (850440),
+which include UPS units, inverters and motor drives without a comparable
+HS6 size split.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{HS6 codes in the main sample by equipment family}
+\label{tab:codes}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Equipment family & Comparison codes and range & Exposed codes and range \\
+\midrule
+Liquid-dielectric transformers & 850421 (\(\leq 650\) kVA) & 850422, 850423 (\(>650\) kVA) \\
+Dry-type transformers & 850432, 850433 (over 1 to 500 kVA) & 850434 (\(>500\) kVA) \\
+Diesel generator sets & 850211, 850212 (\(\leq 375\) kVA) & 850213 (\(>375\) kVA) \\
+Switchgear assemblies & 853710 (\(\leq 1{,}000\) V) & 853720 (\(>1{,}000\) V) \\
+Circuit breakers & 853620 (\(\leq 1{,}000\) V) & 853521, 853529 (\(>1{,}000\) V) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{From customs records to the analysis panel.} For diesel
+generator sets over 375 kVA, I sum customs values and unit counts across
+all tariff lines beginning with 850213 and across the three months in
+each quarter, separately by origin. I drop geographic totals and apply
+the same aggregation to the other codes.
 For each product and origin that trades at least once, I fill quarters
 with no reported trade with zero value and zero units. I do not create
 product-origin pairs that never traded during the sample. The resulting
 panel has 50,572 observations from 2015Q1 to 2026Q3, including 30,677
 with zero import value.
 
-Value per unit is computed after aggregation, so the numerator and
-denominator refer to the same product, origin and quarter. It is undefined
-when there are no reported units. Even within one HS6 code, a shift toward
-higher-capacity equipment can raise value per unit at unchanged prices
-for individual models. The monthly tariff panel is built separately
-because collected rates are defined only when the value of imports for
-consumption is positive.
+I divide customs value, excluding freight and duty, by the unit count
+after aggregation. Value per unit is undefined without reported units.
+It can rise if shipments shift toward higher-capacity equipment within
+an HS6 code, even at unchanged prices for individual models. I keep a
+separate monthly panel for tariffs, where rates require positive import
+value for consumption.
 
 \textbf{Construction spending.} The Census Bureau's monthly series for
 private data center construction covers January 2014 through October
@@ -186,10 +211,12 @@ differences, such as a country's specialization in a given size class.
 The origin by quarter effects \(\delta_{ct}\) absorb shocks common to an
 origin in a quarter. The family by quarter effects \(\gamma_{f(p)t}\)
 absorb shocks shared by large and small products in a family, such as a
-broad increase in demand for generators. The level of spending is common
-to all observations in a quarter and is absorbed by the time-varying
-fixed effects. The interaction identifies how the large-versus-small
-difference moves with spending.
+broad increase in demand for generators. There is one national spending
+series, so its level is absorbed by the time-varying fixed effects. The
+coefficient comes from how the large-versus-small difference changes
+over time as national spending rises. A US grid upgrade that raises
+demand specifically for large equipment can still move that difference,
+even after accounting for shocks common to the family.
 
 \textbf{Why PPML.} OLS in levels estimates a dollar difference by
 minimizing squared prediction errors. PPML fits a proportional model
@@ -288,9 +315,11 @@ Observations used & 47,987 & 40,006 & 40,006 & 40,006 \\
 the same 50,572 observations in 2015Q1--2026Q3 and includes the fixed
 effects in equation~\eqref{eq:census}. Level spending is measured in
 billions of US dollars. The OLS outcome is import value in millions of
-US dollars. The PPML outcome is import value in dollars. Both PPML fits
-retain the same rows. The fourth column fits OLS on those rows. Standard
-errors are clustered by HS6 product (14 clusters).}
+US dollars. The PPML outcome is import value in dollars. The fits drop
+singletons in the fixed effects. PPML can use zeros, but also drops
+rows in groups that perfectly predict zero imports. Both PPML fits
+retain the same 40,006 rows, which also enter the OLS check in column 4.
+Standard errors are clustered by HS6 product (14 clusters).}
 \end{table}
 
 In the first column, an additional \$1 billion of spending is associated
@@ -365,7 +394,7 @@ toward the US before the build-out accelerated. After 2022, only the
 Figure~\ref{fig:comtrade} and incomplete 2025 coverage limit what the
 destination comparison can attribute to data center construction.
 
-\begin{figure}[!b]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=0.71\linewidth]{fig_05_us_vs_row_event_study.pdf}
 \caption{Comtrade event study for export value. Each point shows the
@@ -403,7 +432,7 @@ estimates that a one-log-point increase in spending is associated with a
 within a family (bootstrap \(p=0.016\)). That relative estimate can
 coexist with a decline in the concentration of large-equipment imports.
 
-\begin{table}[!htbp]
+\begin{table}[!b]
 \centering\small
 \caption{Supplier regions of exposed equipment}
 \label{tab:sourcing}
@@ -440,6 +469,7 @@ and the monthly model includes observations where trade occurred. The
 tariff estimates for unit counts and unit values do not differ clearly
 between sizes.
 
+\newpage
 \section{Conclusion}
 
 The most consistent finding is that US spending on large imported power
@@ -506,6 +536,10 @@ and Daria Taglioni. 2024.
 Santos Silva, J. M. C., and Silvana Tenreyro. 2006.
 \href{https://doi.org/10.1162/rest.88.4.641}{The Log of Gravity}.
 \emph{Review of Economics and Statistics} 88(4), 641--658.
+
+\bibitem{usitc}
+US International Trade Commission.
+\href{https://www.usitc.gov/tariff_affairs/about_hts.htm}{About Harmonized Tariff Schedule (HTS)}.
 
 \bibitem{waugh}
 Waugh, Michael E. 2026.
