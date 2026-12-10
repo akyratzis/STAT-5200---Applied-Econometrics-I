@@ -380,8 +380,8 @@ def fig_tariffs(m):
         ax.axvline(pd.Timestamp(day), color="black", ls=":", lw=0.8)
         ax.text(pd.Timestamp(day), ax.get_ylim()[1], " " + lab, fontsize=7,
                 va="top", rotation=90)
-    ax.set_ylabel("Duty collected / import value (%)")
-    ax.set_title("Tariff collected on US imports of power equipment",
+    ax.set_ylabel("Calculated duties / import value (%)")
+    ax.set_title("Calculated duty rates on US imports of power equipment",
                  loc="left", fontsize=10)
     ax.legend(frameon=False, fontsize=8, loc="upper left",
               bbox_to_anchor=(0.0, 0.85))
