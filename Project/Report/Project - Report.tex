@@ -18,13 +18,13 @@
 
 \section{Introduction}
 
-Every new AI data center needs large transformers, switchgear and
-backup generators to connect to the grid, and much of this equipment is
-imported. US spending on data center construction rose from \$2.7 billion
-in 2015 to almost \$50 billion in 2025, amid widely reported shortages
-of large transformers. I ask whether this demand pulled in
-imports of grid power equipment, whether it raised their prices, which
-countries supplied it, and how the 2025 tariffs affected it.
+Data centers need transformers, switchgear and backup generators to
+connect to the grid and stay online. As US data center construction grew
+from \$2.7 billion in 2015 to almost \$50 billion in 2025, the build-out
+likely raised demand for large power equipment. The question is how large
+a shift we see in US imports. I estimate the size of the
+association with import value, units and unit values, and examine
+which countries supplied the growth and how imports varied with tariffs.
 
 The design compares large and small sizes within the same equipment
 family. For example, I compare liquid-dielectric transformers above
@@ -154,18 +154,23 @@ an HS6 code, even at unchanged prices for individual models. I keep a
 separate monthly panel for tariffs, where rates require positive import
 value for consumption.
 
-\textbf{Construction spending.} The Census Bureau's monthly series for
-private data center construction covers January 2014 through October
-2026. Spending averaged \$2.7 billion in 2015 and \$49.7 billion in 2025
-and reached a \$105.2 billion annual rate in October 2026 (seasonally
-adjusted). The quarterly measure averages the trailing 12-month mean
-within each quarter. Smoothing reduces month-to-month fluctuations and
-lets the spending variable capture the pace of the build-out over the
-preceding year. The annual Comtrade measure averages the monthly annual
-rates within each year. Values in both sources are nominal. The construction
-series measures private spending put in place, including facilities that
-may serve workloads other than AI. It gives a national measure of the
-build-out and does not identify the buyer or end use of a shipment.
+\textbf{Construction spending.} The Census Bureau's private data center
+series measures the value of construction work performed during the month
+on new or existing facilities. It covers AI and other data centers.
+Building work, installed electrical and cooling systems, labor and
+design costs are included. Servers, racks and land purchases are
+excluded. Census follows a sample of projects from start to completion,
+asks owners to report the value of work done each month, estimates
+missing reports, and weights the projects to estimate a national
+total \cite{censusvip}.
+
+I use the nominal, seasonally adjusted annual rates from January 2014
+through October 2026. Spending averaged \$2.7 billion in 2015 and
+\$49.7 billion in 2025. The October 2026 pace was \$105.2 billion at an
+annual rate. The quarterly measure averages the trailing 12-month means
+within each quarter, while the Comtrade measure averages monthly annual
+rates within each year. These figures track the pace of the physical
+build-out. They do not identify which imports went into a facility.
 
 \textbf{International exports.} I use annual export values from UN
 Comtrade for 2014--2025. I group shipments into the US and other
@@ -211,12 +216,12 @@ differences, such as a country's specialization in a given size class.
 The origin by quarter effects \(\delta_{ct}\) absorb shocks common to an
 origin in a quarter. The family by quarter effects \(\gamma_{f(p)t}\)
 absorb shocks shared by large and small products in a family, such as a
-broad increase in demand for generators. There is one national spending
-series, so its level is absorbed by the time-varying fixed effects. The
-coefficient comes from how the large-versus-small difference changes
-over time as national spending rises. A US grid upgrade that raises
-demand specifically for large equipment can still move that difference,
-even after accounting for shocks common to the family.
+broad increase in demand for generators. With only large products,
+\(E_p=1\) everywhere and the national spending series would be absorbed by
+the quarter-specific effects. Including both sizes lets the coefficient
+measure how their relative imports change as spending rises, after
+accounting for shifts common to both sizes. US grid upgrades that
+specifically raise demand for large equipment can still move that gap.
 
 \textbf{Why PPML.} OLS in levels estimates a dollar difference by
 minimizing squared prediction errors. PPML fits a proportional model
@@ -504,7 +509,7 @@ contains Python scripts, setup instructions, download logs, estimation
 panels, figures, and tables. The README describes how to obtain the
 underlying Comtrade files for a full rebuild.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \bibitem{amiti}
 Amiti, Mary, Stephen J. Redding, and David E. Weinstein. 2019.
 \href{https://doi.org/10.1257/jep.33.4.187}{The Impact of the 2018 Tariffs on Prices and Welfare}.
@@ -519,6 +524,11 @@ Boehm, Christoph E., and Nitya Pandalai-Nayar. 2022.
 Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller. 2008.
 \href{https://doi.org/10.1162/rest.90.3.414}{Bootstrap-Based Improvements for Inference with Clustered Errors}.
 \emph{Review of Economics and Statistics} 90(3), 414--427.
+
+\bibitem{censusvip}
+US Census Bureau. Construction Spending.
+\href{https://www.census.gov/construction/c30/definitions.html}{Definitions}
+and \href{https://www.census.gov/construction/c30/pdf/methodology.pdf}{Survey Methodology}.
 
 \bibitem{fajgelbaum2020}
 Fajgelbaum, Pablo D., Pinelopi K. Goldberg, Patrick J. Kennedy, and
