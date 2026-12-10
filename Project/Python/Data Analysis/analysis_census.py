@@ -166,9 +166,13 @@ def ols(d, y, xs, fes=FE, cluster="hs6_id", weights=None, boot=True,
                 cluster, s[cluster].nunique(), pb)
 
 
+def fit_ppml(d, y, xs, fes=FE, cluster="hs6_id"):
+    return pf.fepois(f"{y} ~ {' + '.join(xs)} | {' + '.join(fes)}", data=d,
+                     vcov={"CRV1": cluster})
+
+
 def ppml(d, y, xs, fes=FE, cluster="hs6_id", label="", outcome=""):
-    m = pf.fepois(f"{y} ~ {' + '.join(xs)} | {' + '.join(fes)}", data=d,
-                  vcov={"CRV1": cluster})
+    m = fit_ppml(d, y, xs, fes=fes, cluster=cluster)
     return rows(m, label, outcome, "PPML", cluster, d[cluster].nunique())
 
 
@@ -205,17 +209,29 @@ def table_demand(q):
     r += ols(u, "lnuv", ["exp_lndc"], weights="value", label="(2)",
              outcome="log unit value")
     r += ppml(q, "units", ["exp_lndc"], label="(3)", outcome="units")
-    r += ppml(q, "value", ["exp_lndc"], label="(4)", outcome="import value")
     # The same quarterly panel enters all three import-value specifications.
     # Construction spending is stored in millions and import value in dollars.
     levels = q.assign(
         exp_dc_billions=q["exposed"] * q["dc"] / 1_000,
         value_millions=q["value"] / 1_000_000,
     )
+    log_spending = fit_ppml(levels, "value", ["exp_lndc"])
+    level_spending = fit_ppml(levels, "value", ["exp_dc_billions"])
+    n_clusters = levels["hs6_id"].nunique()
+    r += rows(log_spending, "(4)", "import value", "PPML", "hs6_id", n_clusters)
     r += ols(levels, "value_millions", ["exp_dc_billions"], label="(5)",
              outcome="import value (USD millions)")
-    r += ppml(levels, "value", ["exp_dc_billions"], label="(6)",
-              outcome="import value")
+    r += rows(level_spending, "(6)", "import value", "PPML", "hs6_id", n_clusters)
+
+    dropped = level_spending.sample_info.dropped_row_index
+    if dropped != log_spending.sample_info.dropped_row_index:
+        raise RuntimeError("The two import-value PPML models use different rows.")
+    common = levels.drop(index=list(dropped))
+    check = ols(common, "value_millions", ["exp_dc_billions"], label="(7), PPML sample",
+                outcome="import value (USD millions)")
+    if check[0]["n_obs"] != len(common):
+        raise RuntimeError("Common-sample OLS did not use every retained PPML row.")
+    r += check
     return pd.DataFrame(r)
 
 

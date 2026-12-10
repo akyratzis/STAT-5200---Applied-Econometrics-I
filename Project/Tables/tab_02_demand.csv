@@ -5,3 +5,4 @@ spec,outcome,method,regressor,estimate,std_error,p_cluster,p_wild_bootstrap,n_ob
 (4),import value,PPML,exp_lndc,0.312246,0.0886846,0.000430155,,40006,hs6_id,14
 (5),import value (USD millions),OLS,exp_dc_billions,-0.0943818,0.0974202,0.350319,0.40024,47987,hs6_id,14
 (6),import value,PPML,exp_dc_billions,0.0184788,0.00343895,7.72694e-08,,40006,hs6_id,14
+"(7), PPML sample",import value (USD millions),OLS,exp_dc_billions,-0.111306,0.108699,0.324521,0.392539,40006,hs6_id,14
