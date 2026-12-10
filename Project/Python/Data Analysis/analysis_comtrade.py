@@ -207,14 +207,15 @@ def fig_us_vs_row(e):
 def fig_event_study(es):
     fig, ax = plt.subplots(figsize=(6.5, 3.8))
     ax.axhline(0, color="black", lw=0.6)
-    ax.axvline(BASE_YEAR + 0.5, color=COMPARISON_COLOR, ls="--", lw=0.8)
+    ax.axvline(BASE_YEAR, color=COMPARISON_COLOR, ls="--", lw=0.8)
     ax.errorbar(es["year"], es["estimate"],
                 yerr=[es["estimate"] - es["ci_low"],
                       es["ci_high"] - es["estimate"]],
                 fmt="o", color=EXPOSED_COLOR, capsize=3, ms=4)
-    ax.set_title("Export value (PPML)", loc="left", fontsize=10)
-    ax.set_xlabel("Year")
-    ax.set_ylabel(f"Exposed x US, relative to {BASE_YEAR}")
+    ax.set_title(r"Export value (PPML): model for $\log(\nu_{cpdt})$",
+                 loc="left", fontsize=10)
+    ax.set_xlabel(r"Calendar year $y$")
+    ax.set_ylabel(r"Year coefficient $\hat{\beta}_y$ (log points)")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     return fig

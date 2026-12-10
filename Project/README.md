@@ -192,7 +192,7 @@ Census cross-check, in addition to the tracked estimation panel.
 | `Figures/fig_02_event_study.pdf` | Exposed vs comparison by year, relative to 2022: log unit value and import value |
 | `Figures/fig_03_tariffs.pdf` | Tariff collected by month, exposed vs comparison, with the policy dates |
 | `Tables/tab_01_descriptives.csv` | Imports, units, unit values and number of origins by family and group, 2015–19 vs 2023–25 |
-| `Tables/tab_02_demand.csv` | Demand shock: log unit value (OLS, unweighted and value-weighted), units (PPML), and three import-value models: baseline PPML with log spending, plus OLS and PPML with spending in billions of US dollars |
+| `Tables/tab_02_demand.csv` | Demand shock: log unit value (OLS, unweighted and value-weighted), units (PPML), and three import-value models: baseline PPML with log spending, plus OLS and PPML with spending in billions of US dollars. The last row refits level OLS on the exact rows retained by both PPML import-value models. |
 | `Tables/tab_03_tariff.csv` | Tariff shock: log unit value, units and import value on ln(1 + tariff) and its interaction with exposure |
 | `Tables/tab_04_families.csv` | Demand-shock regressions family by family |
 | `Tables/tab_05_robustness.csv` | Dropping Mexico and Canada, ending in 2025, a post-2023 dummy as the shock, two-way clustering |

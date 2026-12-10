@@ -348,19 +348,19 @@ def fig_datacenter_imports(q):
 def fig_event_study(es):
     fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
     for a, (outcome, title) in zip(ax, [
-            ("log unit value", "A. Log unit value (OLS)"),
-            ("import value", "B. Import value (PPML)")]):
+            ("log unit value", r"A. Unit value (OLS): $\log(V_{pct}/Q_{pct})$"),
+            ("import value", r"B. Import value (PPML): model for $\log(\mu_{pct})$")]):
         e = es[es["outcome"] == outcome]
         a.axhline(0, color="black", lw=0.6)
-        a.axvline(BASE_YEAR + 0.5, color=COMPARISON_COLOR, ls="--", lw=0.8)
+        a.axvline(BASE_YEAR, color=COMPARISON_COLOR, ls="--", lw=0.8)
         a.errorbar(e["year"], e["estimate"],
                    yerr=[e["estimate"] - e["ci_low"],
                          e["ci_high"] - e["estimate"]],
                    fmt="o", color=EXPOSED_COLOR, ecolor=EXPOSED_COLOR,
                    capsize=3, ms=4)
         a.set_title(title, loc="left", fontsize=10)
-        a.set_xlabel("Year (2026: January-September)")
-        a.set_ylabel(f"Exposed vs comparison, relative to {BASE_YEAR}")
+        a.set_xlabel(r"Calendar year $y$ (2026: January–September)")
+        a.set_ylabel(r"Year coefficient $\hat{\beta}_y$ (log points)")
         a.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     return fig

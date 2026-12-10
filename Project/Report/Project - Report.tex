@@ -229,8 +229,10 @@ likelihood (PPML), following Santos Silva and Tenreyro
 exponential mean, so the coefficient describes a proportional change.
 The estimator uses observed import values directly, including zero
 flows, without requiring those values to follow a Poisson distribution.
-We use the same spending comparison for unit counts (PPML) and log
-dollars per unit (OLS). For the latter, we exclude the top and bottom
+We use the same spending comparison for unit counts (PPML) and for
+\(\log(V_{pct}/Q_{pct})\) (OLS), where \(V_{pct}\) is observed import
+value in dollars and \(Q_{pct}\) is the unit count. For the unit-value
+model, we exclude the top and bottom
 1\% of unit values within each product. Standard errors are clustered
 by HS6 product so observations for the same equipment category can
 share shocks across countries and periods.
@@ -255,8 +257,25 @@ the US than for exports elsewhere. Exporter by product by year
 effects account for changes shared across an exporter's markets for
 the same product. The remaining fixed effects are exporter by product
 by destination, exporter by destination by year, and family by
-destination by year. In both event studies, year indicators replace
-log spending in the interaction. We use 2022 as the benchmark.
+destination by year.
+
+\textbf{Year-by-year estimates.} Let \(I_y(t)\) equal one when period
+\(t\) falls in calendar year \(y\), and zero otherwise. We replace the
+single spending term \(\beta E_p \log(D_t)\) in
+equation~\eqref{eq:census} with one coefficient per year:
+\begin{equation}
+\log(\mu_{pct}) = \sum_{y \neq 2022} \beta_y E_p I_y(t)
+ + \alpha_{pc} + \delta_{ct} + \gamma_{f(p)t}.
+\label{eq:yearly}
+\end{equation}
+Each \(\beta_y\) is the change in the log large-to-small ratio in year
+\(y\) relative to 2022, the omitted year, which is shown at zero. The
+unit-value version uses \(\log(V_{pct}/Q_{pct})\) on the left with the
+same right-hand side. In the Comtrade model~\eqref{eq:comtrade}, the
+term \(\beta E_p U_d \log(D_t)\) becomes
+\(\sum_{y \neq 2022} \beta_y E_p U_d I_y(t)\), so \(\beta_y\) compares
+the US ratio with the ratio in other markets. Figures~\ref{fig:es}
+and~\ref{fig:comtrade} plot the estimates \(\hat{\beta}_y\).
 
 \subsection{Suppliers and tariffs}
 
@@ -314,8 +333,9 @@ which accounts for the rise in import value.
 
 \begin{resultdisplay}
 \includegraphics[width=\linewidth]{fig_02_event_study.pdf}
-\captionof{figure}{US imports of large versus small equipment.
-Coefficients are in log points relative to 2022.}
+\captionof{figure}{Census coefficients \(\hat{\beta}_y\) on
+\(E_p I_y(t)\) for log dollars per unit (A) and import dollars (B).
+The dashed line marks 2022. Bars show 95\% confidence intervals.}
 \label{fig:es}
 \end{resultdisplay}
 
@@ -323,7 +343,7 @@ The right panel of Figure~\ref{fig:es} shows that the fitted
 large-to-small import-value ratio was about 78\% higher in 2025 and
 181\% higher in January--September 2026 than in 2022. In the left
 panel, every interval for the change in log dollars per unit
-between sizes includes zero. Bars show 95\% confidence intervals.
+between sizes includes zero.
 
 \subsection{Was the shift specific to the US?}
 
@@ -353,8 +373,9 @@ errors are clustered by HS6 product.}
 
 \begin{resultdisplay}
 \includegraphics[width=0.69\linewidth]{fig_05_us_vs_row_event_study.pdf}
-\captionof{figure}{Large versus small equipment exports to the US relative to other markets.
-Coefficients are in log points relative to 2022. Bars show 95\% confidence intervals.}
+\captionof{figure}{Comtrade coefficients \(\hat{\beta}_y\) on
+\(E_p U_d I_y(t)\) for export value. The dashed line marks 2022.
+Bars show 95\% confidence intervals.}
 \label{fig:comtrade}
 \end{resultdisplay}
 
