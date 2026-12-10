@@ -204,7 +204,7 @@ value \(\mu_{pct}\) to quarterly data center spending \(D_t\):
  + \alpha_{pc} + \delta_{ct} + \gamma_{f(p)t}.
 \label{eq:census}
 \end{equation}
-The interaction measures how the large-to-small import-value ratio
+(codex: can you explain how exactly the ration of small vs large enters the equation? like which symbol is it? and how we compueted that figure in our data?) The interaction measures how the large-to-small import-value ratio
 changes with spending. Taking the log of spending lets us express the
 coefficient as an elasticity. For example, holding the fixed effects
 constant, a 10\% increase in spending is associated with a
@@ -228,14 +228,14 @@ likelihood (PPML), following Santos Silva and Tenreyro
 exponential mean, so the coefficient describes a proportional change.
 The estimator uses observed import values directly, including zero
 flows, without requiring those values to follow a Poisson distribution.
-OLS on log observed trade would drop zero flows and estimate a different
+(codex: i believe this comment on OLS doen not add anything to the report - maybe remove it?) OLS on log observed trade would drop zero flows and estimate a different
 quantity: the average of log trade among positive flows. If trade
 variability changes with its expected level, the log-OLS slope can
 differ from the elasticity of expected trade in dollars.
 
 \subsection{International destination comparison}
 
-For Comtrade, \(d\) denotes the US or the rest of the world, and
+Using the UN Comtrade for studying the countries of origins for imports of electrical equipment, \(d\) denotes the US or the rest of the world, and
 \(\eta_{cpdt}\) is the log of expected export value. We estimate
 \begin{equation}
 \eta_{cpdt} = \beta\,\mathrm{Exposed}_p \mathrm{US}_d
@@ -243,6 +243,8 @@ For Comtrade, \(d\) denotes the US or the rest of the world, and
  + \mu_{cdt} + \gamma_{f(p)dt}.
 \label{eq:comtrade}
 \end{equation}
+
+(coldex: what is expected export value? - of one size or of the ratio of small vs large?)
 Exporter by product by year effects absorb shifts common to an exporter's
 destinations for that product. The other effects absorb persistent trade
 relationships, shifts common to an exporter's sales to a destination in
@@ -267,7 +269,7 @@ bootstrap: we reweight residuals with the same random weight for every
 observation in a product cluster and use the resulting distribution
 to test whether the coefficient could be zero. We use 9,999 draws and
 Webb weights \cite{cameron,webb}. The family regressions cluster by
-origin because each family includes only a few products.
+origin because each family includes only a few products (codex: again here you talk about pooled estimates and bootstrap etc. - these are very complicated stuff - are they needed in the report?).
 
 In the monthly tariff model (January 2023--September 2026), we replace the
 spending term in equation~\eqref{eq:census} with \(\log(1+\tau_{pct})\)
@@ -279,7 +281,7 @@ the quarterly spending term with six supplier regions. We sum squared
 origin shares on a 0--10,000 scale to obtain the Herfindahl--Hirschman
 index (HHI) for each product and year. We regress HHI on exposure by log
 annual spending and, separately, on exposure by an indicator for 2023
-onward, with product and family by year fixed effects.
+onward, with product and family by year fixed effects(codex: what the hell are you doing here? what is the HHI index? where did this come from? can you simplify?).
 
 \section{Results}
 
