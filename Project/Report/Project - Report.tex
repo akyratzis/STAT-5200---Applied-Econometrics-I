@@ -27,12 +27,16 @@ The AI build-out has increased demand for data center capacity.
 Connecting these facilities to the grid and keeping them online requires
 equipment such as transformers, switchgear and backup generators.
 US data center construction spending rose from \$2.7 billion in 2015
-to almost \$50 billion in 2025. We ask how much US import spending on
-large electrical equipment rose relative to smaller equipment as the
+to almost \$50 billion in 2025. We ask how much the value of US imports
+of large electrical equipment rose relative to smaller equipment as the
 build-out progressed.
 
-Smaller equipment gives us a benchmark for changes across each product
-family. If a broad increase in demand lifts imports of large and small
+Smaller equipment in the same family serves as the benchmark. Small
+transformers, generators and breakers are often made in the same
+factories from the same copper and steel, and they face the same
+tariffs and exchange rates as large ones. They are bought mainly for
+homes, small businesses and local distribution rather than for data
+centers. If a broad increase in demand lifts imports of large and small
 diesel generators by the same percentage, the ratio of large to small
 imports stays the same. We put both sizes into one regression and ask
 whether that ratio rises as construction spending grows. The comparison
@@ -41,28 +45,34 @@ other buyers, including utilities, can also drive demand for large
 equipment.
 
 \textbf{1. How large was the shift?} In the baseline model, 10\% higher
-construction spending is associated with a 3.02\% higher ratio of
-large- to small-equipment import value. The largest gaps relative to
-2022 appear in 2025 and 2026. Estimates for units and dollars per unit
-are imprecise, leaving open the roles of quantities, prices and
-equipment mix.
+construction spending is associated with a roughly 3\% higher ratio of
+large- to small-equipment import value. Year by year, the ratio is
+stable before 2022 and the largest gaps appear in 2025 and 2026.
+Estimates for units and unit values are imprecise, leaving open the
+roles of quantities, prices and equipment mix.
 
 \textbf{2. Was it specific to the US?} Comparing the same exporters' sales
-to the US and other markets, we find a relative increase in US shipments
-in 2025. The estimate for the full period is imprecise.
+to the US and to other markets, sales of large relative to small
+equipment rose more to the US in 2025. The estimate for the full
+period is imprecise, and part of the US increase began before the
+build-out.
 
 \textbf{3. Who supplied the increase, and how did imports vary with tariffs?}
-Mexico and Canada contributed the most additional import dollars.
-In the monthly data, imports of both sizes tended to be lower at higher
-duty rates, with a smaller decline in fitted import value
-for large equipment.
+Mexico and Canada contributed the most additional import value. China
+kept a 3--5\% share of large-equipment imports despite a 47\% duty
+rate in 2025, while its share of small equipment fell sharply. In the
+monthly data, imports of both sizes were lower at higher duty rates,
+with a smaller decline for large equipment.
+
+All estimates are descriptive associations rather than causal effects;
+the Conclusion explains why.
 
 Waugh (2026) documents rapid growth in trade in goods used in AI
 infrastructure \cite{waugh}. This report focuses on power equipment
 and asks whether growth was concentrated in high-capacity categories.
 Boehm and Pandalai-Nayar (2022) find that supply becomes less responsive
 as capacity utilization rises, which motivates examining counts and
-unit values separately from total import spending \cite{boehm}.
+unit values separately from total import value \cite{boehm}.
 Fajgelbaum et al.\ (2024) compare destinations to study trade
 reallocation after the US--China trade war \cite{fajgelbaum}. We use a
 similar comparison to ask whether the shift was concentrated in the US.
@@ -138,20 +148,23 @@ Circuit breakers & 853620 (\(\leq 1{,}000\) V) & 853521, 853529 (\(>1{,}000\) V)
 \end{tabularx}
 \end{table}
 
-\textbf{How do we build the Census panel?} Each row represents an HS6
-product, origin and quarter, including quarters with no reported trade.
-We remove geographic totals and sum import values and unit counts
-across 10-digit codes and months within each product, origin and quarter.
-We keep the product--origin pairs that trade at least once and record
-zero imports in their quarters with no reported trade. The panel has
-50,572 rows from 2015Q1 to 2026Q3 across 14 categories and 208 origins,
-including 30,677 rows with zero import value.
+\textbf{How do we build the Census panel?} Each row is an HS6 product,
+origin and quarter. We remove geographic totals and sum import values
+and unit counts across 10-digit codes and months. We keep the
+product--origin pairs that trade at least once and record zero imports
+in their other quarters. The panel has 50,572 rows from 2015Q1 to
+2026Q3 across 14 categories and 208 origins, including 30,677 rows with
+zero import value.
 
-\textbf{What do the import outcomes measure?} We use the customs value
-of general imports, excluding freight and duty, and the number of
-units. We divide value by units after aggregation and take the log
-where both are positive. For the tariff regressions, we keep the
-records monthly so we can relate imports to duties in the same month.
+\textbf{What do the import outcomes measure?} \emph{Import value} is
+the customs value of general imports (all goods arriving in the US),
+excluding freight and duty. \emph{Units} is the number of items, and
+\emph{unit value} is import value divided by units, computed after
+aggregation and taken in logs where both are positive. For the tariff
+regressions, we keep the records monthly so we can relate imports to
+duties in the same month. Those regressions use imports for
+consumption, the part of general imports that clears customs into the
+US market and on which duties are assessed.
 
 \textbf{What does construction spending measure?} The Census series
 estimates the value of work performed each month on privately owned
@@ -163,7 +176,8 @@ was done each month, estimates missing reports and weights the sample
 to estimate a national total~\cite{censusvip}.
 
 The monthly figures are nominal, seasonally adjusted annual rates.
-October 2026, for example, had an annualized pace of \$105.2 billion.
+October 2026, for example, had an annualized pace of \$105.2 billion, more than double the 2025
+average.
 For the quarterly regressions, we take a trailing 12-month average to
 smooth fluctuations in the pace of construction, then average those
 smoothed values within each quarter. For annual regressions, we average
@@ -175,8 +189,9 @@ For each exporter and product, we total exports to the US and to
 all other countries separately. The estimation sample holds the same
 109 exporters across 2014--2025 so changes in reporting are less likely
 to be mistaken for changes in trade. We fill zero years for
-exporter--product--destination pairs that traded at least once. The
-original release covered fewer exporters in 2025.
+exporter--product--destination pairs that traded at least once. Fewer
+exporters had reported 2025 data when we downloaded it, so the balanced
+sample leaves out late reporters, and 2025 values may still be revised.
 
 \begin{figure}[!htbp]
 \centering
@@ -187,9 +202,14 @@ in 2015Q4.}
 \label{fig:raw}
 \end{figure}
 
-Figure~\ref{fig:raw} shows import-value growth indexed to 2015Q4.
-The regression's 3.02\% estimate describes a 10\% change in spending
-and accounts for the fixed effects.
+Figure~\ref{fig:raw} shows that imports of large equipment grew much
+faster than imports of small equipment once spending accelerated.
+Between 2015--19 and 2023--25, the ratio of large to small import value
+roughly doubled, from 0.14 to 0.29, while average construction spending
+rose about six-fold (1.81 log points). With the main estimate of 0.312
+(Table~\ref{tab:main}), that rise in spending implies a fitted ratio
+\(e^{0.312\times1.81}\approx1.76\) times higher, of similar size to the
+raw change.
 
 \section{Empirical models}
 
@@ -204,16 +224,13 @@ value \(\mu_{pct}\) to quarterly data center spending \(D_t\):
  + \alpha_{pc} + \delta_{ct} + \gamma_{f(p)t}.
 \label{eq:census}
 \end{equation}
-We regress observed import dollars for each product, origin and
-quarter, with large and small products in the same regression.
-The log on the left applies to the model's expected value
-\(\mu_{pct}\). The large-to-small ratio is an interpretation of the
-estimated interaction coefficient \(\beta\). Because
-\(E_p\log(D_t)\) is log spending for large products and zero for
-smaller ones, a 10\% rise in spending multiplies fitted imports of
-large products by \(1.10^\beta\), holding the fixed effects constant.
-Fitted imports of small products stay the same in that comparison,
-so the fitted ratio changes by the same factor.
+The dependent variable is observed import value, with large and small
+products in the same regression. Because \(E_p\log(D_t)\) equals log
+spending for large products and zero for small ones, a 10\% rise in
+spending multiplies fitted imports of large products by
+\(1.10^\beta\) and leaves small products unchanged, holding the fixed
+effects constant. The fitted large-to-small ratio therefore changes by
+the same factor.
 
 The product by origin effects \(\alpha_{pc}\) account for persistent
 trade differences. The origin by quarter effects \(\delta_{ct}\) account
@@ -229,13 +246,15 @@ likelihood (PPML), following Santos Silva and Tenreyro
 exponential mean, so the coefficient describes a proportional change.
 The estimator uses observed import values directly, including zero
 flows, without requiring those values to follow a Poisson distribution.
-We use the same spending comparison for unit counts (PPML) and for
-\(\log(V_{pct}/Q_{pct})\) (OLS), where \(V_{pct}\) is observed import
-value in dollars and \(Q_{pct}\) is the unit count. For the unit-value
-model, we exclude the top and bottom
-1\% of unit values within each product. Standard errors are clustered
-by HS6 product so observations for the same equipment category can
-share shocks across countries and periods.
+We use the same spending comparison for units (PPML) and for log unit
+value \(\log(V_{pct}/Q_{pct})\) (OLS), where \(V_{pct}\) is import
+value and \(Q_{pct}\) is units. For the unit-value model, we exclude
+the top and bottom 1\% of unit values within each product. Standard
+errors are clustered by HS6 product so observations for the same
+equipment category can share shocks across countries and periods.
+With only 14 clusters, these standard errors can be too small
+\cite{cameron}, so we also report two-way clustering by product and
+country in the Conclusion.
 
 \subsection{Exports to the US and other markets}
 
@@ -247,17 +266,18 @@ We estimate the expected export value \(\nu_{cpdt}\) for that product
 in dollars using PPML.
 \begin{equation}
 \log(\nu_{cpdt}) = \beta E_p U_d \log(D_t)
- + \alpha_{cpd} + \lambda_{cpt} + \mu_{cdt} + \gamma_{f(p)dt}.
+ + \alpha_{cpd} + \lambda_{cpt} + \kappa_{cdt} + \gamma_{f(p)dt}.
 \label{eq:comtrade}
 \end{equation}
 Here \(U_d\) equals one for the US and zero for other destinations,
 and \(D_t\) is annual data center spending. The interaction tests
 whether the fitted large-to-small ratio grew more for exports to
 the US than for exports elsewhere. Exporter by product by year
-effects account for changes shared across an exporter's markets for
-the same product. The remaining fixed effects are exporter by product
-by destination, exporter by destination by year, and family by
-destination by year.
+effects \(\lambda_{cpt}\) account for changes shared across an
+exporter's markets for the same product. The remaining fixed effects
+are exporter by product by destination (\(\alpha_{cpd}\)), exporter by
+destination by year (\(\kappa_{cdt}\)), and family by destination by
+year (\(\gamma_{f(p)dt}\)).
 
 \textbf{Year-by-year estimates.} Let \(I_y(t)\) equal one when period
 \(t\) falls in calendar year \(y\), and zero otherwise. We replace the
@@ -292,7 +312,8 @@ calculated duties can differ from amounts paid \cite{censusduty}.
 
 \section{Results}
 
-\subsection{How much did US import spending shift toward large equipment?}
+\subsection{How much did US imports shift toward large equipment?}
+\label{sec:shift}
 
 Average annual imports of large equipment rose from \$1.9 billion in
 2015--19 to \$6.8 billion in 2023--25 (+263\%), compared with \$13.0
@@ -308,9 +329,9 @@ with data center spending after accounting for the fixed effects.
 \toprule
 Outcome & Model & Estimate & Std. error & \(p\)-value & Observations \\
 \midrule
-\textbf{Import dollars} & PPML & \textbf{0.312} & 0.089 & \(<0.001\) & 40,006 \\
+\textbf{Import value} & PPML & \textbf{0.312} & 0.089 & \(<0.001\) & 40,006 \\
 Units & PPML & \(-0.222\) & 0.297 & 0.454 & 39,983 \\
-Log dollars per unit & OLS & 0.044 & 0.057 & 0.456 & 17,660 \\
+Log unit value & OLS & 0.044 & 0.057 & 0.456 & 17,660 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
@@ -321,29 +342,40 @@ flows but drops groups that perfectly predict zero. Unit values
 require positive import values and counts.}
 \end{resultdisplay}
 
-The import-dollar coefficient implies that 10\% higher construction
+The import-value coefficient implies that 10\% higher construction
 spending is associated with a 3.02\% higher fitted large-to-small
 import-value ratio, calculated as \(100(1.10^{0.312}-1)\).
-Dollars per unit help distinguish
-buying more units from spending more on each unit on average. A rise
-in dollars per unit could reflect higher prices or a shift toward
-more expensive equipment within the same code. The estimates for
-counts and dollars per unit are imprecise, so they do not resolve
-which accounts for the rise in import value.
+Unit values help distinguish buying more units from spending more on
+each unit. A rise in unit value could reflect higher prices or a shift
+toward more expensive equipment within the same code. The estimates
+for units and unit value are imprecise, so they do not resolve which
+accounts for the rise in import value. The three coefficients need not
+add up: the unit-value regression requires positive value and units
+and uses fewer than half the observations, and OLS on logs weights
+observations differently from PPML on levels.
+
+Measuring spending in billions of dollars instead of logs gives the
+same conclusion with PPML (0.018 per billion dollars,
+\(p<0.001\)). OLS on import value in levels, which is dominated by the
+largest flows, gives a negative and imprecise estimate (rows (5)--(7)
+of the replication table).
 
 \begin{resultdisplay}
 \includegraphics[width=\linewidth]{fig_02_event_study.pdf}
 \captionof{figure}{Census coefficients \(\hat{\beta}_y\) on
-\(E_p I_y(t)\) for log dollars per unit (A) and import dollars (B).
+\(E_p I_y(t)\) for log unit value (A) and import value (B).
 The dashed line marks 2022. Bars show 95\% confidence intervals.}
 \label{fig:es}
 \end{resultdisplay}
 
-The right panel of Figure~\ref{fig:es} shows that the fitted
-large-to-small import-value ratio was about 78\% higher in 2025 and
-181\% higher in January--September 2026 than in 2022. In the left
-panel, every interval for the change in log dollars per unit
-between sizes includes zero.
+The right panel of Figure~\ref{fig:es} checks the timing. Before 2022
+the import-value coefficients are small (between \(-0.05\) and 0.13)
+and every interval includes zero, so imports of large and small
+equipment moved together before the build-out. The gap opens after
+2022: the fitted large-to-small ratio was about 78\% higher in 2025 and
+181\% higher in January--September 2026 than in 2022, calculated as
+\(100(e^{\hat{\beta}_y}-1)\). In the left panel, every interval for
+log unit value includes zero.
 
 \subsection{Was the shift specific to the US?}
 
@@ -365,7 +397,7 @@ Comtrade sample & Estimate & Std. error & \(p\)-value & Observations \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\parbox{\linewidth}{\footnotesize PPML estimates for export dollars.
+\parbox{\linewidth}{\footnotesize PPML estimates for export value.
 The coefficient measures how the large-to-small export-value ratio
 changes with spending in the US relative to other markets. Standard
 errors are clustered by HS6 product.}
@@ -379,21 +411,29 @@ Bars show 95\% confidence intervals.}
 \label{fig:comtrade}
 \end{resultdisplay}
 
-Figure~\ref{fig:comtrade} compares the US large-to-small export-value
-ratio with the corresponding ratio in other markets, using 2022 as
-the benchmark. The clearest increase after 2022 is in 2025. Earlier
-point estimates moved toward the 2022 benchmark even before the
-build-out accelerated, and the original 2025 release had thinner coverage.
-The figure suggests a US shift in 2025, with limited evidence for
-a sustained shift over the full period.
+Figure~\ref{fig:comtrade} compares the large-to-small export-value
+ratio for the US with the same ratio in other markets, relative to
+2022. The coefficients were around \(-0.35\) in 2014--2018 and rose to
+about zero by 2021, so part of the US shift began before the build-out
+accelerated. After 2022 the only clear increase is in 2025 (0.50, with
+an interval from 0.18 to 0.83), the year with the least complete data.
+The figure supports a US-specific shift in 2025 but not a sustained
+one over the full period.
 
 \subsection{Who supplied the increase, and how did imports vary with tariffs?}
 
 \textbf{Suppliers.} Table~\ref{tab:sourcing} shows which regions
 contributed the additional \$4.9 billion in average annual US imports
 of large equipment. Mexico and Canada added the most in dollars even
-as their combined share fell. Figure~\ref{fig:sourcing} shows how
-the regional shares evolved for both size groups.
+as their combined share fell.
+
+Figure~\ref{fig:sourcing} shows how the regional shares evolved for
+both size groups. The clearest contrast is China. Its share of
+small-equipment imports fell from 15\% in 2015--19 to 4\% in 2026 as
+US buyers switched to other suppliers. Its share of large equipment
+stayed between 3\% and 5\%, even though these imports faced a 47\%
+calculated duty rate in 2025. This pattern anticipates the tariff
+results below.
 
 \begin{resultdisplay}
 \small
@@ -429,12 +469,15 @@ Figures for 2026 cover January through September.}
 \end{resultdisplay}
 
 \textbf{Tariffs.} Table~\ref{tab:tariffs} shows that higher calculated
-duty rates were associated with a smaller decline in import dollars
+duty rates were associated with a smaller decline in import value
 for large equipment. In the fitted model, a rise in the rate from
 zero to 10\% corresponds to about 31\% lower import value for smaller
 equipment and 10\% lower value for large equipment, holding the fixed
-effects constant. The differences
-between sizes are imprecise for counts and dollars per unit.
+effects constant. One reading is that buyers of large equipment, who
+face long lead times and few alternative suppliers, could not easily
+delay purchases or switch away from high-duty origins, while buyers of
+small equipment could. The differences between sizes are imprecise
+for units and unit value.
 
 \begin{resultdisplay}
 \small
@@ -442,7 +485,7 @@ between sizes are imprecise for counts and dollars per unit.
 \label{tab:tariffs}
 \begin{tabular}{lrrr}
 \toprule
- & Import dollars (PPML) & Units (PPML) & Log dollars per unit (OLS) \\
+ & Import value (PPML) & Units (PPML) & Log unit value (OLS) \\
 \midrule
 \(\log(1+\tau)\) & \(-3.847\) & \(-3.208\) & \(-0.842\) \\
  & \((0.364)\) & \((1.186)\) & \((0.600)\) \\
@@ -472,27 +515,37 @@ Each line divides calculated duties by import value for consumption.}
 
 \section{Conclusion}
 
-The main PPML model estimates that US import spending shifted toward
-large equipment as data center construction expanded. The international
-comparison suggests a US-specific increase in 2025. Mexico and Canada supplied the largest dollar increase, and the
-negative tariff association was weaker for large equipment.
+The main PPML model estimates that US imports shifted toward large
+equipment as data center construction expanded, with no gap before
+2022 and the largest gaps in 2025 and 2026. The international
+comparison suggests a US-specific increase in 2025. Mexico and Canada
+supplied the largest dollar increase, and the negative tariff
+association was weaker for large equipment.
 
-Construction spending can include installed electrical equipment. An
-imported generator may enter trade data at the border and construction
-spending when installed. Equipment bought by a utility or an engineering,
-procurement and construction contractor for a separate grid upgrade may
-be recorded under power construction \cite{censusvip}. The data do not
-link shipments to projects, so we cannot measure the overlap. We interpret
-the coefficient as a descriptive association. It does not identify a
-causal demand effect.
+\textbf{Why the estimates are descriptive.} Data center spending is a
+single national time series. Any US trend that accelerated after 2022,
+such as grid investment or electricity demand from other sources, would
+correlate with it. The family-by-quarter effects remove such trends
+only if they affect large and small equipment equally. Part of the
+correlation could also be mechanical: construction spending includes
+installed electrical equipment, so an imported generator can appear in
+trade data at the border and again in data center spending when
+installed. Conversely, grid equipment that a utility buys to serve a
+data center is recorded under power construction, not data center
+spending \cite{censusvip}. The data do not link shipments to projects,
+so we cannot measure either overlap. We therefore interpret the
+coefficients as descriptive associations, not causal demand effects.
 
-Grid upgrades can independently raise demand for large equipment, and
-data centers may also use smaller equipment. If the build-out raised
-imports in both groups, the relative estimate would capture only the
-difference between their responses. Comtrade coverage is incomplete in
-2025, the year driving its result. The trade data lack domestic
-production and lead times, and changes in equipment mix can affect
-unit values and calculated duty rates.
+\textbf{Other limitations.} If data centers also raised imports of
+small equipment, the relative estimate captures only the difference
+between the two responses and understates the effect on large
+equipment. Inference rests on 14 product clusters. Two-way clustering
+by product and country keeps the main estimate clearly significant
+(\(p<0.001\)), but dropping Mexico and Canada raises its \(p\)-value to
+0.08, although the point estimate barely changes (0.309). Comtrade
+coverage is incomplete in 2025, the year driving its result. Finally,
+the trade data lack domestic production and lead times, and changes in
+equipment mix can affect unit values and calculated duty rates.
 
 \medskip
 \textbf{Replication.} The
@@ -501,7 +554,8 @@ contains Python scripts, setup instructions, download logs, estimation
 panels, figures, and tables. The
 \href{https://github.com/akyratzis/STAT-5200---Applied-Econometrics-I/blob/main/Project/Tables/tab_02_demand.csv}{Census demand table} (\textnormal{tab\_02\_demand.csv}) reports the main
 estimates. Rows (5)--(7) contain the alternative fits with spending
-in dollars. The README describes how to obtain
+in billions of dollars discussed in Section~\ref{sec:shift}. The
+README describes how to obtain
 the underlying Comtrade files for a full rebuild.
 
 \begin{thebibliography}{9}
@@ -516,6 +570,11 @@ Amiti, Mary, Stephen J. Redding, and David E. Weinstein. 2019.
 Boehm, Christoph E., and Nitya Pandalai-Nayar. 2022.
 \href{https://doi.org/10.1257/aer.20210811}{Convex Supply Curves}.
 \emph{American Economic Review} 112(12), 3941--3969.
+
+\bibitem{cameron}
+Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller. 2008.
+\href{https://doi.org/10.1162/rest.90.3.414}{Bootstrap-Based Improvements for Inference with Clustered Errors}.
+\emph{Review of Economics and Statistics} 90(3), 414--427.
 
 \bibitem{censusvip}
 US Census Bureau. Construction Spending.
