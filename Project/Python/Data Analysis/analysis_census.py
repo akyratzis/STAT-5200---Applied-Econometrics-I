@@ -206,6 +206,16 @@ def table_demand(q):
              outcome="log unit value")
     r += ppml(q, "units", ["exp_lndc"], label="(3)", outcome="units")
     r += ppml(q, "value", ["exp_lndc"], label="(4)", outcome="import value")
+    # The same quarterly panel enters all three import-value specifications.
+    # Construction spending is stored in millions and import value in dollars.
+    levels = q.assign(
+        exp_dc_billions=q["exposed"] * q["dc"] / 1_000,
+        value_millions=q["value"] / 1_000_000,
+    )
+    r += ols(levels, "value_millions", ["exp_dc_billions"], label="(5)",
+             outcome="import value (USD millions)")
+    r += ppml(levels, "value", ["exp_dc_billions"], label="(6)",
+              outcome="import value")
     return pd.DataFrame(r)
 
 

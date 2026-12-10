@@ -3,3 +3,5 @@ spec,outcome,method,regressor,estimate,std_error,p_cluster,p_wild_bootstrap,n_ob
 (2),log unit value,OLS (value-weighted),exp_lndc,-0.0556886,0.070453,0.443454,0.462846,17660,hs6_id,14
 (3),units,PPML,exp_lndc,-0.222456,0.297092,0.453991,,39983,hs6_id,14
 (4),import value,PPML,exp_lndc,0.312246,0.0886846,0.000430155,,40006,hs6_id,14
+(5),import value (USD millions),OLS,exp_dc_billions,-0.0943818,0.0974202,0.350319,0.40024,47987,hs6_id,14
+(6),import value,PPML,exp_dc_billions,0.0184788,0.00343895,7.72694e-08,,40006,hs6_id,14
