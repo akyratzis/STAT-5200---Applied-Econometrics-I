@@ -204,23 +204,22 @@ value \(\mu_{pct}\) to quarterly data center spending \(D_t\):
  + \alpha_{pc} + \delta_{ct} + \gamma_{f(p)t}.
 \label{eq:census}
 \end{equation}
-(codex: can you explain how exactly the ration of small vs large enters the equation? like which symbol is it? and how we compueted that figure in our data?) The interaction measures how the large-to-small import-value ratio
-changes with spending. Taking the log of spending lets us express the
-coefficient as an elasticity. For example, holding the fixed effects
-constant, a 10\% increase in spending is associated with a
-\(100(1.10^\beta-1)\)\% change in that ratio.
+The outcome for each row is the import value in dollars for one
+product, origin and quarter. We do not calculate a ratio before fitting
+the model. The term \(E_p\log(D_t)\) equals log spending for large
+products and zero for smaller ones. Holding the fixed effects constant,
+a 10\% spending increase multiplies the fitted import value for large
+products by \(1.10^\beta\) and leaves the fitted value for small
+products unchanged. The fitted large-to-small ratio therefore changes
+by the same factor.
 
-The product by origin effects \(\alpha_{pc}\) absorb persistent trade
-differences, such as a country's specialization in a given size class.
-The origin by quarter effects \(\delta_{ct}\) absorb shocks common to an
-origin in a quarter. The family by quarter effects \(\gamma_{f(p)t}\)
-absorb shocks shared by large and small products in a family, such as a
-broad increase in demand for generators. With only large products,
-\(E_p=1\) everywhere and the national spending series would be absorbed by
-the quarter-specific effects. Including both sizes lets the coefficient
-measure how their relative imports change as spending rises, after
-accounting for shifts common to both sizes. US grid upgrades that
-specifically raise demand for large equipment can still move that gap.
+The product by origin effects \(\alpha_{pc}\) account for persistent
+trade differences. The origin by quarter effects \(\delta_{ct}\) account
+for changes shared by imports from the same country. The family by
+quarter effects \(\gamma_{f(p)t}\) account for changes shared by both
+sizes within a family. With only large products, the quarter-specific
+effects would absorb the national spending series. Comparing both sizes
+lets us measure their differential response to spending.
 
 \textbf{Why PPML.} We fit this model by Poisson pseudo-maximum
 likelihood (PPML), following Santos Silva and Tenreyro
@@ -228,60 +227,47 @@ likelihood (PPML), following Santos Silva and Tenreyro
 exponential mean, so the coefficient describes a proportional change.
 The estimator uses observed import values directly, including zero
 flows, without requiring those values to follow a Poisson distribution.
-(codex: i believe this comment on OLS doen not add anything to the report - maybe remove it?) OLS on log observed trade would drop zero flows and estimate a different
-quantity: the average of log trade among positive flows. If trade
-variability changes with its expected level, the log-OLS slope can
-differ from the elasticity of expected trade in dollars.
-
 \subsection{International destination comparison}
 
-Using the UN Comtrade for studying the countries of origins for imports of electrical equipment, \(d\) denotes the US or the rest of the world, and
-\(\eta_{cpdt}\) is the log of expected export value. We estimate
+The Census analysis measures US imports. We use Comtrade to ask
+whether exporters' sales of large equipment also grew in other
+markets. Each observation is the dollar value of exports for one
+exporter \(c\), product \(p\), destination group \(d\) and year \(t\).
+The fitted value \(\nu_{cpdt}\) is for that individual product, which
+belongs to either the large or the small group.
 \begin{equation}
-\eta_{cpdt} = \beta\,\mathrm{Exposed}_p \mathrm{US}_d
- \log(\mathrm{DC}_t) + \alpha_{cpd} + \lambda_{cpt}
- + \mu_{cdt} + \gamma_{f(p)dt}.
+\log(\nu_{cpdt}) = \beta E_p U_d \log(D_t)
+ + \alpha_{cpd} + \lambda_{cpt} + \mu_{cdt} + \gamma_{f(p)dt}.
 \label{eq:comtrade}
 \end{equation}
+Here \(U_d\) equals one for the US and zero for other destinations,
+and \(D_t\) is annual data center spending. The interaction tests
+whether the fitted large-to-small ratio grew more for exports to
+the US than for exports elsewhere. Exporter by product by year
+effects account for changes shared across an exporter's markets for
+the same product. The remaining effects account for persistent
+trade relationships, changes common to an exporter's sales to a given
+destination, and changes shared within a product family in a given
+destination. Both event studies estimate relative changes by year,
+with 2022 as the benchmark.
 
-(coldex: what is expected export value? - of one size or of the ratio of small vs large?)
-Exporter by product by year effects absorb shifts common to an exporter's
-destinations for that product. The other effects absorb persistent trade
-relationships, shifts common to an exporter's sales to a destination in
-a year, and shifts common to a family in a destination in a year. The
-coefficient tests whether the large-versus-small gap widened more in the
-US than elsewhere. This addresses the main alternative explanation: if
-grid investment rose worldwide, large equipment would gain in every
-market, not only in the US. Both event studies replace the spending term with
-the corresponding exposure interactions by year, using 2022 as the base.
+\subsection{Unit counts, supplier shares and tariffs}
 
-\subsection{Additional outcomes and inference}
+We also fit the Census model for unit counts (PPML) and log dollars
+per unit (OLS). For the latter, we exclude the top and bottom 1\%
+of unit values within each product. We cluster standard errors by
+HS6 product to allow errors for the same type of equipment to be
+related across countries and quarters. Family-level estimates cluster
+by origin because each family contains few products.
 
-We also estimate the log-spending model by PPML for Census unit counts and
-by OLS for log unit values, trimming the bottom and top 1\% of unit
-values within each product. In the trade-value and count panels, PPML
-can use zero flows, although fixed-effect groups that perfectly predict
-zero are removed at estimation. The pooled models cluster standard
-errors by HS6 product because exposure is assigned at that level. With
-only 14 product clusters, conventional tests can give misleading
-\(p\)-values. For key OLS estimates, we also use a wild cluster
-bootstrap: we reweight residuals with the same random weight for every
-observation in a product cluster and use the resulting distribution
-to test whether the coefficient could be zero. We use 9,999 draws and
-Webb weights \cite{cameron,webb}. The family regressions cluster by
-origin because each family includes only a few products (codex: again here you talk about pooled estimates and bootstrap etc. - these are very complicated stuff - are they needed in the report?).
-
-In the monthly tariff model (January 2023--September 2026), we replace the
-spending term in equation~\eqref{eq:census} with \(\log(1+\tau_{pct})\)
-and its interaction with exposure, using month in the fixed effects.
-The collected rate \(\tau_{pct}\) is calculated duties divided by the
-customs value of imports for consumption. This model includes observed
-trade flows with measurable rates. In the sourcing analysis we interact
-the quarterly spending term with six supplier regions. We sum squared
-origin shares on a 0--10,000 scale to obtain the Herfindahl--Hirschman
-index (HHI) for each product and year. We regress HHI on exposure by log
-annual spending and, separately, on exposure by an indicator for 2023
-onward, with product and family by year fixed effects(codex: what the hell are you doing here? what is the HHI index? where did this come from? can you simplify?).
+To see who supplied the additional equipment, we compare annual import
+values and regional shares across periods. Separately, the tariff model
+asks whether the relationship between duties and imports differs by
+size. It uses monthly trade records from January 2023 to September 2026
+and replaces the spending interaction with the collected duty rate
+entered as \(\log(1+\tau_{pct})\) and interacted with size. The model
+also includes the rate term on its own. We calculate the rate as
+duties divided by the customs value of imports for consumption.
 
 \section{Results}
 
@@ -329,7 +315,7 @@ the coefficient falls to 0.19 when the sample ends in 2025 and is
 0.31 when Mexico and Canada are excluded.
 
 The pooled unit-count estimate is \(-0.222\) (SE 0.297), and the log
-unit-value estimate is 0.044 (SE 0.057; wild bootstrap \(p=0.417\)).
+unit-value estimate is 0.044 (SE 0.057; \(p=0.456\)).
 Those estimates leave open how much of the value increase reflects
 quantities, prices, or changes in the equipment mix.
 
@@ -401,42 +387,29 @@ China's share of small-equipment imports fell from 14.7\% in 2015--19 to
 5.8\% in 2023--25 and 4.2\% in January--September 2026. Its share of
 large-equipment imports moved from 3.3\% to 3.4\% and then to 4.8\%.
 The collected duty rate on Chinese large equipment was 46.9\% in 2025.
-The China coefficient of 0.982 in Table~\ref{tab:sourcing} describes
-how the large-to-small import-value ratio within China varies with
-spending. China's share of US imports is calculated separately.
 
-Between 2022 and 2025, the average number of supplier countries per
-large product rose from 29 to 35, and the average HHI fell from 2,823
-to 2,110. Across 2015--25, HHI fell more for the small sizes (3,271 to
-2,397) than for the large sizes (2,288 to 2,110). The regression
-estimates that a one-log-point increase in spending is associated with a
-398-point increase in HHI for large products relative to smaller products
-within a family (bootstrap \(p=0.016\)). That relative estimate can
-coexist with a decline in the concentration of large-equipment imports.
 
 \begin{table}[!b]
 \centering\small
 \caption{Supplier regions of exposed equipment}
 \label{tab:sourcing}
-\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
 \toprule
- & \multicolumn{3}{c}{US import value share (\%)} & Duty rate & PPML \\
+ & \multicolumn{3}{c}{US import value share (\%)} & Duty rate \\
 \cmidrule(lr){2-4}
-Region & 2015--19 & 2023--25 & 2026 & 2025 (\%) & Coef.\ (SE) \\
+Region & 2015--19 & 2023--25 & 2026 & 2025 (\%) \\
 \midrule
-China & 3.3 & 3.4 & 4.8 & 46.9 & 0.982 (0.170) \\
-Mexico and Canada & 41.2 & 39.1 & 37.5 & 2.0 & 0.284 (0.072) \\
-Korea, Japan and Taiwan & 16.5 & 18.7 & 20.4 & 7.4 & 0.299 (0.252) \\
-South and Southeast Asia & 0.7 & 1.8 & 2.6 & 14.8 & 0.987 (0.394) \\
-Europe (including Turkey) & 35.4 & 27.7 & 25.6 & 9.2 & 0.212 (0.111) \\
-Rest of world & 3.0 & 9.3 & 9.1 & 12.5 & 0.463 (0.251) \\
+China & 3.3 & 3.4 & 4.8 & 46.9 \\
+Mexico and Canada & 41.2 & 39.1 & 37.5 & 2.0 \\
+Korea, Japan and Taiwan & 16.5 & 18.7 & 20.4 & 7.4 \\
+South and Southeast Asia & 0.7 & 1.8 & 2.6 & 14.8 \\
+Europe (including Turkey) & 35.4 & 27.7 & 25.6 & 9.2 \\
+Rest of world & 3.0 & 9.3 & 9.1 & 12.5 \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
 \parbox{\linewidth}{\footnotesize 2026 covers January through September.
-The last column reports coefficients on the region-specific exposure by
-spending interactions from the import-value model, with product-clustered
-standard errors.}
+Duty rates are duties divided by import value for consumption.}
 \end{table}
 
 \textbf{Tariffs.} Higher collected rates were associated with larger
@@ -471,10 +444,9 @@ Grid upgrades can independently raise demand for large equipment, and
 data centers may also use smaller equipment. If the build-out raised
 imports in both groups, the relative estimate would capture only the
 difference between their responses. Comtrade coverage is incomplete in
-2025, the year that contributes most to its value result, and pooled
-inference rests on 14 product clusters. Trade data also lack domestic
-production and lead times, and changes in the equipment mix can affect
-unit values and collected tariff rates.
+2025, the year driving its result. The trade data lack domestic
+production and lead times, and changes in equipment mix can affect
+unit values and collected duty rates.
 
 \medskip
 \textbf{Replication.} The
@@ -486,9 +458,9 @@ contains the main PPML estimate and the checks with spending in dollars:
 PPML, OLS, and OLS on the PPML sample. The README describes how to obtain
 the underlying Comtrade files for a full rebuild.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{9}
 \small
-\setlength{\itemsep}{0.25em}
+\setlength{\itemsep}{0.15em}
 \bibitem{amiti}
 Amiti, Mary, Stephen J. Redding, and David E. Weinstein. 2019.
 \href{https://doi.org/10.1257/jep.33.4.187}{The Impact of the 2018 Tariffs on Prices and Welfare}.
@@ -498,11 +470,6 @@ Amiti, Mary, Stephen J. Redding, and David E. Weinstein. 2019.
 Boehm, Christoph E., and Nitya Pandalai-Nayar. 2022.
 \href{https://doi.org/10.1257/aer.20210811}{Convex Supply Curves}.
 \emph{American Economic Review} 112(12), 3941--3969.
-
-\bibitem{cameron}
-Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller. 2008.
-\href{https://doi.org/10.1162/rest.90.3.414}{Bootstrap-Based Improvements for Inference with Clustered Errors}.
-\emph{Review of Economics and Statistics} 90(3), 414--427.
 
 \bibitem{censusvip}
 US Census Bureau. Construction Spending.
@@ -535,10 +502,6 @@ Waugh, Michael E. 2026.
 \href{https://doi.org/10.3386/w35053}{Trade in AI-Related Products}.
 NBER Working Paper 35053.
 
-\bibitem{webb}
-Webb, Matthew D. 2023.
-Reworking Wild Bootstrap-Based Inference for Clustered Errors.
-\emph{Canadian Journal of Economics} 56(3), 839--858.
 \end{thebibliography}
 
 \end{document}
