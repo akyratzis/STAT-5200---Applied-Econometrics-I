@@ -198,7 +198,7 @@ doubling of spending.
 Let \(p\) denote product, \(c\) origin, \(t\) quarter, and \(f(p)\)
 the product family. Let \(E_p\) be one for the large size classes and
 zero for the comparison classes, and let \(D_t\) denote data center
-construction spending in billions of dollars. I use the same fixed
+construction spending in billions of dollars. We use the same fixed
 effects in three import-value specifications:
 \begin{equation}
 \eta_{pct} = \beta E_p g(D_t)
@@ -241,12 +241,12 @@ increase changes that ratio by \(100(1.10^\beta-1)\) percent. Under OLS
 a \$1 billion increase changes the predicted dollar gap by \(\beta\)
 million dollars per product-origin-quarter observation. These are
 different comparisons of the same outcome. To check how much the OLS
-estimate changes because of the estimation sample, I also fit the level
+estimate changes because of the estimation sample, we also fit the level
 OLS equation on the exact observations retained by both PPML specifications.
 
 \subsection{International destination comparison}
 
-For Comtrade, \(d\) denotes the US or the rest of the world. I estimate
+For Comtrade, \(d\) denotes the US or the rest of the world. We estimate
 \begin{equation}
 \eta_{cpdt} = \beta\,\mathrm{Exposed}_p \mathrm{US}_d
  \log(\mathrm{DC}_t) + \alpha_{cpd} + \lambda_{cpt}
@@ -265,29 +265,29 @@ the corresponding exposure interactions by year, using 2022 as the base.
 
 \subsection{Additional outcomes and inference}
 
-I also estimate the log-spending model by PPML for Census unit counts and
+We also estimate the log-spending model by PPML for Census unit counts and
 by OLS for log unit values, trimming the bottom and top 1\% of unit
 values within each product. In the trade-value and count panels, PPML
 can use zero flows, although fixed-effect groups that perfectly predict
 zero are removed at estimation. The pooled models cluster standard
 errors by HS6 product because exposure is assigned at that level. With
 only 14 product clusters, conventional tests can give misleading
-\(p\)-values. For key OLS estimates, I also use a wild cluster
-bootstrap: I reweight residuals with the same random weight for every
+\(p\)-values. For key OLS estimates, we also use a wild cluster
+bootstrap: we reweight residuals with the same random weight for every
 observation in a product cluster and use the resulting distribution
-to test whether the coefficient could be zero. I use 9,999 draws and
+to test whether the coefficient could be zero. We use 9,999 draws and
 Webb weights \cite{cameron,webb}. The family regressions cluster by
 origin because each family includes only a few products.
 
-In the monthly tariff model (January 2023--September 2026), I replace the
+In the monthly tariff model (January 2023--September 2026), we replace the
 spending term in equation~\eqref{eq:census} with \(\log(1+\tau_{pct})\)
 and its interaction with exposure, using month in the fixed effects.
 The collected rate \(\tau_{pct}\) is calculated duties divided by the
 customs value of imports for consumption. This model includes observed
-trade flows with measurable rates. In the sourcing analysis I interact
-the quarterly spending term with six supplier regions. I sum squared
+trade flows with measurable rates. In the sourcing analysis we interact
+the quarterly spending term with six supplier regions. We sum squared
 origin shares on a 0--10,000 scale to obtain the Herfindahl--Hirschman
-index (HHI) for each product and year. I regress HHI on exposure by log
+index (HHI) for each product and year. We regress HHI on exposure by log
 annual spending and, separately, on exposure by an indicator for 2023
 onward, with product and family by year fixed effects.
 
@@ -493,7 +493,7 @@ imported generator may enter trade data at the border and construction
 spending when installed. Equipment bought by a utility or an engineering,
 procurement and construction contractor for a separate grid upgrade may
 be recorded under power construction \cite{censusvip}. The data do not
-link shipments to projects, so I cannot measure the overlap. I interpret
+link shipments to projects, so we cannot measure the overlap. We interpret
 the coefficient as a descriptive association. It does not identify a
 causal demand effect.
 
