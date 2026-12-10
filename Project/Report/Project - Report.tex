@@ -204,14 +204,16 @@ value \(\mu_{pct}\) to quarterly data center spending \(D_t\):
  + \alpha_{pc} + \delta_{ct} + \gamma_{f(p)t}.
 \label{eq:census}
 \end{equation}
-The outcome for each row is the import value in dollars for one
-product, origin and quarter. We do not calculate a ratio before fitting
-the model. The term \(E_p\log(D_t)\) equals log spending for large
-products and zero for smaller ones. Holding the fixed effects constant,
-a 10\% spending increase multiplies the fitted import value for large
-products by \(1.10^\beta\) and leaves the fitted value for small
-products unchanged. The fitted large-to-small ratio therefore changes
-by the same factor.
+We regress observed import dollars for each product, origin and
+quarter, with large and small products in the same regression.
+The log on the left applies to the model's expected value
+\(\mu_{pct}\). The large-to-small ratio is an interpretation of the
+estimated interaction coefficient \(\beta\). Because
+\(E_p\log(D_t)\) is log spending for large products and zero for
+smaller ones, a 10\% rise in spending multiplies fitted imports of
+large products by \(1.10^\beta\), holding the fixed effects constant.
+Fitted imports of small products stay the same in that comparison,
+so the fitted ratio changes by the same factor.
 
 The product by origin effects \(\alpha_{pc}\) account for persistent
 trade differences. The origin by quarter effects \(\delta_{ct}\) account
@@ -300,9 +302,10 @@ clustered by HS6 product (14 clusters). Of the 50,572 starting rows,
 groups that perfectly predict zero imports.}
 \end{table}
 
-The coefficient of 0.312 in Table~\ref{tab:main} implies that 10\%
-higher construction spending is associated with a 3.02\% higher
-large-to-small import-value ratio. For example, if the fitted ratio
+Using the interaction coefficient of 0.312 in Table~\ref{tab:main},
+we calculate \(100(1.10^{0.312}-1)\approx 3.02\%\). A 10\% increase in
+construction spending is therefore associated with a 3.02\% higher
+fitted large-to-small import-value ratio. For example, if that ratio
 starts at \$2 of large-equipment imports per \$1 of smaller-equipment
 imports, it rises to about \$2.06 per \$1, holding the fixed effects
 constant.
