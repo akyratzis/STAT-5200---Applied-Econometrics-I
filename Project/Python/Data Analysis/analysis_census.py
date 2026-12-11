@@ -1,11 +1,13 @@
 """
-Figures and tables of the report: did AI data-center demand pull in imports
-of grid power equipment, and how did the 2025 tariffs affect them?
+Figures and tables of the report: how did US imports of large grid power
+equipment move relative to small equipment as data-center construction
+grew, and how did imports vary with the 2025 tariffs? (Descriptive
+associations, not causal effects.)
 
 Design. Within each of five product families, the large size classes bought
 by data centers and utilities ("exposed") are compared with the small size
-classes of the same product ("comparison"), which share inputs and
-factories. Two shocks:
+classes of the same product ("comparison"), which can share market
+conditions such as input costs and exchange rates. Two shocks:
   demand  log US data-center construction spending (lndc), 2015Q1-2026Q3
   tariff  the tariff collected on each product and origin, ln(1 + tau),
           monthly 2023-2026, which rose sharply in 2025

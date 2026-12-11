@@ -5,14 +5,19 @@ Apostolos Kyratzis - 13130833
 
 ## Question
 
-Did AI data-center demand pull in US imports of grid power equipment, and
-did it show up in prices and in how the 2025 tariffs affected those imports?
+How did US imports of large grid power equipment move relative to small
+equipment as data-center construction grew, was the shift specific to the
+US, who supplied it, and how did imports vary with the 2025 tariffs? The
+estimates are descriptive associations, not causal effects; the report
+(`Report/Project - Report.tex`) is the main write-up.
 
 Within each of five product families (liquid-filled and dry-type
 transformers, diesel generator sets, switchgear, circuit breakers), the large
 size classes bought by data centers and utilities ("exposed") are compared
-with the small size classes of the same product ("comparison"), which use
-the same inputs and factories. Two shocks are studied:
+with the small size classes of the same product ("comparison"), which can
+share market conditions such as input costs, exchange rates and broad
+equipment demand, although their tariff rates and suppliers differ. Two
+shocks are studied:
 
 - **Demand:** US data-center construction spending, which rose from about
   $2 billion a year in 2014 to over $100 billion in late 2026.
@@ -23,8 +28,9 @@ the same inputs and factories. Two shocks are studied:
 
 A second test uses UN Comtrade exports from every country: did exporters
 ship more of the large equipment to the US than to the rest of the world as
-US data-center spending grew? This separates US data-center demand from
-worldwide grid investment. A third part asks where the extra US imports
+US data-center spending grew? This helps distinguish US demand from
+worldwide grid investment; in practice the US-specific shift is clear only
+in 2025, and part of it predates the build-out. A third part asks where the extra US imports
 came from: shares and concentration of supplier countries, and the demand
 response by supplier region, including China, which faced much higher
 tariffs than other suppliers.
@@ -108,7 +114,8 @@ tracked.
    ```
 
 All commands below are run from the `Python/` folder. The whole pipeline,
-without the downloads, runs in under a minute.
+without the downloads, runs in about two minutes (most of it the Comtrade
+regressions).
 
 ## 1. Data download
 
@@ -164,7 +171,7 @@ drives and computer power supplies.
 - **Values exclude freight and duty.** The collected tariff is duty ÷ value
   of imports for consumption.
 - **Comtrade cross-check.** Exports to the US in all available exporter
-  reports differ from US-reported Census imports by at most 11.4% of Census
+  reports differ from US-reported Census imports by at most 11.3% of Census
   import value by year and exposure group over 2015–2025
   (`Tables/tab_10_comtrade_census_check.csv`). Reports for 2025 were
   incomplete when downloaded (126 reporters against about 165 in earlier
@@ -209,6 +216,36 @@ Census cross-check, in addition to the tracked estimation panel.
 | `Tables/tab_13_concentration.csv` | Concentration of supplier countries (HHI) and number of origins by year; regressions on exposed × log data-center spending and exposed × post-2023 |
 | `Tables/tab_14_sourcing_regressions.csv` | The demand regression with the shock interacted with each supplier region (import value, units, log unit value), and China vs the average of the other regions |
 
+### Methods
+
+The report gives the equations; in short (p product, c origin country,
+t quarter, f family, E = 1 for exposed products):
+
+- **Spending measure.** Monthly data-center spending (seasonally adjusted
+  annual rate) is smoothed with a trailing 12-month average and averaged
+  within each quarter for the Census regressions; the Comtrade regressions
+  use the calendar-year average of the monthly rates.
+- **Main demand regression.** log E[value_pct] = β · E_p × log(spending_t)
+  + product × country + country × quarter + family × quarter fixed effects,
+  estimated by PPML on import value in dollars, zeros included. β is read
+  as the change in the large-to-small import-value ratio: 10% higher
+  spending multiplies it by 1.10^β. Units use the same PPML model; log unit
+  value uses OLS, with unit values below the 1st and above the 99th
+  percentile of each product dropped.
+- **Year-by-year (event-study) estimates.** E_p × log(spending_t) is
+  replaced by E_p × 1[year = y] for every year except 2022, the base year.
+- **Tariff regressions.** Monthly, January 2023 – September 2026. The
+  outcomes are general import value and units (PPML) and log unit value
+  (OLS). The duty rate τ is calculated duty ÷ value of imports for
+  consumption, so only product–country–months with positive imports for
+  consumption are kept. Regressors: log(1 + τ) and E_p × log(1 + τ); fixed
+  effects product × country, country × month, family × month.
+- **US vs rest of world (Comtrade).** The same idea with exposed × US ×
+  log(spending), estimated by PPML on export value, with the fixed effects
+  described below.
+
+### Fixed effects and inference
+
 The Census trade-flow regressions have product × country, country × period
 and family × period fixed effects. Pooled regressions cluster standard
 errors by product (14 clusters); OLS results also report wild cluster bootstrap p-values
@@ -234,3 +271,11 @@ clustering of `analysis_census.py`. Because of the country × quarter fixed
 effects, the China coefficient compares large with small equipment within
 China: it does not measure China's overall loss of US market share, which
 is absorbed by those fixed effects.
+
+## AI disclosure
+
+AI coding assistants (Anthropic's Claude Code and OpenAI's Codex) supported
+the author in writing the data download and processing scripts, in
+implementing and running the statistical analysis, and in drafting and
+editing the report. The author chose the research question and design,
+reviewed the code, results and text, and is responsible for all content.
