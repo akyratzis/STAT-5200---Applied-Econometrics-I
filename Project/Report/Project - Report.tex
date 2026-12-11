@@ -68,7 +68,7 @@ monthly data, imports of both sizes were lower at higher duty rates,
 with a smaller decline for large equipment.
 
 All estimates are descriptive associations rather than causal effects;
-the Conclusion explains why.
+the conclusion section explains why.
 
 Waugh (2026) documents rapid growth in trade in goods used in AI
 infrastructure \cite{waugh}. This report focuses on power equipment
@@ -413,13 +413,14 @@ changes with spending in the US relative to other markets. Standard
 errors are clustered by HS6 product.}
 \end{resultdisplay}
 
-\begin{resultdisplay}
+\begin{figure}[!htbp]
+\centering
 \includegraphics[width=0.69\linewidth]{fig_05_us_vs_row_event_study.pdf}
-\captionof{figure}{Comtrade coefficients \(\hat{\beta}_y\) on
+\caption{Comtrade coefficients \(\hat{\beta}_y\) on
 \(E_p U_d I_y(t)\) for export value. The dashed line marks 2022.
 Bars show 95\% confidence intervals.}
 \label{fig:comtrade}
-\end{resultdisplay}
+\end{figure}
 
 Figure~\ref{fig:comtrade} compares the large-to-small export-value
 ratio for the US with the same ratio in other markets, relative to
@@ -516,12 +517,16 @@ Calculated duty rates rose in 2025 (Figure~\ref{fig:tariffs}). The model uses
 observed trade flows, and changes in the mix of shipments can affect
 measured rates.
 
-\begin{resultdisplay}
+\begin{figure}[!htbp]
+\centering
 \includegraphics[width=0.74\linewidth]{fig_03_tariffs.pdf}
-\captionof{figure}{Monthly calculated duty rates by equipment size.
-Each line divides calculated duties by import value for consumption.}
+\caption{Monthly calculated duty rates by equipment size. Each line
+divides calculated duties by import value for consumption. Dotted lines:
+(1) reciprocal tariffs announced, 2 April 2025; (2) Section 232 steel
+and aluminum derivative list expanded, 18 August 2025; (3) Supreme
+Court rules the IEEPA tariffs unlawful, 20 February 2026.}
 \label{fig:tariffs}
-\end{resultdisplay}
+\end{figure}
 
 \section{Conclusion}
 
@@ -596,15 +601,6 @@ Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller. 2008.
 \href{https://doi.org/10.1162/rest.90.3.414}{Bootstrap-Based Improvements for Inference with Clustered Errors}.
 \emph{Review of Economics and Statistics} 90(3), 414--427.
 
-\bibitem{censusvip}
-US Census Bureau. Construction Spending.
-\href{https://www.census.gov/construction/c30/definitions.html}{Definitions}
-and \href{https://www.census.gov/construction/c30/pdf/methodology.pdf}{Survey Methodology}.
-
-\bibitem{censusduty}
-US Census Bureau.
-\href{https://www.census.gov/foreign-trade/guide/sec2.html}{Description of the International Trade Statistical Program}.
-
 \bibitem{fajgelbaum2020}
 Fajgelbaum, Pablo D., Pinelopi K. Goldberg, Patrick J. Kennedy, and
 Amit K. Khandelwal. 2020.
@@ -621,6 +617,15 @@ and Daria Taglioni. 2024.
 Santos Silva, J. M. C., and Silvana Tenreyro. 2006.
 \href{https://doi.org/10.1162/rest.88.4.641}{The Log of Gravity}.
 \emph{Review of Economics and Statistics} 88(4), 641--658.
+
+\bibitem{censusvip}
+US Census Bureau. Construction Spending.
+\href{https://www.census.gov/construction/c30/definitions.html}{Definitions}
+and \href{https://www.census.gov/construction/c30/pdf/methodology.pdf}{Survey Methodology}.
+
+\bibitem{censusduty}
+US Census Bureau.
+\href{https://www.census.gov/foreign-trade/guide/sec2.html}{Description of the International Trade Statistical Program}.
 
 \bibitem{usitc}
 US International Trade Commission.

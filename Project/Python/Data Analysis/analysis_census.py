@@ -65,8 +65,10 @@ warnings.filterwarnings("ignore")      # pyfixest's informational warnings
 BOOT_REPS, SEED = 9_999, 20261207
 BASE_YEAR = 2022
 EXPOSED_COLOR, COMPARISON_COLOR = "#1a476f", "#a0a0a0"
-EVENTS = {"2025-04-02": "Reciprocal tariffs", "2025-08-18": "Steel tariffs on transformers",
-          "2026-02-20": "Supreme Court ruling"}
+# Policy dates marked (1)-(3) in Figure 5; the report caption names them.
+EVENTS = {"2025-04-02": "Reciprocal (IEEPA) tariffs announced",
+          "2025-08-18": "Section 232 steel and aluminum derivative list expanded",
+          "2026-02-20": "Supreme Court rules IEEPA tariffs unlawful"}
 
 
 # ---------------------------------------------------------------------------
@@ -378,10 +380,13 @@ def fig_tariffs(m):
                             (0, COMPARISON_COLOR, "Comparison")]:
         s = g[g["exposed"] == exp]
         ax.plot(s["date"], s["rate"], color=color, label=lab)
-    for day, lab in EVENTS.items():
+    # Numbered markers above the data instead of rotated labels over it.
+    ax.set_ylim(top=ax.get_ylim()[1] * 1.12)
+    for i, day in enumerate(EVENTS, start=1):
         ax.axvline(pd.Timestamp(day), color="black", ls=":", lw=0.8)
-        ax.text(pd.Timestamp(day), ax.get_ylim()[1], " " + lab, fontsize=7,
-                va="top", rotation=90)
+        ax.text(pd.Timestamp(day), 0.985, f"({i})", fontsize=8, ha="center",
+                va="top", transform=ax.get_xaxis_transform(),
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
     ax.set_ylabel("Calculated duties / import value (%)")
     ax.set_title("Calculated duty rates on US imports of power equipment",
                  loc="left", fontsize=10)

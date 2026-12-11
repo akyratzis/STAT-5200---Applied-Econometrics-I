@@ -209,7 +209,7 @@ def fig_shares(p):
         a.set_xlim(g.index.min(), g.index.max())
         a.set_ylim(0, 100)
         a.set_title(title, loc="left", fontsize=10)
-        a.set_xlabel("Year (2026: January-September)")
+        a.set_xlabel("Year (2026: January–September)")
         a.spines[["top", "right"]].set_visible(False)
     ax[0].set_ylabel("Share of US import value (%)")
     ax[1].legend(frameon=False, fontsize=7, loc="center left",

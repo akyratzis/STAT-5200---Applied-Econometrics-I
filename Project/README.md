@@ -22,9 +22,10 @@ shocks are studied:
 - **Demand:** US data-center construction spending, which rose from about
   $2 billion a year in 2014 to over $100 billion in late 2026.
 - **Tariffs:** the tariff collected on each product and origin country,
-  which rose sharply in 2025 (the "reciprocal" tariffs, and steel tariffs
-  extended to transformers in August 2025) and fell after the Supreme Court
-  ruling of February 2026.
+  which rose sharply in 2025 (the "reciprocal" IEEPA tariffs announced in
+  April, and the Section 232 steel and aluminum derivative list expanded in
+  August) and fell after the Supreme Court ruled the IEEPA tariffs unlawful
+  on 20 February 2026.
 
 A second test uses UN Comtrade exports from every country: did exporters
 ship more of the large equipment to the US than to the rest of the world as
