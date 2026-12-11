@@ -31,10 +31,11 @@ to almost \$50 billion in 2025. We ask how much the value of US imports
 of large electrical equipment rose relative to smaller equipment as the
 build-out progressed.
 
-Smaller equipment in the same family serves as the benchmark. Small
-transformers, generators and breakers are often made in the same
-factories from the same copper and steel, and they face the same
-tariffs and exchange rates as large ones. They are bought mainly for
+Smaller equipment in the same family serves as the benchmark. Large
+and small transformers, generators and breakers can share market
+conditions, such as input costs, exchange rates and broad changes in
+demand for electrical equipment, although their tariff rates and
+suppliers need not be identical. Small equipment is bought mainly for
 homes, small businesses and local distribution rather than for data
 centers. If a broad increase in demand lifts imports of large and small
 diesel generators by the same percentage, the ratio of large to small
@@ -46,8 +47,9 @@ equipment.
 
 \textbf{1. How large was the shift?} In the baseline model, 10\% higher
 construction spending is associated with a roughly 3\% higher ratio of
-large- to small-equipment import value. Year by year, the ratio is
-stable before 2022 and the largest gaps appear in 2025 and 2026.
+large- to small-equipment import value. Year by year, the pre-2022
+estimates are small with confidence intervals that include zero, and
+the largest gaps appear in 2025 and 2026.
 Estimates for units and unit values are imprecise, leaving open the
 roles of quantities, prices and equipment mix.
 
@@ -60,7 +62,8 @@ build-out.
 \textbf{3. Who supplied the increase, and how did imports vary with tariffs?}
 Mexico and Canada contributed the most additional import value. China
 kept a 3--5\% share of large-equipment imports despite a 47\% duty
-rate in 2025, while its share of small equipment fell sharply. In the
+rate in 2025, while its share of small-equipment imports fell from
+15\% in 2015--19 to 4\% in 2026. In the
 monthly data, imports of both sizes were lower at higher duty rates,
 with a smaller decline for large equipment.
 
@@ -165,9 +168,10 @@ excluding freight and duty. \emph{Units} is the number of items, and
 \emph{unit value} is import value divided by units, computed after
 aggregation and taken in logs where both are positive. For the tariff
 regressions, we keep the records monthly so we can relate imports to
-duties in the same month. Those regressions use imports for
-consumption, the part of general imports that clears customs into the
-US market and on which duties are assessed.
+duties in the same month. Their outcome is still general import value.
+The duty rate, however, is computed from imports for consumption, the
+part of general imports that clears customs into the US market and on
+which duties are assessed.
 
 \textbf{What does construction spending measure?} The Census series
 estimates the value of work performed each month on privately owned
@@ -211,8 +215,10 @@ Between 2015--19 and 2023--25, the ratio of large to small import value
 roughly doubled, from 0.14 to 0.29, while average construction spending
 rose about six-fold (1.81 log points). With the main estimate of 0.312
 (Table~\ref{tab:main}), that rise in spending implies a fitted ratio
-\(e^{0.312\times1.81}\approx1.76\) times higher, of similar size to the
-raw change.
+\(e^{0.312\times1.81}\approx1.76\) times as large (76\% higher), of
+similar size to the raw doubling. The regression's per-10\% estimate
+of 3\% is the same relationship scaled to a much smaller change in
+spending.
 
 \section{Empirical models}
 
@@ -305,12 +311,13 @@ and~\ref{fig:comtrade} plot the estimates \(\hat{\beta}_y\).
 To see who supplied the additional equipment, we compare annual import
 values and regional shares across periods. Separately, the tariff model
 asks whether the relationship between duties and imports differs by
-size. The monthly model uses \(\log(1+\tau_{pcm})\) and its interaction
-with the large-equipment indicator. Its fixed effects are product by
-origin, origin by month, and family by month. For January 2023 through
-September 2026, it retains product--origin--months with positive
-imports for consumption. The rate \(\tau_{pcm}\) divides Census
-calculated duties by that consumption value. Census cautions that
+size. The monthly model regresses general import value, units and
+log unit value on \(\log(1+\tau_{pcm})\) and its interaction with the
+large-equipment indicator. Its fixed effects are product by origin,
+origin by month, and family by month. The rate \(\tau_{pcm}\) divides
+Census calculated duties by the value of imports for consumption, so
+for January 2023 through September 2026 the model keeps
+product--origin--months where that value is positive. Census cautions that
 calculated duties can differ from amounts paid \cite{censusduty}.
 
 \section{Results}
@@ -373,8 +380,8 @@ The dashed line marks 2022. Bars show 95\% confidence intervals.}
 
 The right panel of Figure~\ref{fig:es} checks the timing. Before 2022
 the import-value coefficients are small (between \(-0.05\) and 0.13)
-and every interval includes zero, so imports of large and small
-equipment moved together before the build-out. The gap opens after
+and every interval includes zero, so the data show no clear divergence
+between large and small equipment before the build-out. The gap opens after
 2022: the fitted large-to-small ratio was about 78\% higher in 2025 and
 181\% higher in January--September 2026 than in 2022, calculated as
 \(100(e^{\hat{\beta}_y}-1)\). In the left panel, every interval for
@@ -432,8 +439,8 @@ as their combined share fell.
 
 Figure~\ref{fig:sourcing} shows how the regional shares evolved for
 both size groups. The clearest contrast is China. Its share of
-small-equipment imports fell from 15\% in 2015--19 to 4\% in 2026 as
-US buyers switched to other suppliers. Its share of large equipment
+small-equipment imports fell from 15\% in 2015--19 to 4\% in 2026,
+while other regions' shares rose. Its share of large equipment
 stayed between 3\% and 5\%, even though these imports faced a 47\%
 calculated duty rate in 2025. This pattern anticipates the tariff
 results below.
@@ -476,10 +483,10 @@ duty rates were associated with a smaller decline in import value
 for large equipment. In the fitted model, a rise in the rate from
 zero to 10\% corresponds to about 31\% lower import value for smaller
 equipment and 10\% lower value for large equipment, holding the fixed
-effects constant. One reading is that buyers of large equipment, who
-face long lead times and few alternative suppliers, could not easily
-delay purchases or switch away from high-duty origins, while buyers of
-small equipment could. The differences between sizes are imprecise
+effects constant. A possible explanation, which our data cannot test,
+is that buyers of large equipment face longer lead times and fewer
+alternative suppliers, making it harder to delay purchases or switch
+away from high-duty origins. The differences between sizes are imprecise
 for units and unit value.
 
 \begin{resultdisplay}
@@ -519,8 +526,9 @@ Each line divides calculated duties by import value for consumption.}
 \section{Conclusion}
 
 The main PPML model estimates that US imports shifted toward large
-equipment as data center construction expanded, with no gap before
-2022 and the largest gaps in 2025 and 2026. The international
+equipment as data center construction expanded. The pre-2022 estimates
+were small with confidence intervals that included zero, and the
+largest gaps appear in 2025 and 2026. The international
 comparison suggests a US-specific increase in 2025. Mexico and Canada
 supplied the largest dollar increase, and the negative tariff
 association was weaker for large equipment.
@@ -559,7 +567,16 @@ panels, figures, and tables. The
 estimates. Rows (5)--(7) contain the alternative fits with spending
 in billions of dollars discussed in Section~\ref{sec:shift}. The
 README describes how to obtain
-the underlying Comtrade files for a full rebuild.
+the underlying Comtrade files for a full rebuild. Repository:
+\url{https://github.com/akyratzis/STAT-5200---Applied-Econometrics-I/tree/main/Project}.
+
+\medskip
+\textbf{AI disclosure.} AI coding assistants (Anthropic's Claude Code
+and OpenAI's Codex) supported the author in writing the data download
+and processing scripts, in implementing and running the statistical
+analysis, and in drafting and editing the text of this report. The author chose the
+research question and design, reviewed the code, results and text, and
+is responsible for all content.
 
 \begin{thebibliography}{9}
 \small
